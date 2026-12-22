@@ -130,12 +130,18 @@ const currentPath = Astro.url.pathname;
   }
 
   dl > div {
-    display: grid;
-    grid-template-columns: 6rem minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap; /* The label moves above its link when text is enlarged. */
     align-items: center;
   }
 
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   dt {
+    width: 6rem;
     color: var(--color-text-muted);
   }
 
