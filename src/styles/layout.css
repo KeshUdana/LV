@@ -59,3 +59,8 @@
 .prose > hr + * {
   margin-top: var(--space-md);
 }
+
+/* A label belongs to the heading below it. */
+.prose > .label + * {
+  margin-top: var(--space-xs);
+}
