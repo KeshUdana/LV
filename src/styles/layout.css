@@ -1,0 +1,66 @@
+/* Page structure: containers, sections, columns and vertical rhythm. */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+/* For text-heavy sections. */
+.container--text {
+  max-width: calc(var(--container-text) + 2 * var(--page-margin));
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--surface {
+  background: var(--color-surface);
+}
+
+/* Neighbours on the same background share one gap instead of doubling it. */
+.section:not(.section--surface) + .section:not(.section--surface),
+.section--surface + .section--surface {
+  padding-top: 0;
+}
+
+/* One column on phones, two from tablet width. */
+.columns {
+  display: grid;
+  gap: var(--space-component);
+}
+
+@media (min-width: 40rem) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Running text: comfortable line length, paragraph gaps and heading margins. */
+.prose {
+  max-width: var(--container-text);
+}
+
+.prose > * + * {
+  margin-top: var(--space-paragraph);
+}
+
+.prose > * + :is(h2, h3) {
+  margin-top: var(--space-lg);
+}
+
+.prose > :is(h1, h2, h3) + * {
+  margin-top: var(--space-sm);
+}
+
+.prose > * + hr,
+.prose > hr + * {
+  margin-top: var(--space-md);
+}
+
+/* A label belongs to the heading below it. */
+.prose > .label + * {
+  margin-top: var(--space-xs);
+}

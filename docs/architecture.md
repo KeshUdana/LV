@@ -20,14 +20,17 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags |
 | `src/pages/` | One file per page |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
+| `src/styles/base.css` | Reset, headings, links and focus outline |
+| `src/styles/layout.css` | Containers, sections, columns, running text |
+| `src/styles/components.css` | Text styles, buttons and photograph frames |
 | `src/styles/fonts.css` | Font faces and size-matched fallbacks |
-| `src/styles/global.css` | Reset and base rules; imports the two files above |
+| `src/styles/global.css` | Imports the other style files, in order |
 | `src/assets/fonts/` | Font files and their licences |
 | `public/_headers` | Response headers, read by Cloudflare |
 | `public/robots.txt` | Crawler rules |
 | `wrangler.jsonc` | Cloudflare deployment settings |
 
-`src/components/` and `src/assets/images/` will appear with their first file.
+The design rules are in [design-system.md](design-system.md). `src/components/` and `src/assets/images/` will appear with their first file.
 
 ### Differences from the suggested structure
 
@@ -68,14 +71,15 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 - Every page must pass a unique title and description to `BaseLayout`, which adds the canonical address.
 - The sitemap, share images and structured data belong to Phase 9. Add the `Sitemap:` line to `robots.txt` at the same time as the sitemap.
 - The current index page is temporary and marked `noindex`. Remove that when the real home page replaces it.
+- `/design-preview/` is an internal style guide, also marked `noindex`. Keep it out of the sitemap and the navigation.
 
 ## Roadmap
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Research and blueprint | Done |
-| 1 | Foundation | Awaiting review |
-| 2 | Design system and typography | Not started |
+| 1 | Foundation | Done |
+| 2 | Design system and typography | Awaiting review |
 | 3 | Header, navigation and footer | Not started |
 | 4 | Home page hero and introduction | Not started |
 | 5 | Accommodation and facilities | Not started |

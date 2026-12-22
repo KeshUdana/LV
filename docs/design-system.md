@@ -1,0 +1,83 @@
+# Design system
+
+The rules behind the site's look. The values live in `src/styles/tokens.css`. To see everything in place, run the site and open `/design-preview/`.
+
+Photographs supply the colour. Everything else comes from the logo: ivory paper, dark lettering and a little gold. Corners are square or nearly so. There are no shadows, gradients or entrance animations.
+
+## Colour
+
+Use the role, not the palette colour.
+
+| Role | Colour | Use |
+| --- | --- | --- |
+| `--color-background` | Ivory `#FAF8F4` | Page background |
+| `--color-surface` | Sand `#F0EBE1` | Alternate sections |
+| `--color-text` | Ink `#262422` | Headings and body text |
+| `--color-text-muted` | Stone `#5F5A52` | Captions, labels, secondary text |
+| `--color-accent` | Logo gold `#B08D57` | Lines and ornament, never text |
+| `--color-accent-strong` | Deep gold `#7A5C2E` | Buttons, links, focus outline |
+
+Contrast ratios, where normal text needs 4.5 to 1:
+
+| | On ivory | On sand |
+| --- | --- | --- |
+| Ink | 14.5 | 13.0 |
+| Stone | 6.4 | 5.7 |
+| Deep gold | 5.8 | 5.2 |
+| Logo gold | 2.9, fails | 2.5, fails |
+
+## Type
+
+Marcellus for headings, Source Sans 3 for everything else, at weights 400 and 600 only. Both are self-hosted under the SIL Open Font License.
+
+Sizes stay at the phone value up to 390px wide, then grow smoothly to the desktop value at 1280px.
+
+| Token | Phone | Desktop | Use |
+| --- | --- | --- | --- |
+| `--text-h1` | 36px | 64px | Display heading, one per page |
+| `--text-h2` | 28px | 40px | Section heading |
+| `--text-h3` | 22px | 26px | Small heading |
+| `--text-lead` | 19px | 22px | Introduction |
+| `--text-body` | 17px | 18px | Body text |
+| `--text-small` | 14px | 14px | Captions and labels |
+
+Pick heading elements for the page outline. When the look should differ, add `.h1`, `.h2` or `.h3`.
+
+## Spacing and layout
+
+- Fixed steps run from `--space-2xs` (4px) to `--space-xl` (64px).
+- Roles grow with the screen: `--page-margin` (20 to 40px), `--space-component` (24 to 48px, between items) and `--space-section` (64 to 120px, above and below a section).
+- `.container` holds content up to 1248px. Add `.container--text` for reading text, up to 608px.
+- `.section` adds the vertical space, and `.section--surface` adds the sand background.
+- `.columns` is one column on phones and two from tablet width.
+- `.prose` spaces the paragraphs and headings in running text.
+
+Breakpoints are 640px (`40rem`) and 1024px (`64rem`). CSS cannot read variables inside `@media`, so write the `rem` value.
+
+## Buttons and links
+
+- `.button` is the primary style. Add `.button--secondary` or `.button--text` for the others. Aim for one primary button in a section.
+- Use `<a>` to go somewhere and `<button>` to do something.
+- Buttons are at least 48px tall.
+- Links in text are always underlined. Deep gold is too close to ink for colour alone to mark a link.
+
+## Photographs
+
+Wrap each photograph in `figure.photo` with a `.photo__frame` inside. The markup is shown in `src/styles/components.css`.
+
+| Class | Shape |
+| --- | --- |
+| `.photo--landscape` | 3:2 |
+| `.photo--portrait` | 4:5 |
+| `.photo--full` | Fills the screen's width: 4:5 on phones, 3:2 on tablets, 21:9 on desktops |
+| none | The photograph's own proportions |
+
+`.photo-pair` puts two side by side from tablet width. `.photo-pair--mixed` gives a landscape and a portrait the same height.
+
+## Motion
+
+Colour fades on links and buttons, and a very slight zoom on photographs that are links. Visitors who ask for reduced motion get neither.
+
+## The preview page
+
+`src/pages/design-preview.astro` is temporary. It is marked `noindex`, and nothing links to it. Leave it out of the sitemap in Phase 9. To remove it, delete that one file.

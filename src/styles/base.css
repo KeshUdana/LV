@@ -1,0 +1,114 @@
+/* Reset and plain HTML elements. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font: inherit;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+}
+
+/*
+ * Headings. Choose the element for the page outline. Use a class when the
+ * look should differ from the level, such as <h2 class="h3">.
+ */
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-heading);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+h1,
+.h1 {
+  font-size: var(--text-h1);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+}
+
+h2,
+.h2 {
+  font-size: var(--text-h2);
+  letter-spacing: normal;
+  line-height: var(--leading-heading);
+}
+
+h3,
+.h3 {
+  font-size: var(--text-h3);
+  letter-spacing: normal;
+  line-height: var(--leading-heading);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Links keep their underline: colour alone does not set them apart enough. */
+a {
+  color: var(--color-accent-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fade);
+}
+
+a:hover {
+  color: var(--color-text);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 3px;
+}
+
+/* A short gold line. */
+hr {
+  width: var(--space-xl);
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-accent);
+}

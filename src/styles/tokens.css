@@ -1,56 +1,66 @@
-/* Design tokens. Use these variables instead of raw values in components. */
+/*
+ * Design tokens. Use these variables instead of raw values in components.
+ * The /design-preview/ page reads its labels from this file.
+ */
 
 :root {
-  /* Colours */
+  /* Palette. Components use the roles below, not these. */
   --color-ivory: #faf8f4;
   --color-sand: #f0ebe1;
   --color-ink: #262422;
   --color-stone: #5f5a52;
-  --color-gold: #b08d57; /* Lines and ornament only: too pale for text. */
+  --color-gold: #b08d57;
   --color-gold-deep: #7a5c2e;
 
   /* Colour roles */
   --color-background: var(--color-ivory);
-  --color-background-alt: var(--color-sand);
+  --color-surface: var(--color-sand);
   --color-text: var(--color-ink);
   --color-text-muted: var(--color-stone);
-  --color-link: var(--color-gold-deep);
-  --color-line: var(--color-gold);
+  --color-accent: var(--color-gold); /* Lines and ornament only: too pale for text. */
+  --color-accent-strong: var(--color-gold-deep); /* Links, buttons, focus outline. */
 
-  /* Typography */
+  /* Typefaces */
   --font-heading: 'Marcellus', 'Marcellus Fallback', serif;
   --font-body: 'Source Sans 3', 'Source Sans 3 Fallback', sans-serif;
 
   --weight-regular: 400;
   --weight-semibold: 600;
 
-  /* Sizes grow smoothly from a 360px phone to a 1280px desktop. */
-  --text-small: 0.9375rem;
-  --text-body: clamp(1.0625rem, 1.038rem + 0.109vw, 1.125rem); /* 17 to 18px */
-  --text-lead: clamp(1.1875rem, 1.114rem + 0.326vw, 1.375rem); /* 19 to 22px */
-  --text-h3: clamp(1.375rem, 1.277rem + 0.435vw, 1.625rem); /* 22 to 26px */
-  --text-h2: clamp(1.75rem, 1.457rem + 1.304vw, 2.5rem); /* 28 to 40px */
-  --text-h1: clamp(2.25rem, 1.565rem + 3.043vw, 4rem); /* 36 to 64px */
+  /* Type scale. Sizes grow smoothly from a 390px phone to a 1280px desktop. */
+  --text-small: 0.875rem; /* 14px */
+  --text-body: clamp(1.0625rem, 1.0351rem + 0.1124vw, 1.125rem); /* 17 to 18px */
+  --text-lead: clamp(1.1875rem, 1.1053rem + 0.3371vw, 1.375rem); /* 19 to 22px */
+  --text-h3: clamp(1.375rem, 1.2655rem + 0.4494vw, 1.625rem); /* 22 to 26px */
+  --text-h2: clamp(1.75rem, 1.4213rem + 1.3483vw, 2.5rem); /* 28 to 40px */
+  --text-h1: clamp(2.25rem, 1.4831rem + 3.1461vw, 4rem); /* 36 to 64px */
 
-  --leading-heading: 1.15;
+  --leading-display: 1.1;
+  --leading-heading: 1.2;
+  --leading-small: 1.45;
   --leading-body: 1.6;
 
+  --tracking-display: -0.01em;
+  --tracking-button: 0.02em;
+  --tracking-label: 0.1em;
+
   /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-section: clamp(4rem, 2.63rem + 6.087vw, 7.5rem); /* 64 to 120px */
+  --space-2xs: 0.25rem; /* 4px */
+  --space-xs: 0.5rem; /* 8px */
+  --space-sm: 1rem; /* 16px */
+  --space-md: 1.5rem; /* 24px */
+  --space-lg: 2.5rem; /* 40px */
+  --space-xl: 4rem; /* 64px */
+
+  /* Spacing roles */
+  --space-paragraph: 1em;
+  --space-component: clamp(1.5rem, 0.8427rem + 2.6966vw, 3rem); /* 24 to 48px */
+  --space-section: clamp(4rem, 2.4663rem + 6.2921vw, 7.5rem); /* 64 to 120px */
+  --page-margin: clamp(1.25rem, 0.7022rem + 2.2472vw, 2.5rem); /* 20 to 40px */
 
   /* Containers */
-  --container-text: 65ch;
-  --container-content: 72rem;
-  --container-wide: 90rem;
-  --gutter: clamp(1.25rem, 0.761rem + 2.174vw, 2.5rem); /* 20 to 40px */
+  --container-content: 78rem; /* 1248px */
+  --container-text: 38rem; /* 608px: about 70 characters a line */
 
   /*
    * Breakpoints. CSS cannot read variables inside @media, so write the value:
@@ -59,20 +69,24 @@
   --breakpoint-tablet: 40rem; /* 640px */
   --breakpoint-desktop: 64rem; /* 1024px */
 
+  /* Photograph shapes, width / height */
+  --ratio-wide: 21 / 9;
+  --ratio-landscape: 3 / 2;
+  --ratio-portrait: 4 / 5;
+
   /* Buttons */
-  --button-background: var(--color-gold-deep);
-  --button-text: var(--color-ivory);
-  --button-padding: 0.75rem 1.5rem;
   --button-min-height: 3rem; /* 48px: comfortable to tap */
+  --button-padding: 0.625rem 1.75rem;
   --button-radius: 2px;
-  --button-weight: var(--weight-semibold);
 
   /* Motion */
   --transition-fade: 200ms ease;
+  --transition-photo: 600ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition-fade: 0s;
+    --transition-photo: 0s;
   }
 }
