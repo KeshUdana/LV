@@ -1,0 +1,46 @@
+---
+// Temporary page for reviewing the header, menu, footer and action bar around
+// neutral text. Not linked from the site and kept out of search results and the
+// sitemap. Delete this file to remove it; nothing else depends on it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Layout preview"
+  description="Internal preview of the website header, navigation, footer and mobile action bar."
+  noindex
+>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <p class="label">Layout preview</p>
+        <h1>Page heading</h1>
+        <p class="lead">This text stands in for a page, so that the header and footer can be reviewed around it.</p>
+        <p>
+          On a phone, open the menu at the top and scroll to the end to check that the bar at the bottom of the screen
+          leaves the footer clear. On a wider screen the links sit in the header and the bar disappears.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--surface">
+    <div class="container">
+      <div class="prose">
+        <h2>Section heading</h2>
+        <p>
+          The left edge of this text lines up with the logo above and the footer below. The pages in the navigation are
+          built in later phases, so their links lead nowhere yet.
+        </p>
+        <p><a href="#preview-end">A link within the page</a> checks that the bar does not cover its target.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2 id="preview-end">Last section</h2>
+        <p>The footer follows this paragraph.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

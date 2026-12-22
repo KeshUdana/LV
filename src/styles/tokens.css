@@ -79,6 +79,10 @@
   --button-padding: 0.625rem 1.75rem;
   --button-radius: 2px;
 
+  /* The bar fixed to the bottom of the screen on phones, without the safe area:
+     one button, --space-xs above and below, and a 1px line. */
+  --action-bar-height: calc(var(--button-min-height) + 2 * var(--space-xs) + 1px);
+
   /* Motion */
   --transition-fade: 200ms ease;
   --transition-photo: 600ms ease;

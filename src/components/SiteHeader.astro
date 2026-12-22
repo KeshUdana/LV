@@ -1,0 +1,201 @@
+---
+import logo from '../assets/images/leknin-villa-logo.svg';
+import { bookingPath, homePath, mainNavigation } from '../data/links';
+import { property } from '../data/property';
+
+const currentPath = Astro.url.pathname;
+const current = (href: string) => (href === currentPath ? 'page' : undefined);
+---
+
+<header class="container header">
+  <a class="brand" href={homePath} aria-label={`${property.name}, home`} aria-current={current(homePath)}>
+    <span class="brand__name">{property.name}</span>
+    <img class="brand__logo" src={logo.src} width={logo.width} height={logo.height} alt="" />
+  </a>
+
+  {/* Phones. The menu opens in the page, so it never covers what has keyboard focus. */}
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Main">
+      <ul>
+        {
+          mainNavigation.map(({ label, href }) => (
+            <li>
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="button" href={bookingPath}>Book</a>
+    </nav>
+  </details>
+
+  {/* Tablets and desktops. */}
+  <nav class="bar" aria-label="Main">
+    <ul>
+      {
+        mainNavigation.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="button" href={bookingPath}>Book</a>
+  </nav>
+</header>
+
+<style>
+  /* The name and the menu share one cell, so the open menu can use the full width. */
+  .header {
+    display: grid;
+    padding-block: var(--space-xs);
+  }
+
+  .brand,
+  .menu {
+    grid-area: 1 / 1;
+  }
+
+  .brand {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    place-self: start;
+    max-width: calc(100% - 5.5rem); /* Leaves room for the menu when text is enlarged. */
+    min-height: var(--button-min-height);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .brand__name {
+    font-family: var(--font-heading);
+    font-size: min(var(--text-h3), 7vw);
+    line-height: var(--leading-heading);
+  }
+
+  .brand__logo,
+  .bar {
+    display: none;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  li a:hover,
+  li a[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+  }
+
+  /* Phones */
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    width: fit-content;
+    min-height: var(--button-min-height);
+    margin-left: auto;
+    padding-left: var(--space-sm);
+    font-weight: var(--weight-semibold);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Two lines while closed, a cross while open. */
+  summary::after {
+    width: 1.25rem;
+    height: 1.25rem;
+    background:
+      linear-gradient(currentColor, currentColor) 0 35% / 100% 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) 0 65% / 100% 1.5px no-repeat;
+    content: '';
+  }
+
+  [open] > summary::after {
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+    transform: rotate(45deg);
+  }
+
+  .menu nav {
+    padding-block: var(--space-sm) var(--space-md);
+  }
+
+  .menu li a {
+    display: flex;
+    align-items: center;
+    min-height: 3.5rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-h3);
+  }
+
+  .menu .button {
+    width: 100%;
+    margin-top: var(--space-sm);
+  }
+
+  /* Tablets and desktops */
+  @media (min-width: 40rem) {
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-sm);
+    }
+
+    .brand__name,
+    .menu {
+      display: none;
+    }
+
+    .brand {
+      max-width: none;
+    }
+
+    .brand__logo {
+      display: block;
+      width: auto;
+      height: 4.5rem;
+    }
+
+    .bar,
+    .bar ul {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .bar li a {
+      display: flex;
+      align-items: center;
+      min-height: var(--button-min-height);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bar,
+    .bar ul {
+      gap: var(--space-component);
+    }
+  }
+</style>
