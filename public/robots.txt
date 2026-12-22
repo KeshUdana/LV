@@ -1,0 +1,7 @@
+# ChatGPT search
+User-agent: OAI-SearchBot
+Allow: /
+
+# All other crawlers, including Googlebot and GPTBot
+User-agent: *
+Allow: /

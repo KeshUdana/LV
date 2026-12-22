@@ -1,0 +1,14 @@
+---
+// Temporary page that proves the foundation works. Phase 4 replaces it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { property } from '../data/property';
+
+const { town, country } = property.location;
+---
+
+<BaseLayout description={`${property.name} in ${town}, ${country}.`} noindex>
+  <div class="container">
+    <h1>{property.name}</h1>
+    <p>{town}, {country}</p>
+  </div>
+</BaseLayout>

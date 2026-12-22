@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { property } from '../data/property';
+
+interface Props {
+  /** Unique page title, without the property name. Omit it on the home page. */
+  title?: string;
+  /** Unique summary of the page, about 150 characters. */
+  description: string;
+  /** Keeps unfinished pages out of search results. */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const fullTitle = title
+  ? `${title} | ${property.name}`
+  : `${property.name}, ${property.location.town}, ${property.location.country}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={property.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={property.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  // Assets-only Worker: Cloudflare serves the files in dist/ and no code runs.
+  // The production domain is deliberately not configured here. See docs/architecture.md.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "leknin-villa",
+  "compatibility_date": "2026-12-22",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist/",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

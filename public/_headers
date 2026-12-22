@@ -1,0 +1,19 @@
+# Response headers for Cloudflare Workers static assets. Explained in docs/security.md.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+# HSTS stays off until HTTPS is proven stable on the live domain. First step:
+#  Strict-Transport-Security: max-age=86400
+
+# Astro puts a content hash in these file names, so they can be cached for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep Cloudflare's own preview addresses out of search results.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
