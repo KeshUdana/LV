@@ -61,6 +61,21 @@ Breakpoints are 640px (`40rem`) and 1024px (`64rem`). CSS cannot read variables 
 - Buttons are at least 48px tall.
 - Links in text are always underlined. Deep gold is too close to ink for colour alone to mark a link.
 
+## Logo
+
+`src/assets/images/leknin-villa-logo.svg` is the approved logo, cleaned up from the supplied file: the background and tracing specks are gone, the margins are cropped, and it has two flat colours. Its gold is `#A7721C`, darker than the `#B08D57` token. Use the file as it is and do not recolour it.
+
+Show it at least 72px tall. Below that, "Villa" is too small to read, so phones show the name in Marcellus instead.
+
+## Header, footer and action bar
+
+All of them change at 640px, so a screen has either the menu and the action bar or the full navigation, never both.
+
+- **Header:** in the normal flow of the page, not sticky. The current page is underlined and marked `aria-current="page"`.
+- **Phone menu:** a native `details` element. It opens in the page and pushes the content down, so it never hides what has keyboard focus. It does not close on Escape or a tap outside, which would need JavaScript.
+- **Action bar:** fixed on phones. It reserves its own height at the end of the page. Its height is `--action-bar-height`.
+- **Footer:** links that are `null` in `property.ts` do not appear.
+
 ## Photographs
 
 Wrap each photograph in `figure.photo` with a `.photo__frame` inside. The markup is shown in `src/styles/components.css`.
@@ -78,6 +93,8 @@ Wrap each photograph in `figure.photo` with a `.photo__frame` inside. The markup
 
 Colour fades on links and buttons, and a very slight zoom on photographs that are links. Visitors who ask for reduced motion get neither.
 
-## The preview page
+## The preview pages
 
 `src/pages/design-preview.astro` is temporary. It is marked `noindex`, and nothing links to it. Leave it out of the sitemap in Phase 9. To remove it, delete that one file.
+
+`src/pages/layout-preview.astro` does the same for the header, footer and action bar. The same rules apply.

@@ -100,6 +100,18 @@
   gap: var(--space-sm) var(--space-md);
 }
 
+/* The first link on the page. Hidden until it has keyboard focus. */
+.skip-link {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-xs);
+  left: var(--page-margin);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
 /*
  * Photographs.
  *

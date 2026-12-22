@@ -17,6 +17,7 @@ Given by Keshawa on 22 December 2026.
 | Cabin | 2 guests, 1 bedroom, 1 bathroom |
 | Villa listing | https://www.airbnb.com/rooms/1522893590581047482 |
 | Cabin listing | https://www.airbnb.com/rooms/1480985174894724855 |
+| Logo | SVG approved and supplied by Keshawa for Phase 3 |
 
 The two listing links come from the Phase 0 report. The property owner is updating the names shown on Airbnb.
 
@@ -38,13 +39,13 @@ Keep these out of `property.ts` until the owner has checked them.
 
 | Item | Needed by |
 | --- | --- |
-| SVG logo | Phase 3 |
+| Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
 | Newer Airbnb photographs, as original files | Phase 4 |
 | Hosts' names as they should appear, their story and a photo | Phase 7 |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
 | Postal address and map coordinates | Phase 7 |
 | Guest reviews the owner may quote, with their source | Phase 4 |
-| Facebook and Instagram links, if any | Phase 3 |
+| Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
 | Working Booking.com link | Phase 8, optional |
 
 ## Do not use

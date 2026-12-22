@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { property } from '../data/property';
 
 interface Props {
@@ -9,9 +12,11 @@ interface Props {
   description: string;
   /** Keeps unfinished pages out of search results. */
   noindex?: boolean;
+  /** Set to `false` only for a standalone page without the header and footer. */
+  shell?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, shell = true } = Astro.props;
 
 const fullTitle = title
   ? `${title} | ${property.name}`
@@ -23,7 +28,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 <html lang={property.language}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
@@ -34,8 +39,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:url" content={canonicalUrl} />
   </head>
   <body>
-    <main>
+    {shell && <a class="button skip-link" href="#main">Skip to content</a>}
+    {shell && <SiteHeader />}
+    <main id="main">
       <slot />
     </main>
+    {shell && <SiteFooter />}
+    {shell && <MobileActionBar />}
   </body>
 </html>

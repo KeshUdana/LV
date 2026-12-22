@@ -17,7 +17,9 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | Path | Contents |
 | --- | --- |
 | `src/data/property.ts` | Every business fact, typed |
-| `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags |
+| `src/data/links.ts` | Navigation, booking and contact addresses, built from the property facts |
+| `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
+| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar` |
 | `src/pages/` | One file per page |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
 | `src/styles/base.css` | Reset, headings, links and focus outline |
@@ -26,11 +28,18 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/styles/fonts.css` | Font faces and size-matched fallbacks |
 | `src/styles/global.css` | Imports the other style files, in order |
 | `src/assets/fonts/` | Font files and their licences |
+| `src/assets/images/` | The logo, and later the photographs |
 | `public/_headers` | Response headers, read by Cloudflare |
 | `public/robots.txt` | Crawler rules |
 | `wrangler.jsonc` | Cloudflare deployment settings |
 
-The design rules are in [design-system.md](design-system.md). `src/components/` and `src/assets/images/` will appear with their first file.
+The design rules are in [design-system.md](design-system.md).
+
+### The site shell
+
+`BaseLayout` gives every page a skip link, the header, one `main`, the footer and the phone action bar. Only `/design-preview/` turns this off, with `shell={false}`.
+
+The navigation points to `/stay/`, `/gallery/`, `/tangalle/` and `/contact/`, and every Book button to `/stay/#choose-your-stay`. **Those pages do not exist yet, so the links return 404 until their phases are done.** Whoever builds `/stay/` must give the villa and cabin choice `id="choose-your-stay"`.
 
 ### Differences from the suggested structure
 
@@ -71,7 +80,7 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 - Every page must pass a unique title and description to `BaseLayout`, which adds the canonical address.
 - The sitemap, share images and structured data belong to Phase 9. Add the `Sitemap:` line to `robots.txt` at the same time as the sitemap.
 - The current index page is temporary and marked `noindex`. Remove that when the real home page replaces it.
-- `/design-preview/` is an internal style guide, also marked `noindex`. Keep it out of the sitemap and the navigation.
+- `/design-preview/` and `/layout-preview/` are internal review pages, also marked `noindex`. Keep them out of the sitemap and the navigation, and delete them before launch.
 
 ## Roadmap
 
@@ -79,8 +88,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | --- | --- | --- |
 | 0 | Research and blueprint | Done |
 | 1 | Foundation | Done |
-| 2 | Design system and typography | Awaiting review |
-| 3 | Header, navigation and footer | Not started |
+| 2 | Design system and typography | Done |
+| 3 | Header, navigation and footer | Awaiting review |
 | 4 | Home page hero and introduction | Not started |
 | 5 | Accommodation and facilities | Not started |
 | 6 | Gallery | Not started |
