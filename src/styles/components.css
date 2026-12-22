@@ -1,0 +1,191 @@
+/* Small reusable pieces: text styles, buttons and photographs. */
+
+/* Text */
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.caption {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-small);
+  text-transform: uppercase;
+}
+
+/*
+ * Buttons. Use <a> to go somewhere and <button> to do something.
+ * .button is the primary style; add a modifier for the others.
+ */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-min-height);
+  padding: var(--button-padding);
+  border: 1px solid var(--color-accent-strong);
+  border-radius: var(--button-radius);
+  background: var(--color-accent-strong);
+  color: var(--color-background);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-button);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fade),
+    border-color var(--transition-fade),
+    color var(--transition-fade);
+}
+
+.button:hover {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--color-accent-strong);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-accent-strong);
+  background: var(--color-accent-strong);
+}
+
+.button--text {
+  padding-inline: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.button--text:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.button:disabled,
+.button:disabled:hover {
+  border-color: currentColor;
+  border-style: dashed;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.button--text:disabled,
+.button--text:disabled:hover {
+  border-color: transparent;
+  text-decoration: none;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+
+/*
+ * Photographs.
+ *
+ * <figure class="photo photo--landscape">
+ *   <div class="photo__frame"><img … /></div>
+ *   <figcaption>…</figcaption>
+ * </figure>
+ *
+ * Without a shape modifier the photograph keeps its own proportions.
+ * Place photo--full outside any container to fill the screen's width.
+ */
+.photo__frame {
+  overflow: hidden;
+  background: var(--color-surface); /* Shows while the photograph loads. */
+}
+
+.photo__frame img {
+  width: 100%;
+  transition: transform var(--transition-photo);
+}
+
+.photo--landscape .photo__frame {
+  aspect-ratio: var(--ratio-landscape);
+}
+
+.photo--portrait .photo__frame {
+  aspect-ratio: var(--ratio-portrait);
+}
+
+/* Portrait on phones, so the subject stays large; wide on bigger screens. */
+.photo--full .photo__frame {
+  aspect-ratio: var(--ratio-portrait);
+}
+
+@media (min-width: 40rem) {
+  .photo--full .photo__frame {
+    aspect-ratio: var(--ratio-landscape);
+  }
+}
+
+@media (min-width: 64rem) {
+  .photo--full .photo__frame {
+    aspect-ratio: var(--ratio-wide);
+  }
+}
+
+:is(.photo--landscape, .photo--portrait, .photo--full) .photo__frame img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo figcaption {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+/* Lines the caption up with the content in .container. */
+.photo--full figcaption {
+  padding-inline: max(var(--page-margin), (100% - var(--container-content)) / 2);
+}
+
+/* Two photographs side by side from tablet width. */
+.photo-pair {
+  display: grid;
+  gap: var(--space-md);
+}
+
+@media (min-width: 40rem) {
+  .photo-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /*
+   * A landscape then a portrait at equal height: the column widths are the two
+   * photograph shapes, 3 / 2 and 4 / 5, because fr units do not work in calc().
+   */
+  .photo-pair--mixed {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+  }
+}
+
+/* Only photographs that are links respond to the pointer. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .photo__frame img {
+    transform: scale(1.02);
+  }
+}

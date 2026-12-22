@@ -2,17 +2,17 @@
 
 These limits apply to the home page on a phone, on a first visit, before scrolling. Images deferred until the visitor scrolls do not count. The limits are targets: do not ruin a photograph to meet one. Raise it with the owner instead.
 
-| Measure | Limit | Phase 1 |
+| Measure | Limit | Phase 2 |
 | --- | --- | --- |
-| Total transfer, compressed | 350 KB | about 45 KB |
+| Total transfer, compressed | 350 KB | about 46 KB |
 | Hero image | 130 KB | none yet |
 | Fonts | 80 KB | 43.4 KB in 2 files |
-| CSS, compressed | 15 KB | 1.2 KB |
+| CSS, compressed | 15 KB | 2.2 KB |
 | JavaScript, compressed | 5 KB | 0 |
 | HTML, compressed | 20 KB | 0.4 KB |
 | Third-party requests | 0 | 0 |
 
-Phase 1 figures are gzip sizes of the built files on 22 December 2026. The page is temporary, so they show the cost of the foundation, not of the finished site.
+Phase 2 figures are gzip sizes of the built files on 22 December 2026. The home page is temporary, so they show the cost of the foundation and design system, not of the finished site. The styles for `/design-preview/` are a separate 1 KB file that only that page loads.
 
 | Experience, simulated slow 4G | Limit |
 | --- | --- |

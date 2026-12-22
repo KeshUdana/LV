@@ -1,0 +1,595 @@
+---
+// Temporary style guide for reviewing the design system. Not linked from the
+// site and kept out of search results and the sitemap. Delete this file to
+// remove it; nothing else depends on it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { property } from '../data/property';
+import tokensCss from '../styles/tokens.css?raw';
+
+// Labels come from tokens.css itself, so they cannot drift from the real styles.
+const tokens = new Map<string, string>();
+for (const [, name, value] of tokensCss.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
+  // The first definition wins; later ones are the reduced-motion overrides.
+  if (name && value && !tokens.has(name)) tokens.set(name, value.trim());
+}
+
+function token(name: string): string {
+  const value = tokens.get(name);
+  if (!value) throw new Error(`tokens.css has no --${name}`);
+  const reference = value.match(/^var\(--([\w-]+)\)$/)?.[1];
+  return reference ? token(reference) : value;
+}
+
+/** "36 to 64px" for a clamp(), "14px" for a fixed size. */
+function pixels(name: string): string {
+  const sizes = [...token(name).matchAll(/([\d.]+)rem(?=\s*[,)]|$)/g)].map((m) => Number(m[1]) * 16);
+  const [first, last] = [sizes[0], sizes.at(-1)];
+  return first === last ? `${first}px` : `${first} to ${last}px`;
+}
+
+function luminance(hex: string): number {
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => {
+    const channel = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio, rounded down so it never overstates. */
+function contrast(a: string, b: string): string {
+  const [x, y] = [luminance(token(a)), luminance(token(b))];
+  const ratio = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  return `${(Math.floor(ratio * 10) / 10).toFixed(1)} to 1`;
+}
+
+const palette = [
+  { id: 'ivory', name: 'Ivory', role: 'Page background' },
+  { id: 'sand', name: 'Sand', role: 'Alternate sections' },
+  { id: 'ink', name: 'Ink', role: 'Headings and body text' },
+  { id: 'stone', name: 'Stone', role: 'Secondary text' },
+  { id: 'gold', name: 'Logo gold', role: 'Lines and ornament, never text' },
+  { id: 'gold-deep', name: 'Deep gold', role: 'Buttons and links' },
+];
+
+const textPairs = [
+  { id: 'ink', name: 'Ink' },
+  { id: 'stone', name: 'Stone' },
+  { id: 'gold-deep', name: 'Deep gold' },
+];
+
+const typeScale = [
+  { id: 'h1', name: 'Display', sample: property.name },
+  { id: 'h2', name: 'Section heading', sample: `A stay in ${property.location.town}` },
+  { id: 'h3', name: 'Small heading', sample: 'The villa and the cabin' },
+  { id: 'lead', name: 'Introduction', sample: 'A slightly larger size that opens a page or a section.' },
+  { id: 'body', name: 'Body', sample: 'The everyday reading size, set in Source Sans 3 at regular weight.' },
+  { id: 'small', name: 'Small', sample: 'Captions, labels and other supporting details.' },
+];
+
+const spacing = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'component', 'section'];
+---
+
+<BaseLayout
+  title="Design preview"
+  description="Internal preview of the colours, type, spacing and components for the website."
+  noindex
+>
+  <header class="section">
+    <div class="container">
+      <div class="prose">
+        <p class="label">Design preview</p>
+        <h1>{property.name}</h1>
+        <hr />
+        <p class="lead">
+          Ivory paper, dark lettering and a little gold. The design stays quiet so that the photographs can speak.
+        </p>
+        <p class="caption">Internal page for review. It is hidden from search engines and not linked from the site.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section section--surface" aria-labelledby="colour">
+    <div class="container stack">
+      <h2 id="colour">Colour</h2>
+      <ul class="palette">
+        {
+          palette.map(({ id, name, role }) => (
+            <li>
+              <div class={`swatch swatch--${id}`} />
+              <h3>{name}</h3>
+              <p class="caption">{token(`color-${id}`).toUpperCase()}</p>
+              <p class="caption">{role}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="columns">
+        {
+          ['ivory', 'sand'].map((background) => (
+            <div class={`pairs pairs--${background}`}>
+              <h3>Text on {background}</h3>
+              <dl>
+                {textPairs.map(({ id, name }) => (
+                  <div class={`pair pair--${id}`}>
+                    <dt>{name}</dt>
+                    <dd>{contrast(`color-${id}`, `color-${background}`)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="caption">Normal text needs at least 4.5 to 1.</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="type">
+    <div class="container stack">
+      <h2 id="type">Typography</h2>
+      <div class="columns">
+        <div class="typeface">
+          <p class="glyphs glyphs--heading" aria-hidden="true">Aa</p>
+          <h3>Marcellus</h3>
+          <p class="caption">Headings. Regular weight only.</p>
+        </div>
+        <div class="typeface">
+          <p class="glyphs glyphs--body" aria-hidden="true">Aa</p>
+          <h3>Source Sans 3</h3>
+          <p class="caption">Everything else. Regular, with <strong>semibold</strong> for emphasis.</p>
+        </div>
+      </div>
+      <dl class="scale">
+        {
+          typeScale.map(({ id, name, sample }) => (
+            <div>
+              <dt class="caption">
+                {name}
+                <br />
+                {pixels(`text-${id}`)}
+              </dt>
+              <dd class={id === 'small' ? 'caption' : id}>{sample}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="reading">
+    <div class="container container--text">
+      <article class="prose">
+        <p class="label">Label above a heading</p>
+        <h2 id="reading">Reading text</h2>
+        <p class="lead">
+          An introduction runs a little larger than the text below it and gives the reader a reason to continue.
+        </p>
+        <p>
+          Body text sits in a narrow column of about seventy characters, because longer lines are tiring to follow. The
+          paragraphs are separated by one line of space, and <a href="#reading">a link looks like this</a>, with an
+          underline so that nobody has to rely on colour to find it.
+        </p>
+        <p>Headings sit closer to the text they introduce than to the text above them.</p>
+        <h3>A smaller heading</h3>
+        <p>
+          On a phone the same text fills the screen, less a margin of 20 pixels on each side. It never drops below 17
+          pixels.
+        </p>
+        <p class="caption">A caption or supporting note uses the small size in stone.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="buttons">
+    <div class="container stack">
+      <div class="prose">
+        <h2 id="buttons">Buttons and links</h2>
+        <p>Point at each one to see its hover state, or press Tab to see the focus outline.</p>
+      </div>
+      <div class="columns">
+        <div class="stack-small">
+          <h3>Ready</h3>
+          <div class="button-group">
+            <a class="button" href="#buttons">Primary button</a>
+            <a class="button button--secondary" href="#buttons">Secondary button</a>
+            <a class="button button--text" href="#buttons">Text button</a>
+          </div>
+        </div>
+        <div class="stack-small">
+          <h3>Disabled</h3>
+          <div class="button-group">
+            <button class="button" type="button" disabled>Primary button</button>
+            <button class="button button--secondary" type="button" disabled>Secondary button</button>
+            <button class="button button--text" type="button" disabled>Text button</button>
+          </div>
+        </div>
+      </div>
+      <p>Within a sentence, <a href="#buttons">a normal link</a> keeps its underline at all times.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="spacing">
+    <div class="container stack">
+      <h2 id="spacing">Spacing</h2>
+      <dl class="spaces">
+        {
+          spacing.map((id) => (
+            <div>
+              <dt>{id}</dt>
+              <dd class="caption">{pixels(`space-${id}`)}</dd>
+              <dd class={`bar bar--${id}`} />
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="widths">
+    <div class="container stack">
+      <h2 id="widths">Widths</h2>
+      <p class="prose">
+        Photographs can fill the screen. Other content stops at {pixels('container-content')}, and reading text
+        at {pixels('container-text')}. Page margins are {pixels('page-margin')} on each side.
+      </p>
+    </div>
+    <div class="width width--full"><p class="caption">Full width</p></div>
+    <div class="container"><div class="width"><p class="caption">Content</p></div></div>
+    <div class="container container--text"><div class="width"><p class="caption">Reading text</p></div></div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="photographs">
+    <div class="container stack">
+      <div class="prose">
+        <h2 id="photographs">Photographs</h2>
+        <p>
+          Empty frames show the shapes, because no approved photographs are in the project yet. Corners stay square,
+          with no shadow.
+        </p>
+      </div>
+    </div>
+    <figure class="photo photo--full sample">
+      <div class="photo__frame"><p class="label">Full width</p></div>
+      <figcaption>4:5 on phones, 3:2 on tablets, 21:9 on desktops.</figcaption>
+    </figure>
+    <div class="container stack">
+      <div class="photo-pair">
+        <figure class="photo photo--landscape sample">
+          <div class="photo__frame"><p class="label">Landscape</p></div>
+          <figcaption>Two landscape photographs, 3:2.</figcaption>
+        </figure>
+        <figure class="photo photo--landscape sample">
+          <div class="photo__frame"><p class="label">Landscape</p></div>
+          <figcaption>They stack on a phone.</figcaption>
+        </figure>
+      </div>
+      <div class="photo-pair photo-pair--mixed">
+        <figure class="photo photo--landscape sample">
+          <div class="photo__frame"><p class="label">Landscape</p></div>
+          <figcaption>A landscape beside a portrait, at equal height.</figcaption>
+        </figure>
+        <figure class="photo photo--portrait sample">
+          <div class="photo__frame"><p class="label">Portrait</p></div>
+          <figcaption>Portrait, 4:5.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="layouts">
+    <div class="container stack">
+      <div class="prose">
+        <h2 id="layouts">Layouts</h2>
+        <p>The same section at three screen sizes. The layout changes at 640 and 1024 pixels.</p>
+      </div>
+      <div class="screens">
+        {
+          ['Phone', 'Tablet', 'Desktop'].map((screen) => (
+            <figure>
+              <div class={`screen screen--${screen.toLowerCase()}`} aria-hidden="true">
+                <div class="screen__photo" />
+                <div class="screen__body">
+                  <div class="screen__text">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div class="screen__photo" />
+                </div>
+              </div>
+              <figcaption class="caption">{screen}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <h3>In use</h3>
+      <div class="columns example">
+        <figure class="photo photo--landscape sample">
+          <div class="photo__frame"><p class="label">Photograph</p></div>
+        </figure>
+        <div class="prose">
+          <p class="label">{property.location.town}, {property.location.country}</p>
+          <h3 class="h2">{property.name}</h3>
+          <hr />
+          <p>Text and a photograph share the row on wide screens. On a phone the photograph comes first.</p>
+          <p><a class="button" href="#layouts">Primary button</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  ul,
+  dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack {
+    display: grid;
+    gap: var(--space-component);
+  }
+
+  .stack-small {
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+  }
+
+  /* Colour */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 40rem) {
+    .palette {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .palette {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .swatch {
+    aspect-ratio: var(--ratio-portrait);
+    margin-bottom: var(--space-sm);
+    border: 1px solid transparent;
+  }
+
+  .swatch--ivory {
+    background: var(--color-ivory);
+  }
+
+  .swatch--sand {
+    border-color: var(--color-accent);
+    background: var(--color-sand);
+  }
+
+  .swatch--ink {
+    background: var(--color-ink);
+  }
+
+  .swatch--stone {
+    background: var(--color-stone);
+  }
+
+  .swatch--gold {
+    background: var(--color-gold);
+  }
+
+  .swatch--gold-deep {
+    background: var(--color-gold-deep);
+  }
+
+  .pairs {
+    padding: var(--space-md);
+    border: 1px solid var(--color-accent);
+  }
+
+  .pairs--ivory {
+    background: var(--color-background);
+  }
+
+  .pairs dl {
+    margin-block: var(--space-sm);
+  }
+
+  .pair {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block: var(--space-xs);
+  }
+
+  .pair--stone {
+    color: var(--color-text-muted);
+  }
+
+  .pair--gold-deep {
+    color: var(--color-accent-strong);
+  }
+
+  /* Typography */
+  .typeface {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  .glyphs {
+    font-size: calc(2 * var(--text-h1));
+    line-height: 1.2;
+  }
+
+  .glyphs--heading {
+    font-family: var(--font-heading);
+  }
+
+  .scale > div {
+    display: grid;
+    gap: var(--space-xs) var(--space-component);
+    align-items: baseline;
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  @media (min-width: 40rem) {
+    .scale > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+
+  /* Spacing */
+  .spaces {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .spaces > div {
+    display: grid;
+    grid-template-columns: 6rem 6rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .bar {
+    height: var(--space-sm);
+    background: var(--color-accent);
+  }
+
+  .bar--2xs {
+    width: var(--space-2xs);
+  }
+
+  .bar--xs {
+    width: var(--space-xs);
+  }
+
+  .bar--sm {
+    width: var(--space-sm);
+  }
+
+  .bar--md {
+    width: var(--space-md);
+  }
+
+  .bar--lg {
+    width: var(--space-lg);
+  }
+
+  .bar--xl {
+    width: var(--space-xl);
+  }
+
+  .bar--component {
+    width: var(--space-component);
+  }
+
+  .bar--section {
+    width: var(--space-section);
+  }
+
+  /* Widths */
+  .width {
+    margin-top: var(--space-md);
+    padding-block: var(--space-md);
+    border-block: 1px solid var(--color-accent);
+    background: var(--color-surface);
+    text-align: center;
+  }
+
+  /* Photograph frames without a photograph */
+  .sample .photo__frame {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-accent);
+    background: var(--color-background);
+  }
+
+  .photo--full.sample {
+    margin-block: var(--space-component);
+  }
+
+  .photo--full.sample .photo__frame {
+    border-inline: 0;
+  }
+
+  /* Layouts */
+  .screens {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-component);
+  }
+
+  .screens .caption {
+    margin-top: var(--space-xs);
+  }
+
+  .screen {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border: 1px solid var(--color-text-muted);
+  }
+
+  .screen--phone {
+    width: 6rem;
+  }
+
+  .screen--tablet {
+    width: 11rem;
+  }
+
+  .screen--desktop {
+    width: 18rem;
+  }
+
+  .screen__photo {
+    aspect-ratio: var(--ratio-landscape);
+    background: var(--color-accent);
+  }
+
+  .screen--phone > .screen__photo {
+    aspect-ratio: var(--ratio-portrait);
+  }
+
+  .screen--desktop > .screen__photo {
+    aspect-ratio: var(--ratio-wide);
+  }
+
+  .screen__body {
+    display: grid;
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .screen:not(.screen--phone) .screen__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screen__text {
+    display: grid;
+    align-content: center;
+    gap: var(--space-xs);
+  }
+
+  .screen__text span {
+    height: 2px;
+    background: var(--color-text-muted);
+  }
+
+  .screen__text span:last-child {
+    width: 60%;
+  }
+
+  .example {
+    align-items: center;
+  }
+</style>

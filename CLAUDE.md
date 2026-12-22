@@ -2,7 +2,7 @@
 
 Static Astro site for a small property in Tangalle, Sri Lanka. It presents the property and sends guests to its Airbnb listings. It takes no bookings or payments.
 
-Read before changing anything: `docs/architecture.md`, `docs/performance-budget.md`, `docs/content-inventory.md`, `docs/security.md`.
+Read before changing anything: `docs/architecture.md`, `docs/design-system.md`, `docs/performance-budget.md`, `docs/content-inventory.md`, `docs/security.md`.
 
 ## Phases
 
@@ -33,8 +33,8 @@ Never modify `KeshUdana/leknin-house-paradise-web`. It is a source of informatio
 
 - Add a dependency only when the platform, Astro or a few lines of code cannot do the job. Explain why it is needed. Pin exact versions.
 - Ship no JavaScript unless HTML and CSS cannot do the job.
-- Preserve the design system: use the variables in `src/styles/tokens.css`, not raw values. Logo gold (`--color-gold`) is for lines and ornament, never text.
-- Write plain CSS. Use Astro scoped styles for components and `src/styles/global.css` for site-wide rules.
+- Preserve the design system: use the variables in `src/styles/tokens.css`, not raw values. Use colour roles such as `--color-accent`, not palette names. Logo gold (`--color-accent`) is for lines and ornament, never text.
+- Write plain CSS. Use Astro scoped styles for components and `base.css`, `layout.css` and `components.css` in `src/styles/` for site-wide rules.
 - Write semantic HTML with one `h1` per page and useful alt text.
 - Give every page its own `title` and `description` through `BaseLayout`.
 - Do not use inline `<style>`, inline scripts or `style` attributes. The Content Security Policy blocks them.
