@@ -1,0 +1,42 @@
+/*
+ * Self-hosted fonts, Latin characters only. Both use the SIL Open Font License;
+ * the licence texts sit beside the files in src/assets/fonts.
+ *
+ * The "Fallback" faces resize a system font to match, so text barely moves
+ * when the real font arrives.
+ */
+
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/marcellus-latin-400-normal.woff2') format('woff2');
+}
+
+/* Variable font: one file covers every weight. */
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Marcellus Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  ascent-override: 86.5885%;
+  descent-override: 24.8698%;
+  line-gap-override: 0%;
+  size-adjust: 112.5%;
+}
+
+@font-face {
+  font-family: 'Source Sans 3 Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 109.2105%;
+  descent-override: 42.6604%;
+  line-gap-override: 0%;
+  size-adjust: 93.7639%;
+}

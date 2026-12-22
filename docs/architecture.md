@@ -1,0 +1,88 @@
+# Architecture
+
+## Summary
+
+Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets serves the files. No code runs on a server, and no JavaScript is sent to visitors.
+
+| Area | Choice | Reason |
+| --- | --- | --- |
+| Framework | Astro 7, `output: 'static'` | Content site; sends no JavaScript by default |
+| Language | TypeScript, Astro's `strict` settings | Property facts are type-checked on every build |
+| Styling | Plain CSS with variables | A handful of pages does not justify a CSS framework |
+| Hosting | Cloudflare Workers static assets, no adapter | Requests for static files are free, and there is no server code to maintain |
+| Node.js | 22.23.4 or later, even-numbered releases | Astro's stated requirement |
+
+## Structure
+
+| Path | Contents |
+| --- | --- |
+| `src/data/property.ts` | Every business fact, typed |
+| `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags |
+| `src/pages/` | One file per page |
+| `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
+| `src/styles/fonts.css` | Font faces and size-matched fallbacks |
+| `src/styles/global.css` | Reset and base rules; imports the two files above |
+| `src/assets/fonts/` | Font files and their licences |
+| `public/_headers` | Response headers, read by Cloudflare |
+| `public/robots.txt` | Crawler rules |
+| `wrangler.jsonc` | Cloudflare deployment settings |
+
+`src/components/` and `src/assets/images/` will appear with their first file.
+
+### Differences from the suggested structure
+
+- **Fonts are in `src/assets/fonts/`, not `public/fonts/`.** Astro then adds a content hash to each file name, so browsers can cache fonts for a year and still pick up a replacement at once.
+- **There is no `public/images/`.** Files in `public/` are served untouched. Photographs belong in `src/assets/images/`, where Astro resizes and compresses them.
+
+## Dependencies
+
+| Package | Type | Purpose |
+| --- | --- | --- |
+| `astro` | Runtime (used at build time only) | Builds the site |
+| `typescript` | Development | Type checking. Held at version 6 because `@astrojs/check` does not support 7 yet |
+| `@astrojs/check` | Development | Checks types inside `.astro` files |
+| `wrangler` | Development | Previews the built site with its real headers, and deploys it |
+
+None of these reach the visitor's browser. Versions are pinned exactly.
+
+## Cloudflare
+
+`wrangler.jsonc` describes an assets-only Worker: it has no `main` script. Cloudflare serves `dist/` as follows.
+
+- **Addresses:** `/stay/index.html` is served at `/stay/`. Other spellings redirect to it.
+- **Missing pages:** Cloudflare returns a 404 status. It will show `404.html` once a later phase adds that page; until then the response is empty.
+- **Headers and caching:** set in `public/_headers`. Hashed files in `/_astro/` are cached for a year. Everything else is rechecked on each visit, which is Cloudflare's default.
+- **Redirects:** none are needed yet. When they are, add `public/_redirects`.
+- **Search engines:** `workers.dev` addresses send `X-Robots-Tag: noindex`, so only the real domain can be indexed.
+
+The production domain is not configured. Connecting it needs the owner's approval, and the domain's nameservers must be on Cloudflare.
+
+### Wrangler or the `cf` tool
+
+Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployment guide uses it. This project uses Wrangler because `wrangler dev` serves the built files with the real `_headers` rules, while `cf dev` runs Astro's own development server. Wrangler prints a notice about `cf`; it can be ignored. `cf migrate` converts the configuration if we switch later.
+
+## Search and AI crawlers
+
+- `robots.txt` allows every crawler. OAI-SearchBot, which feeds ChatGPT search, has its own explicit rule. GPTBot, which gathers training data, is allowed by the general rule. Changing that needs approval.
+- Cloudflare's own AI crawler settings can override `robots.txt`. Check them when the domain is connected.
+- Every page must pass a unique title and description to `BaseLayout`, which adds the canonical address.
+- The sitemap, share images and structured data belong to Phase 9. Add the `Sitemap:` line to `robots.txt` at the same time as the sitemap.
+- The current index page is temporary and marked `noindex`. Remove that when the real home page replaces it.
+
+## Roadmap
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Research and blueprint | Done |
+| 1 | Foundation | Awaiting review |
+| 2 | Design system and typography | Not started |
+| 3 | Header, navigation and footer | Not started |
+| 4 | Home page hero and introduction | Not started |
+| 5 | Accommodation and facilities | Not started |
+| 6 | Gallery | Not started |
+| 7 | Story, experiences and location | Not started |
+| 8 | Contact and booking links | Not started |
+| 9 | SEO and structured data | Not started |
+| 10 | AI crawler access | Not started |
+| 11 | Security, accessibility and performance | Not started |
+| 12 | Final testing and launch | Not started |
