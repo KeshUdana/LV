@@ -1,14 +1,15 @@
 ---
-// Temporary page that proves the foundation works. Phase 4 replaces it.
+import HomeHero from '../components/HomeHero.astro';
+import PropertyIntroduction from '../components/PropertyIntroduction.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { property } from '../data/property';
 
-const { town, country } = property.location;
+const { location, name } = property;
 ---
 
-<BaseLayout description={`${property.name} in ${town}, ${country}.`} noindex>
-  <div class="container">
-    <h1>{property.name}</h1>
-    <p>{town}, {country}</p>
-  </div>
+<BaseLayout
+  description={`Discover ${name} in ${location.town}, ${location.country}: a villa and a cabin around a garden swimming pool. See the property and choose your stay.`}
+>
+  <HomeHero />
+  <PropertyIntroduction />
 </BaseLayout>

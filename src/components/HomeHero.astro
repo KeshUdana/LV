@@ -1,0 +1,164 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import landscape from '../assets/images/villa-across-pool-landscape.jpg';
+import portrait from '../assets/images/villa-across-pool-portrait.jpg';
+import { bookingPath } from '../data/links';
+import { property } from '../data/property';
+
+const { location, name } = property;
+
+interface Crop {
+  src: ImageMetadata;
+  /** The edge of the photograph to keep. The image tools accept only named positions. */
+  position: 'top' | 'bottom';
+  /** Width divided by height. */
+  ratio: number;
+  widths: number[];
+  /** The screens that get this crop. The phone crop has none, because it is the default. */
+  media?: string;
+}
+
+/*
+ * One crop for each layout, cut to size at build time so nobody downloads parts
+ * they cannot see. The browser takes the first match, so the widest comes first.
+ */
+const crops: Crop[] = [
+  { src: landscape, position: 'top', ratio: 2, widths: [1080, 1440, 1920, 2560], media: '(min-width: 64rem)' },
+  { src: landscape, position: 'top', ratio: 3 / 2, widths: [768, 1080, 1536, 2048], media: '(min-width: 40rem)' },
+  { src: portrait, position: 'bottom', ratio: 5 / 6, widths: [480, 640, 800, 960] },
+];
+
+const formats = [
+  { format: 'avif', quality: 47 },
+  { format: 'webp', quality: 58 },
+] as const;
+
+const cut = ({ src, position, ratio }: Crop, width: number) => ({
+  src,
+  position,
+  width,
+  height: Math.round(width / ratio),
+  fit: 'cover' as const,
+});
+
+const sources = await Promise.all(
+  crops.flatMap((crop) =>
+    formats.map(async ({ format, quality }) => {
+      const images = await Promise.all(
+        crop.widths.map((width) => getImage({ ...cut(crop, width), format, quality })),
+      );
+      const { width, height } = cut(crop, Math.max(...crop.widths));
+      return {
+        media: crop.media,
+        type: `image/${format}`,
+        srcset: images.map((image, i) => `${image.src} ${crop.widths[i]}w`).join(', '),
+        width,
+        height,
+      };
+    }),
+  ),
+);
+
+// For the few browsers without WebP.
+const fallback = await getImage({ ...cut(crops[2], 800), format: 'jpeg', quality: 70 });
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <picture>
+    {sources.map((source) => <source {...source} sizes="100vw" />)}
+    <img
+      src={fallback.src}
+      {...fallback.attributes}
+      alt="The white, tile-roofed villa seen across the swimming pool, framed by tall trees"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </picture>
+
+  <div class="container text">
+    <hgroup>
+      <p class="label">{name} &middot; {location.town}, {location.country}</p>
+      <h1 id="hero-heading">A quieter kind of escape.</h1>
+    </hgroup>
+    <div class="invitation">
+      <p class="lead">A villa, a cabin and a garden pool on Sri&nbsp;Lanka&rsquo;s southern coast.</p>
+      <a class="button" href={bookingPath}>Explore your stay</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * The photograph takes the height the header and text leave free, so the
+   * heading and button share the first screen with it. --others is their height.
+   */
+  .hero {
+    --others: 26rem;
+  }
+
+  picture {
+    background: var(--color-surface); /* Shows while the photograph loads. */
+  }
+
+  img {
+    width: 100%;
+    height: clamp(16rem, 100svh - var(--others), 120vw);
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+  }
+
+  h1 {
+    margin-top: var(--space-xs);
+  }
+
+  .invitation {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 40rem) {
+    .hero {
+      --others: 26rem;
+    }
+
+    img {
+      height: clamp(18rem, 100svh - var(--others), 100vw * 2 / 3);
+      object-position: 50% 40%;
+    }
+
+    .text {
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+    }
+
+    .invitation {
+      max-width: var(--container-text);
+    }
+  }
+
+  /* The heading on the left, the invitation on the right. */
+  @media (min-width: 64rem) {
+    .hero {
+      --others: 21rem;
+    }
+
+    img {
+      height: clamp(18rem, 100svh - var(--others), 100vw * 9 / 21);
+      object-position: 50% 100%;
+    }
+
+    .text {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-component);
+    }
+  }
+</style>

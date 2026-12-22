@@ -89,6 +89,12 @@ Wrap each photograph in `figure.photo` with a `.photo__frame` inside. The markup
 
 `.photo-pair` puts two side by side from tablet width. `.photo-pair--mixed` gives a landscape and a portrait the same height.
 
+### The home page hero
+
+- Text sits below the photograph, never on it, so the photograph needs no overlay and the text always reads clearly.
+- The photograph takes the height the header and text leave free, so the heading and button share the first screen with it. If the hero text gets longer, raise `--others` in `HomeHero.astro`.
+- There are three crops: 5:6 from the portrait photograph for phones, 3:2 for tablets and 2:1 for desktops. Each visitor downloads one.
+
 ## Motion
 
 Colour fades on links and buttons, and a very slight zoom on photographs that are links. Visitors who ask for reduced motion get neither.
