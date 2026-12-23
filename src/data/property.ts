@@ -105,7 +105,7 @@ export const property: Property = {
     country: 'Sri Lanka',
     countryCode: 'LK',
     address: null,
-    coordinates: null,
+    coordinates: { latitude: 6.0185537, longitude: 80.7877539 },
   },
   contact: {
     email: 'lekninvilla@gmail.com',

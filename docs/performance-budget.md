@@ -49,6 +49,19 @@ These are from Chrome with Lighthouse's slow 4G settings applied to real downloa
 
 With JavaScript turned off, browsers ignore lazy loading by design, so the whole page downloads at once: 0.8 MB on a double-density phone.
 
+### Phase 7: the Tangalle page
+
+| Measure | Result |
+| --- | --- |
+| HTML and CSS, compressed | 4.1 KB and 3.7 KB. No JavaScript |
+| First visit, before scrolling | About 60 KB at every width from 320 to 1440px, because the first screens have no photograph |
+| Photographs | One, lazy-loaded at the end of the page |
+| Layout shift | 0 on phones, 0.0002 or less on tablets and desktops |
+| Largest Contentful Paint, slow 4G, triple-density phone | 2.0 s, the median of three (1.8 to 2.1 s), measured as in Phase 6 |
+| Accessibility | axe found no problems at 320, 375, 390, 768 and 1440px |
+
+The home page gained two host portraits, 7 to 21 KB each as AVIF and lazy-loaded near the end of the page. Its HTML is 3.9 KB compressed. No layout shift, and axe found no problems at 320, 375, 390, 768 and 1440px.
+
 ### Exceptions
 
 - **Browsers without AVIF** get WebP, where the largest phone hero is 212 KB. Current versions of the main browsers support AVIF, so few visitors are affected.

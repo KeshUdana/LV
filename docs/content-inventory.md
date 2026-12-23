@@ -17,6 +17,14 @@ Given by Keshawa on 22 December 2026.
 | Cabin listing | https://www.airbnb.com/rooms/1480985174894724855 |
 | Logo | SVG approved and supplied by Keshawa for Phase 3 |
 
+Given by Keshawa on 23 December 2026:
+
+| Fact | Value |
+| --- | --- |
+| Hosts | Eshantha and Chandi, each with a photograph supplied for the site. Chandi is the manager |
+| Map position | 6.0185537, 80.7877539, from the Google Maps link Keshawa sent. It is the existing Google listing, which still carries the former name, so do not link to it yet |
+| Places on the Tangalle page | Keshawa recommends all eight |
+
 The two listing links come from the Phase 0 report. The property owner is updating the names shown on Airbnb.
 
 ## The two stays
@@ -61,9 +69,11 @@ The listings also state things nobody has confirmed for the website, so they are
 | Item | Needed by |
 | --- | --- |
 | Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
-| Hosts' names as they should appear, their story and a photo | Phase 7 |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
-| Postal address and map coordinates | Phase 7 |
+| Postal address | Before it appears on the site or in structured data |
+| Google listing renamed to Leknin Villa | Before any link to it |
+| Name of the nearest beach. The sources disagree | Before the site names one |
+| The hosts' own tips, such as where to eat or which market to visit | Optional, for the Tangalle page |
 | Guest reviews the owner may quote, with their source | Before any review section |
 | Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
 | Working Booking.com link. None exists, so the site shows no Booking.com button | Phase 8, optional |
@@ -99,11 +109,33 @@ Sources and rights for every gallery photograph are in [phase-6-image-selection.
 | Cabin: "steep roof, tall windows and its own veranda", "timber floors", "in a corner of the garden" | Photographs and the cabin listing |
 | "The villa has a kitchen, and the cabin has a small pantry" | The facts above |
 
-### Host story draft
+## Hosts wording
 
-Not published. This condenses the story on the old website and adds nothing to it. The hosts have not approved it: they need to confirm the events, put it in their own words and decide which names appear.
+The home page says "Meet your hosts", gives the two names, and tells the story from the old website (`src/components/VillaAbout.tsx` in the old repository). Keshawa asked for that story on 23 December 2026, after turning down a shorter draft based on it.
 
-> The hosts and their family stopped here by chance. They were drawn to the trees and the birds, and made a retreat of their own.
+Changed: the property's name, "Esh" to "Eshantha", and small corrections to punctuation.
+
+Left out of the old text:
+
+| Left out | Reason |
+| --- | --- |
+| Distances to the beach and to the town | Not measured |
+| The passage about the flowering tree | It gives the former name |
+| Toucans | They do not live in Sri Lanka |
+| Woodpeckers, peacocks and "quiet luxury by the poolside" | About the setting, not the hosts, and the birds are not confirmed |
+
+Keshawa approved the story the same day. It says nothing about Chandi, whose role, "Manager", is under her name instead. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
+
+## Tangalle page wording, for the owner to approve
+
+The facts about each place are from research, with sources in [tangalle-research.md](tangalle-research.md). Keshawa recommended all eight places on 23 December 2026, but has not checked each fact.
+
+| Text | Basis |
+| --- | --- |
+| Heading: "Discover Tangalle." | Suggested by Keshawa for Phase 7 |
+| "Leknin Villa is in Tangalle, on the southern coast of Sri Lanka" | Confirmed town |
+| "And a garden to come back to", with a photograph captioned "The garden at Leknin Villa" | Confirmed garden and pool. The only photograph on the page |
+| "A question about the area? Write to…" | Invites guests to ask the hosts for local advice |
 
 ## Do not use
 

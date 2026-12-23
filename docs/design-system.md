@@ -108,6 +108,16 @@ Both use the same type, colours and parts, but each has its own layout so that n
 - **Captions:** a few words naming the place. The alt text describes the picture.
 - Enlargeable photographs zoom very slightly under the pointer, and show the usual outline with keyboard focus.
 
+### The Tangalle page
+
+- Set in type only, because no local photograph has a confirmed licence. The one photograph, at the end, is captioned as the property's garden.
+- Each place is a row under a gold line: name and location first, then the text. From 640px they sit side by side, and from 1024px the group's heading has its own column.
+- "Good to know" is in stone, for season, safety and etiquette.
+
+### The hosts
+
+Two tall portraits side by side, cut to the same shape, each with a name below and a role in small stone text where there is one. They stay at 260px wide or less, because one original is small. The heading and the story come first on phones and tablets, and sit to their left from 1024px.
+
 ### The home page hero
 
 - Text sits below the photograph, never on it, so the photograph needs no overlay and the text always reads clearly.

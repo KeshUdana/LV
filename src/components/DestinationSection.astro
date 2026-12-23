@@ -1,0 +1,117 @@
+---
+import type { DestinationGroup } from '../data/destination';
+
+interface Props {
+  group: DestinationGroup;
+}
+
+const { id, heading, introduction, surface, places } = Astro.props.group;
+const headingId = `${id}-heading`;
+---
+
+<section class:list={['section', surface && 'section--surface']} id={id} aria-labelledby={headingId}>
+  <div class="container group">
+    <div class="group__heading">
+      <h2 id={headingId}>{heading}</h2>
+      <p>{introduction}</p>
+    </div>
+    <div>
+      {
+        places.map(({ name, location, description, appeal, goodToKnow, officialLink }) => (
+          <article class="place">
+            <div class="place__name">
+              <h3>{name}</h3>
+              <p class="caption">{location}</p>
+            </div>
+            <div class="place__text">
+              <p>{description}</p>
+              <p>{appeal}</p>
+              {goodToKnow && (
+                <p class="place__note">
+                  <strong>Good to know:</strong> {goodToKnow}
+                </p>
+              )}
+              {officialLink && (
+                <a class="button button--text" href={officialLink.href} target="_blank" rel="noopener">
+                  <span>
+                    {officialLink.label}
+                    <span class="visually-hidden">&nbsp;(opens in a new tab)</span>
+                  </span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .group,
+  .group__heading,
+  .place,
+  .place__text {
+    display: grid;
+    align-content: start;
+  }
+
+  .group {
+    gap: var(--space-lg);
+  }
+
+  .group__heading {
+    gap: var(--space-sm);
+  }
+
+  .place {
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  .place:last-child {
+    padding-bottom: 0;
+  }
+
+  .place__name .caption {
+    margin-top: var(--space-2xs);
+  }
+
+  .place__text {
+    justify-items: start;
+    gap: var(--space-xs);
+    max-width: var(--container-text);
+  }
+
+  .place__note {
+    color: var(--color-text-muted);
+  }
+
+  .place__note strong {
+    font-weight: var(--weight-semibold);
+  }
+
+  .place .button {
+    text-align: left;
+  }
+
+  @media (min-width: 40rem) {
+    .place {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      gap: var(--space-component);
+      padding-block: var(--space-lg);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .group {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-component);
+    }
+
+    .place:first-child {
+      padding-top: var(--space-md);
+    }
+  }
+</style>

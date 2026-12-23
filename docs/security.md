@@ -35,6 +35,8 @@ Add `includeSubDomains` only once every subdomain is known to use HTTPS.
 
 Booking links come from `src/data/property.ts` and open in a new tab through `BookingLink`, which also tells screen readers so. Links that open a new tab must have `rel="noopener"`.
 
+The Tangalle page links to three outside sites from `src/data/destination.ts`: the turtle project at Rekawa, Sri Lanka Tourism and UNESCO. Check now and then that they still lead where they should.
+
 ## Secrets and dependencies
 
 - The site needs no secrets. `.gitignore` excludes `.env*` and `.dev.vars*`. If automated deployment is added later, its token belongs in the hosting settings, not in this public repository.
