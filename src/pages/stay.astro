@@ -1,0 +1,429 @@
+---
+import BookingLink from '../components/BookingLink.astro';
+import StayFacts from '../components/StayFacts.astro';
+import StayPhoto from '../components/StayPhoto.astro';
+import { emailHref, stayPath, whatsappHref } from '../data/links';
+import { property } from '../data/property';
+import { cabin, clockTime, guestLimit, propertyPhotographs, roomCount, stayPhotographs, villa } from '../data/stays';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { contact, location, name } = property;
+const photos = stayPhotographs;
+const stays = [villa, cabin];
+
+const withTimes = stays.flatMap(({ name, checkTimes }) => (checkTimes ? [{ name, ...checkTimes }] : []));
+const grounds = new Intl.ListFormat('en-GB').format(property.sharedFacilities ?? []);
+
+const half = '(min-width: 83rem) 600px, (min-width: 40rem) 46vw, calc(100vw - 2.5rem)';
+const wide = '(min-width: 83rem) 800px, (min-width: 40rem) 62vw, calc(100vw - 2.5rem)';
+const narrow = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, calc(100vw - 2.5rem)';
+// Two side by side on phones.
+const small = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, 45vw';
+---
+
+<BaseLayout
+  title="Stay in the Villa or the Cabin"
+  description={`Choose your stay at ${name} in ${location.town}: a two-bedroom villa for up to ${villa.maxGuests} guests, or a separate cabin for ${cabin.maxGuests}, around a garden swimming pool.`}
+>
+  <section class="opening" aria-labelledby="stay-heading">
+    <div class="container opening__text">
+      <h1 id="stay-heading">Find your place at {name}.</h1>
+      <p class="lead">
+        Choose the larger villa or the separate cabin. They stand apart from each other on the same property, with the
+        garden between them.
+      </p>
+    </div>
+    <div class="container opening__photo">
+      <StayPhoto
+        photo={propertyPhotographs.bothStays}
+        shape="landscape"
+        widths={[480, 800, 1200, 1600, 2400]}
+        sizes="(min-width: 83rem) 1248px, (min-width: 40rem) calc(100vw - 4rem), 100vw"
+        priority
+      />
+    </div>
+  </section>
+
+  <section class="section choice" id="choose-your-stay" aria-labelledby="choice-heading">
+    <div class="container">
+      <h2 id="choice-heading">Choose your stay</h2>
+      <div class="columns choice__stays">
+        {
+          stays.map((stay) => (
+            <div class="choice__stay">
+              <p class="label">{guestLimit(stay)}</p>
+              <h3>The {stay.name}</h3>
+              <p>{stay.summary}</p>
+              <p class="caption">{roomCount(stay)}</p>
+              <div class="choice__links">
+                <BookingLink stay={stay} />
+                <a class="button button--text" href={stayPath(stay.id)}>
+                  See the {stay.name}
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* The villa: wide photographs, set out room by room. */}
+  <section class="villa" id={villa.id} aria-labelledby="villa-heading">
+    <StayPhoto
+      class="villa__front"
+      photo={photos.villa.front}
+      shape="landscape"
+      widths={[480, 800, 1200, 1600, 2400]}
+      sizes="100vw"
+    />
+    <div class="container villa__body">
+      <div class="villa__text">
+        <div>
+          <p class="label">{guestLimit(villa)}</p>
+          <h2 class="h1" id="villa-heading">The {villa.name}</h2>
+        </div>
+        <div class="stack">
+          <p class="lead">{villa.description}</p>
+          <BookingLink stay={villa} />
+        </div>
+      </div>
+
+      <div class="photos photos--dense">
+        <div class="photo-pair photo-pair--mixed">
+          <StayPhoto photo={photos.villa.livingRoom} shape="landscape" sizes={wide} caption="Living room" />
+          <StayPhoto photo={photos.villa.kitchen} shape="portrait" sizes={small} caption="Kitchen" />
+        </div>
+        <div class="photo-pair">
+          <StayPhoto photo={photos.villa.kingBedroom} shape="landscape" sizes={half} caption={villa.beds[0]} />
+          <StayPhoto photo={photos.villa.secondBedroom} shape="landscape" sizes={half} caption={villa.beds[1]} />
+        </div>
+        <div class="photo-pair photo-pair--mixed-reverse">
+          <StayPhoto photo={photos.villa.bathroom} shape="portrait" sizes={small} caption="One of the bathrooms" />
+          <StayPhoto photo={photos.villa.veranda} shape="landscape" sizes={wide} caption="The veranda after dark" />
+        </div>
+      </div>
+
+      <div class="facts">
+        <h3>In the {villa.name}</h3>
+        <StayFacts stay={villa} />
+      </div>
+    </div>
+  </section>
+
+  {/* The cabin: tall photographs, like the building. */}
+  <section class="section section--surface cabin" id={cabin.id} aria-labelledby="cabin-heading">
+    <div class="container cabin__body">
+      <div class="cabin__opening">
+        <StayPhoto photo={photos.cabin.acrossPool} shape="portrait" sizes={half} />
+        <div class="stack cabin__text">
+          <div>
+            <p class="label">{guestLimit(cabin)}</p>
+            <h2 class="h1" id="cabin-heading">The {cabin.name}</h2>
+          </div>
+          <p class="lead">{cabin.description}</p>
+          <BookingLink stay={cabin} />
+        </div>
+      </div>
+
+      <div class="photos">
+        <div class="photo-pair photo-pair--mixed">
+          <StayPhoto photo={photos.cabin.bedroom} shape="landscape" sizes={wide} caption="The bed and the pantry shelf" />
+          <StayPhoto photo={photos.cabin.veranda} shape="portrait" sizes={narrow} caption="The veranda" />
+        </div>
+        <div class="photo-trio">
+          <StayPhoto photo={photos.cabin.interior} shape="portrait" sizes={narrow} caption="Under the roof" />
+          <StayPhoto photo={photos.cabin.shower} shape="portrait" sizes={small} caption="The open-air shower" />
+          <StayPhoto photo={photos.cabin.washbasin} shape="portrait" sizes={small} caption="The washbasin" />
+        </div>
+      </div>
+
+      <div class="facts">
+        <h3>In the {cabin.name}</h3>
+        <StayFacts stay={cabin} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="garden-heading">
+    <div class="container garden">
+      <div class="prose">
+        <h2 id="garden-heading">The garden and the pool</h2>
+        {grounds && <p>Around the villa and the cabin you will find {grounds}.</p>}
+      </div>
+      <div class="photo-pair photo-pair--mixed">
+        <StayPhoto photo={propertyPhotographs.gardenPath} shape="landscape" sizes={wide} />
+        <StayPhoto photo={propertyPhotographs.pool} shape="portrait" sizes={narrow} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="arrival-heading">
+    <div class="container arrival">
+      <h2 id="arrival-heading">Before you arrive</h2>
+      <div class="arrival__details">
+        <table>
+          <caption class="visually-hidden">Check-in and check-out times</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th class="label" scope="col">Check-in</th>
+              <th class="label" scope="col">Check-out</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              withTimes.map(({ name, checkInFrom, checkInUntil, checkOutBefore }) => (
+                <tr>
+                  <th class="h3" scope="row">
+                    {name}
+                  </th>
+                  <td>
+                    {checkInUntil ? `${clockTime(checkInFrom)} to ${clockTime(checkInUntil)}` : `From ${clockTime(checkInFrom)}`}
+                  </td>
+                  <td>Before {clockTime(checkOutBefore)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        {
+          villa.mealsProvided === false && (
+            <p>Meals are not provided in the villa. Guests have the use of its kitchen.</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="booking-heading">
+    <div class="container booking">
+      <h2 id="booking-heading">Ready to choose?</h2>
+      <p class="lead">Each stay has its own page on Airbnb, where you can see dates and prices and book.</p>
+      <div class="button-group booking__links">
+        {stays.map((stay) => <BookingLink stay={stay} />)}
+      </div>
+      <p>
+        A question first? Write to <a href={emailHref}>{contact.email}</a> or send a message on{' '}
+        <a href={whatsappHref}>WhatsApp</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stack {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+
+  .label + :is(h2, h3) {
+    margin-top: var(--space-xs);
+  }
+
+  /* Opening */
+  .opening__text {
+    display: grid;
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+  }
+
+  .opening__text .lead {
+    max-width: var(--container-text);
+  }
+
+  @media (max-width: 39.99rem) {
+    .opening__photo {
+      padding-inline: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .opening__text {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--space-component);
+      padding-block: var(--space-lg);
+    }
+
+    .opening__photo :global(:is(.photo__frame, img)) {
+      aspect-ratio: 2;
+    }
+  }
+
+  /* Choice */
+  .choice__stays {
+    margin-top: var(--space-md);
+  }
+
+  .choice__stay {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  .choice__stay .label + h3 {
+    margin-top: 0;
+  }
+
+  .choice__links {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  /* Photographs and facts, for both stays */
+  .photos,
+  .photo-trio {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  /*
+   * Phones: two small columns. Most photographs fill both, and tall ones with
+   * the "small" size share a row.
+   */
+  @media (max-width: 39.99rem) {
+    .photo-trio,
+    .photos--dense {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: dense; /* Brings the bathroom up beside the kitchen. */
+      column-gap: var(--space-sm);
+    }
+
+    .photos--dense .photo-pair {
+      display: contents;
+    }
+
+    .photos--dense :global(.photo--landscape),
+    .photo-trio > :global(:first-child) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .photo-trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  /* Villa */
+  .villa__body,
+  .cabin__body {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .villa__body {
+    padding-block: var(--space-lg) var(--space-section);
+  }
+
+  .villa__text {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 40rem) {
+    .villa__text {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-component);
+    }
+
+    /* The mirror image of .photo-pair--mixed. */
+    .photo-pair--mixed-reverse {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .villa :global(.villa__front :is(.photo__frame, img)) {
+      aspect-ratio: 2;
+    }
+
+    /* Keeps the whole front of the house and loses sky. */
+    .villa :global(.villa__front img) {
+      object-position: bottom;
+    }
+  }
+
+  /* Cabin */
+  .cabin__opening {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 40rem) {
+    .cabin__opening {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--space-component);
+    }
+  }
+
+  /* Garden */
+  .garden {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  /* Before you arrive */
+  .arrival {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .arrival__details {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  :is(th, td) {
+    padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+    vertical-align: baseline;
+  }
+
+  thead :is(th, td) {
+    padding-block: 0 var(--space-xs);
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--color-accent);
+  }
+
+  @media (min-width: 64rem) {
+    .arrival {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-component);
+    }
+  }
+
+  /* Booking */
+  .booking {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+
+  @media (max-width: 39.99rem) {
+    .booking__links {
+      display: grid;
+      width: 100%;
+    }
+  }
+</style>

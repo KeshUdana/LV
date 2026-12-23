@@ -1,0 +1,25 @@
+---
+import type { Accommodation } from '../data/property';
+
+interface Props {
+  stay: Accommodation;
+  variant?: 'primary' | 'secondary' | 'text';
+}
+
+const { stay, variant = 'primary' } = Astro.props;
+---
+
+{/* Each stay has its own listing. Without a confirmed address there is no link. */}
+{
+  stay.airbnbUrl && (
+    <a
+      class:list={['button', variant !== 'primary' && `button--${variant}`]}
+      href={stay.airbnbUrl}
+      target="_blank"
+      rel="noopener"
+    >
+      View {stay.name} on Airbnb
+      <span class="visually-hidden">&nbsp;(opens in a new tab)</span>
+    </a>
+  )
+}

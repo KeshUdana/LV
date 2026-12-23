@@ -33,7 +33,7 @@ Add `includeSubDomains` only once every subdomain is known to use HTTPS.
 
 ## External links
 
-Booking links come from `src/data/property.ts`. Links that open a new tab must have `rel="noopener"`.
+Booking links come from `src/data/property.ts` and open in a new tab through `BookingLink`, which also tells screen readers so. Links that open a new tab must have `rel="noopener"`.
 
 ## Secrets and dependencies
 
@@ -41,7 +41,7 @@ Booking links come from `src/data/property.ts`. Links that open a new tab must h
 - Versions are pinned and locked. Install with `npm ci` in automated builds.
 - Run `npm audit` monthly and before launch.
 
-**Known audit warning, 22 December 2026:** four moderate warnings, all from one package, `css-what`, which Astro uses through `svgo` to process SVG files. It runs only during the build, on files we supply, so visitors are not exposed. The only automatic fix is a downgrade to Astro 5. Recheck when Astro updates.
+**Known audit warning, 23 December 2026:** five warnings, two of them high, all from two packages, `css-what` and `domutils`, which Astro uses through `svgo` to process SVG files. It runs only during the build, on files we supply, so visitors are not exposed. The only automatic fix is a downgrade to Astro 5. Recheck when Astro updates.
 
 ## Risks left by the old website
 

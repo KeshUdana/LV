@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import type { StayPhotograph } from '../data/stays';
+
+interface Props {
+  photo: StayPhotograph;
+  shape: 'landscape' | 'portrait';
+  /** How wide the photograph is on the page, as for the HTML `sizes` attribute. */
+  sizes: string;
+  /** Widths to make, smallest first. */
+  widths?: number[];
+  caption?: string;
+  /** Only for a photograph on the first screen. */
+  priority?: boolean;
+  class?: string;
+}
+
+const { photo, shape, sizes, widths = [400, 640, 900, 1200], caption, priority = false, class: className } = Astro.props;
+
+// Cut to shape at build time, so nobody downloads parts they cannot see.
+const width = Math.max(...widths);
+const height = Math.round(shape === 'landscape' ? (width * 2) / 3 : (width * 5) / 4);
+---
+
+<figure class:list={['photo', `photo--${shape}`, className]}>
+  <div class="photo__frame">
+    <Picture
+      src={photo.src}
+      alt={photo.alt}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      width={width}
+      height={height}
+      fit="cover"
+      position={photo.position}
+      widths={widths}
+      sizes={sizes}
+      quality={47}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+    />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

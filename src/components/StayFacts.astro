@@ -1,0 +1,53 @@
+---
+import type { Accommodation } from '../data/property';
+import { factGroups } from '../data/stays';
+
+interface Props {
+  stay: Accommodation;
+}
+
+const { stay } = Astro.props;
+---
+
+<dl>
+  {
+    factGroups(stay).map(({ label, items }) => (
+      <div>
+        <dt class="label">{label}</dt>
+        {items.map((item) => (
+          <dd>{item}</dd>
+        ))}
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: var(--space-sm);
+    padding-block: var(--space-sm);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  dt {
+    padding-top: 0.25em; /* Lines the small label up with the larger text beside it. */
+  }
+
+  dd {
+    grid-column: 2;
+  }
+
+  /* Two columns that fill downwards, so related groups stay together. */
+  @media (min-width: 64rem) {
+    dl {
+      columns: 2;
+      column-gap: var(--space-component);
+    }
+
+    dl > div {
+      break-inside: avoid;
+    }
+  }
+</style>

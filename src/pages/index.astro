@@ -1,6 +1,7 @@
 ---
 import HomeHero from '../components/HomeHero.astro';
 import PropertyIntroduction from '../components/PropertyIntroduction.astro';
+import StayPreview from '../components/StayPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { property } from '../data/property';
 
@@ -12,4 +13,5 @@ const { location, name } = property;
 >
   <HomeHero />
   <PropertyIntroduction />
+  <StayPreview />
 </BaseLayout>

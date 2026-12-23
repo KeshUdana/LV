@@ -31,17 +31,41 @@ export interface CheckTimes {
   checkOutBefore: string;
 }
 
+export type AccommodationId = 'villa' | 'cabin';
+
+/** Confirmed facilities only, worded for guests. An empty list shows nothing. */
+export interface Facilities {
+  comfort: readonly string[];
+  kitchen: readonly string[];
+  outdoor: readonly string[];
+  practical: readonly string[];
+}
+
 export interface Accommodation {
-  id: 'villa' | 'cabin';
+  /** Also the anchor of its section on the Stay page: /stay/#villa. */
+  id: AccommodationId;
   name: string;
+  /** One sentence, for previews. */
+  summary: string;
+  /** The opening paragraph on the Stay page. */
+  description: string;
   maxGuests: number;
   bedrooms: number;
+  /** One entry for each bedroom, in order. */
+  beds: readonly string[];
   bathrooms: number;
+  /** Follows "1 bathroom, " in the list of facts. */
+  bathroomDetail: string | null;
   /** `true` only where the owner has confirmed it. */
   airConditionedBedrooms: boolean | null;
+  facilities: Facilities;
+  /**
+   * How guests may use the pool. `null` until the owner confirms it: say only
+   * "garden swimming pool", and call it neither private nor shared.
+   */
+  poolAccess: string | null;
   checkTimes: CheckTimes | null;
-  /** Confirmed amenities only. `null` until the owner has checked the list. */
-  amenities: readonly string[] | null;
+  mealsProvided: boolean | null;
   airbnbUrl: string | null;
 }
 
@@ -63,7 +87,7 @@ export interface Property {
     whatsapp: PhoneNumber;
   };
   accommodations: readonly Accommodation[];
-  /** Facilities shared by the whole property. `null` until confirmed. */
+  /** Facilities of the property as a whole, worded to sit in a sentence. `null` until confirmed. */
   sharedFacilities: readonly string[] | null;
   /** Show no Booking.com link or button while this is `null`. */
   bookingComUrl: string | null;
@@ -93,27 +117,51 @@ export const property: Property = {
     {
       id: 'villa',
       name: 'Villa',
+      summary: 'Room for a family or a few friends, with a comfortable living space and the garden outside.',
+      description:
+        'A spacious two-bedroom villa with a tiled roof, high timber ceilings and a comfortable living space. Doors open onto the veranda, the lawn and the trees beyond.',
       maxGuests: 5,
       bedrooms: 2,
+      beds: ['One king bed, with a crib', 'One queen bed and one single bed'],
       bathrooms: 2,
+      bathroomDetail: null,
       airConditionedBedrooms: true,
-      checkTimes: null,
-      amenities: null,
+      facilities: {
+        comfort: ['Wi-Fi'],
+        kitchen: ['Refrigerator', 'Electric stove', 'Kettle'],
+        outdoor: ['Garden access'],
+        practical: ['Workspace', 'Washing machine'],
+      },
+      poolAccess: null,
+      checkTimes: { checkInFrom: '14:00', checkInUntil: '19:00', checkOutBefore: '11:00' },
+      mealsProvided: false,
       airbnbUrl: 'https://www.airbnb.com/rooms/1522893590581047482',
     },
     {
       id: 'cabin',
       name: 'Cabin',
+      summary: 'A steep roof, tall windows and a veranda of its own, in a corner of the garden.',
+      description:
+        'A separate cabin with a steep roof, tall windows and its own veranda. Inside are timber floors and one bed under a high ceiling. The bathroom is open to the air.',
       maxGuests: 2,
       bedrooms: 1,
+      beds: ['One bed'],
       bathrooms: 1,
-      airConditionedBedrooms: null,
-      checkTimes: null,
-      amenities: null,
+      bathroomDetail: 'open-air with a hot shower',
+      airConditionedBedrooms: true,
+      facilities: {
+        comfort: ['Ceiling fan', 'Wi-Fi'],
+        kitchen: ['Small pantry', 'Kettle', 'Minibar'],
+        outdoor: ['Its own veranda'],
+        practical: ['Study desk', 'One parking space'],
+      },
+      poolAccess: null,
+      checkTimes: { checkInFrom: '14:00', checkInUntil: '20:00', checkOutBefore: '12:00' },
+      mealsProvided: null,
       airbnbUrl: 'https://www.airbnb.com/rooms/1480985174894724855',
     },
   ],
-  sharedFacilities: null,
+  sharedFacilities: ['a garden swimming pool', 'lawns', 'paved paths', 'shade trees'],
   bookingComUrl: null,
   social: {
     facebook: null,

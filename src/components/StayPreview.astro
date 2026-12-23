@@ -1,0 +1,121 @@
+---
+import { stayPath } from '../data/links';
+import { cabin, guestLimit, roomCount, stayPhotographs, villa } from '../data/stays';
+import BookingLink from './BookingLink.astro';
+import StayPhoto from './StayPhoto.astro';
+---
+
+<section class="section" aria-labelledby="stays-heading">
+  <div class="container">
+    <h2 class="visually-hidden" id="stays-heading">The {villa.name} and the {cabin.name}</h2>
+
+    <article class="stay stay--villa" aria-labelledby="preview-villa">
+      <StayPhoto
+        class="stay__photo"
+        photo={stayPhotographs.villa.evening}
+        shape="landscape"
+        widths={[400, 640, 900, 1200, 1660]}
+        sizes="(min-width: 83rem) 824px, (min-width: 64rem) 62vw, (min-width: 40rem) calc(100vw - 4rem), 100vw"
+      />
+      <div class="stay__text">
+        <p class="label">{guestLimit(villa)}</p>
+        <h3 class="h2" id="preview-villa">The {villa.name}</h3>
+        <p>{villa.summary}</p>
+        <p class="caption">{roomCount(villa)}</p>
+        <div class="stay__links">
+          <a class="button" href={stayPath(villa.id)}>Explore the {villa.name}</a>
+          <BookingLink stay={villa} variant="text" />
+        </div>
+      </div>
+    </article>
+
+    <article class="stay stay--cabin" aria-labelledby="preview-cabin">
+      <StayPhoto
+        class="stay__photo"
+        photo={stayPhotographs.cabin.evening}
+        shape="portrait"
+        sizes="(min-width: 83rem) 506px, (min-width: 64rem) 38vw, (min-width: 40rem) 46vw, 80vw"
+      />
+      <div class="stay__text">
+        <p class="label">{guestLimit(cabin)}</p>
+        <h3 class="h2" id="preview-cabin">The {cabin.name}</h3>
+        <p>{cabin.summary}</p>
+        <p class="caption">{roomCount(cabin)}</p>
+        <div class="stay__links">
+          <a class="button" href={stayPath(cabin.id)}>Discover the {cabin.name}</a>
+          <BookingLink stay={cabin} variant="text" />
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .stay {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .stay--cabin {
+    margin-top: var(--space-section);
+  }
+
+  .stay__text {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-xs);
+    max-width: 26rem;
+  }
+
+  .stay__links {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  /*
+   * Phones: the wide villa photograph runs to both edges of the screen. The tall
+   * cabin one is narrower and touches the right edge, so the two never look alike.
+   */
+  @media (max-width: 39.99rem) {
+    .stay--villa :global(.stay__photo) {
+      margin-inline: calc(-1 * var(--page-margin));
+    }
+
+    .stay--cabin :global(.stay__photo) {
+      margin-inline: 14vw calc(-1 * var(--page-margin));
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .stay--cabin {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: var(--space-component);
+    }
+
+    /* The words come first on the left; the photograph is on the right. */
+    .stay--cabin :global(.stay__photo) {
+      order: 1;
+    }
+
+    .stay--cabin .stay__text {
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .stay--villa {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      align-items: end;
+      gap: var(--space-component);
+    }
+
+    .stay--cabin {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      padding-right: 8.3333%;
+    }
+  }
+</style>
