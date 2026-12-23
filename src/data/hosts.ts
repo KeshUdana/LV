@@ -23,7 +23,7 @@ export const hosts: readonly Host[] = [
   },
   {
     name: 'Chandi',
-    role: 'Manager. She also works in the government sector.',
+    role: 'Manager',
     photo: { src: hostChandi, alt: 'Chandi smiling, in a white blouse' },
   },
 ];
