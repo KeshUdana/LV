@@ -31,5 +31,4 @@ export const hosts: readonly Host[] = [
 export const hostStory: readonly string[] = [
   `${property.name} was born from a spontaneous stop by Eshantha and his family, captivated by the stunning Pallikudawa Bay and its vibrant natural beauty. Drawn to the lush greenery, friendly birdlife and serene atmosphere, Eshantha couldn’t forget this tropical paradise, and decided to bring a dream retreat to life.`,
   'Despite pandemic setbacks, the vision for a peaceful, private haven came to life, surrounded by trees, birds and ocean breeze.',
-  'Chandi is a good friend of Eshantha’s.',
 ];
