@@ -192,7 +192,7 @@ The photographs here and on Airbnb show the same property. The site does not lin
 | Build and type check | 0 errors, 0 warnings |
 | Python's robots.txt parser, 11 crawler names by 9 addresses | All 99 allowed. No name listed twice and no `Disallow` |
 | robots.txt, sitemap and five pages, requested as a browser and as the 10 crawlers | 77 of 77 returned 200 with identical content, no cookies and no `noindex` |
-| Every image, font and style file linked in the HTML | 518 of 518 returned 200 |
+| Every image and style file linked in the HTML | 518 of 518 returned 200 |
 | Preview pages | Still `noindex` |
 | Built files before and after this phase | Only robots.txt differs |
 
