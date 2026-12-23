@@ -11,11 +11,14 @@ import StayPhoto from './StayPhoto.astro';
     </div>
     <ul class="hosts__list" role="list">
       {
-        hosts.map(({ name, photo }) => (
+        hosts.map(({ name, role, photo }) => (
           <li class="host">
             {/* 540px is the full size of the smaller original. */}
             <StayPhoto photo={photo} shape="portrait" widths={[280, 400, 540]} sizes="(min-width: 40rem) 260px, 44vw" />
-            <h3>{name}</h3>
+            <div>
+              <h3>{name}</h3>
+              {role && <p class="caption">{role}</p>}
+            </div>
           </li>
         ))
       }

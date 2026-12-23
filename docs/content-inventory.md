@@ -21,7 +21,7 @@ Given by Keshawa on 23 December 2026:
 
 | Fact | Value |
 | --- | --- |
-| Hosts | Eshantha and Chandi, each with a photograph supplied for the site |
+| Hosts | Eshantha and Chandi, each with a photograph supplied for the site. Chandi is the manager and also works in the government sector. Keshawa said she wants both on the site |
 | Map position | 6.0185537, 80.7877539, from the Google Maps link Keshawa sent. It is the existing Google listing, which still carries the former name, so do not link to it yet |
 | Places on the Tangalle page | Keshawa recommends all eight |
 
@@ -124,7 +124,7 @@ Left out of the old text:
 | Toucans | They do not live in Sri Lanka |
 | Woodpeckers, peacocks and "quiet luxury by the poolside" | About the setting, not the hosts, and the birds are not confirmed |
 
-Keshawa approved the story the same day. It says nothing about Chandi, at Keshawa's request. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
+Keshawa approved the story the same day. It says nothing about Chandi, whose role and government work are under her name instead. Give no more detail about that work. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
 
 ## Tangalle page wording, for the owner to approve
 

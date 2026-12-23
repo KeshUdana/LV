@@ -10,16 +10,20 @@ import type { StayPhotograph } from './stays';
  */
 export interface Host {
   name: string;
+  /** Shown under the name. `null` shows nothing. */
+  role: string | null;
   photo: StayPhotograph;
 }
 
 export const hosts: readonly Host[] = [
   {
     name: 'Eshantha',
+    role: null,
     photo: { src: hostEshantha, alt: 'Eshantha smiling, in a pale pink shirt' },
   },
   {
     name: 'Chandi',
+    role: 'Manager. She also works in the government sector.',
     photo: { src: hostChandi, alt: 'Chandi smiling, in a white blouse' },
   },
 ];
