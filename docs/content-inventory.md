@@ -24,6 +24,8 @@ Given by Keshawa on 23 December 2026:
 | Hosts | Eshantha and Chandi, each with a photograph supplied for the site. Chandi is the manager |
 | Map position | 6.0185537, 80.7877539, from the Google Maps link Keshawa sent. It is the existing Google listing, which still carries the former name, so do not link to it yet |
 | Places on the Tangalle page | Keshawa recommends all eight |
+| Booking sites | Airbnb only for now. No Booking.com listing |
+| Phone and WhatsApp | The numbers in the old website's source and on Airbnb may be used. Checked the same day: the old source's only real number is +94 77 240 4696, already in use. Its footer also has +94 77 123 4567, a placeholder, so do not use it. The public Airbnb pages show no number |
 
 The two listing links come from the Phase 0 report. The property owner is updating the names shown on Airbnb.
 
@@ -76,7 +78,6 @@ The listings also state things nobody has confirmed for the website, so they are
 | The hosts' own tips, such as where to eat or which market to visit | Optional, for the Tangalle page |
 | Guest reviews the owner may quote, with their source | Before any review section |
 | Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
-| Working Booking.com link. None exists, so the site shows no Booking.com button | Before launch, optional |
 | Better photographs, listed in [phase-5-image-selection.md](phase-5-image-selection.md) | Before launch, optional |
 
 ## Gallery wording, for the owner to approve
@@ -168,4 +169,4 @@ These do not block development, but must be settled before launch.
 1. **Google Business Profile.** Google Maps already has a listing under the property's previous name. Do not create another yet. First check whether the property is eligible, who controls the existing listing, and how Google wants the rename handled.
 2. **Old enquiry database and old domain.** See "Risks left by the old website" in [security.md](security.md).
 3. **Airbnb listings.** The owner is renaming both to Leknin Villa. The villa listing also needs two corrections: it says there is no air conditioning, and that the pool is private.
-4. **Booking.com.** Ask for a working listing link, or confirmation that there is none.
+4. **Booking.com.** Settled: there is no listing for now.
