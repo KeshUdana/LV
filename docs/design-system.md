@@ -100,6 +100,14 @@ Both use the same type, colours and parts, but each has its own layout so that n
 
 `StayPhoto` cuts each photograph to its shape during the build. Facts are a plain list between gold lines, without icons.
 
+### The gallery
+
+- **Rhythm:** a wide and a tall photograph at equal height, changing sides from row to row, with full-width and staggered rows between them.
+- **Cabin:** tall photographs only, on sand, as on the Stay page.
+- **Phones:** wide photographs run to both edges. A tall one is set in from alternate sides, and small tall ones share a row.
+- **Captions:** a few words naming the place. The alt text describes the picture.
+- Enlargeable photographs zoom very slightly under the pointer, and show the usual outline with keyboard focus.
+
 ### The home page hero
 
 - Text sits below the photograph, never on it, so the photograph needs no overlay and the text always reads clearly.

@@ -205,6 +205,11 @@
   }
 }
 
+/* A photograph that opens a larger version. */
+.photo > a {
+  display: block;
+}
+
 /* Only photographs that are links respond to the pointer. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a:hover .photo__frame img {

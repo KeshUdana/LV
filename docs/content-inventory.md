@@ -69,6 +69,18 @@ The listings also state things nobody has confirmed for the website, so they are
 | Working Booking.com link. None exists, so the site shows no Booking.com button | Phase 8, optional |
 | Better photographs, listed in [phase-5-image-selection.md](phase-5-image-selection.md) | Before launch, optional |
 
+## Gallery wording, for the owner to approve
+
+| Text | Basis |
+| --- | --- |
+| Heading: "A closer look at Leknin Villa." | Suggested by Keshawa for Phase 6 |
+| "Polished floors, dark timber and high ceilings, with doors open to the garden" | What the photographs show |
+| "A steep roof over one timber-floored room, with a shower open to the sky" | Photographs and the confirmed open-air bathroom |
+| "The grounds that the villa and the cabin share" | Confirmed for the pool on 23 December |
+| "A visitor", under the peacock | On the cabin's Airbnb listing. Not a promise that guests will see one |
+
+Sources and rights for every gallery photograph are in [phase-6-image-selection.md](phase-6-image-selection.md).
+
 ## Home page wording, for the owner to approve
 
 | Text | Basis |

@@ -60,8 +60,15 @@ const sources = await Promise.all(
   ),
 );
 
-// For the few browsers without WebP.
-const fallback = await getImage({ ...cut(crops[2], 800), format: 'jpeg', quality: 70 });
+// For the few browsers without WebP. Loading is set here because getImage() otherwise adds
+// loading="lazy" to the attributes, which delays the most important photograph on the page.
+const fallback = await getImage({
+  ...cut(crops[2], 800),
+  format: 'jpeg',
+  quality: 70,
+  loading: 'eager',
+  fetchpriority: 'high',
+});
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
@@ -71,8 +78,6 @@ const fallback = await getImage({ ...cut(crops[2], 800), format: 'jpeg', quality
       src={fallback.src}
       {...fallback.attributes}
       alt="The white, tile-roofed villa seen across the swimming pool, framed by tall trees"
-      loading="eager"
-      fetchpriority="high"
     />
   </picture>
 

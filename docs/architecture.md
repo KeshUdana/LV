@@ -19,8 +19,9 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/data/property.ts` | Every business fact, typed |
 | `src/data/links.ts` | Navigation, booking and contact addresses, built from the property facts |
 | `src/data/stays.ts` | Photographs of each stay with their descriptions, and wording built from the facts, such as "2 pm" and the grouped facilities |
+| `src/data/gallery.ts` | The gallery's sections, photographs, captions and order |
 | `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
-| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction` and `StayPreview`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink` |
+| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction` and `StayPreview`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink`. Gallery: `GallerySection`, which also uses `StayPhoto` |
 | `src/pages/` | One file per page |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
 | `src/styles/base.css` | Reset, headings, links and focus outline |
@@ -29,7 +30,7 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/styles/fonts.css` | Font faces and size-matched fallbacks |
 | `src/styles/global.css` | Imports the other style files, in order |
 | `src/assets/fonts/` | Font files and their licences |
-| `src/assets/images/` | The logo and photographs. Sources are in the image selection notes for [Phase 4](phase-4-image-selection.md) and [Phase 5](phase-5-image-selection.md) |
+| `src/assets/images/` | The logo and photographs. Sources are in the image selection notes for [Phase 4](phase-4-image-selection.md), [Phase 5](phase-5-image-selection.md) and [Phase 6](phase-6-image-selection.md) |
 | `public/_headers` | Response headers, read by Cloudflare |
 | `public/robots.txt` | Crawler rules |
 | `wrangler.jsonc` | Cloudflare deployment settings |
@@ -40,13 +41,21 @@ The design rules are in [design-system.md](design-system.md).
 
 `BaseLayout` gives every page a skip link, the header, one `main`, the footer and the phone action bar. Only `/design-preview/` turns this off, with `shell={false}`.
 
-Every Book button points to `/stay/#choose-your-stay`, the choice between the villa and the cabin. Keep that `id`. The navigation also points to `/gallery/`, `/tangalle/` and `/contact/`. **Those three pages do not exist yet, so the links return 404 until their phases are done.**
+Every Book button points to `/stay/#choose-your-stay`, the choice between the villa and the cabin. Keep that `id`. The navigation also points to `/tangalle/` and `/contact/`. **Those two pages do not exist yet, so the links return 404 until their phases are done.**
 
 ### The two stays
 
 Facts are in `property.ts`. Photographs are in `stays.ts`, because `astro.config.mjs` reads `property.ts` and cannot load images. `/stay/#villa` and `/stay/#cabin` open each stay's own section.
 
 `BookingLink` is the only component that makes an Airbnb button. It takes one stay and uses that stay's own address, so the two cannot be mixed up. Without an address it shows nothing.
+
+### The gallery
+
+`gallery.ts` lists the sections, and each section lists its rows. A row names one of five arrangements, which `GallerySection` draws. To add, move or remove a photograph, edit `gallery.ts` only. The links at the top of the page are ordinary anchors made from the same list: `#villa`, `#cabin` and `#garden-and-pool`.
+
+Each photograph is a link to a larger, uncropped WebP of itself, made by the `enlarge` option of `StayPhoto`. The browser shows the file on its own and the Back button returns to the same place. This needs no JavaScript.
+
+A lightbox was considered. The browser's built-in `popover` feature could show the larger photograph on the page with a caption and a close button, also without JavaScript, for more HTML on each of the 23 photographs. It was left out because plain links do the job in every browser.
 
 ### Differences from the suggested structure
 
@@ -97,8 +106,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 2 | Design system and typography | Done |
 | 3 | Header, navigation and footer | Done |
 | 4 | Home page hero and introduction | Done |
-| 5 | Accommodation and facilities | Awaiting review |
-| 6 | Gallery | Not started |
+| 5 | Accommodation and facilities | Done |
+| 6 | Gallery | Awaiting review |
 | 7 | Story, experiences and location | Not started |
 | 8 | Contact and booking links | Not started |
 | 9 | SEO and structured data | Not started |
