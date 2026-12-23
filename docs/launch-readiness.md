@@ -7,7 +7,6 @@ What must happen before and just after launch. Details stay in the documents lin
 | Item | Why |
 | --- | --- |
 | Approve the page wording | [content-inventory.md](content-inventory.md) lists it, page by page |
-| The exact street address. It may be public, and is to be added later | For the Contact page and structured data |
 | Rename the Airbnb and Google listings | They still show the former name. The villa listing and the Google listing also have wrong or different details, listed in [ai-discoverability.md](ai-discoverability.md) |
 | Facebook and Instagram addresses, if any | For the footer and structured data |
 

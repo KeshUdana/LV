@@ -122,7 +122,7 @@ Anthropic publishes [one address list](https://claude.com/crawling/bots.json) fo
 
 | Guest question | Answered? | Where |
 | --- | --- | --- |
-| Where is it? | Town and country only. No street address yet | Home, Contact, Tangalle, footer |
+| Where is it? | Yes. The street address is on Contact, and the town is on the other pages listed | Contact, Home, Tangalle, footer |
 | What can I stay in? | Yes | Home, Stay |
 | How many guests? | Yes: villa 5, cabin 2 | Home, Stay, Contact |
 | Bedrooms, bathrooms and beds? | Yes. Beds on Stay only | Home, Stay, Contact |
@@ -169,7 +169,7 @@ The photographs here and on Airbnb show the same property. The site does not lin
 | Approve or change the three wording suggestions | Owner | Requires owner confirmation |
 | Rename both Airbnb listings, and correct the villa's air conditioning and pool | Owner | Requires owner confirmation |
 | Resolve the Google listing: control, name, phone and website | Owner | Requires owner confirmation |
-| Street address and pool hours | Owner | Requires owner confirmation |
+| Pool hours | Owner | Requires owner confirmation |
 | The settings in section C | Whoever connects the domain, Phase 12 | Requires Cloudflare dashboard access |
 | The live checks below | After launch | Not yet possible |
 
@@ -194,7 +194,7 @@ The photographs here and on Airbnb show the same property. The site does not lin
 | robots.txt, sitemap and five pages, requested as a browser and as the 10 crawlers | 77 of 77 returned 200 with identical content, no cookies and no `noindex` |
 | Every image and style file linked in the HTML | 518 of 518 returned 200 |
 | Preview pages | Still `noindex` |
-| Built files before and after this phase | Only robots.txt differs |
+| Built files before and after this phase | Only robots.txt differed. The street address was added afterwards, to the Contact page and the structured data |
 
 These requests carried a crawler's name but came from our own computer. **They do not show that any real crawler has reached the site.** Anthropic's page gives no full User-Agent strings, so its three crawlers were tested by name only.
 

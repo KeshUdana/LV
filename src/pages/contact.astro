@@ -56,6 +56,19 @@ const { accommodations, contact, location, name } = property;
       </div>
       <div class="prose">
         <p class="lead">{name} is in {location.town}, on the southern coast of {location.country}.</p>
+        {
+          location.address && (
+            <address class="location__address">
+              {name}
+              {[...location.address.streetLines, location.town, location.country].map((line) => (
+                <>
+                  <br />
+                  {line}
+                </>
+              ))}
+            </address>
+          )
+        }
         <p>
           Our <a href="/tangalle/">short guide to {location.town}</a> has the beaches, temples and wildlife we recommend
           nearby.
@@ -142,6 +155,10 @@ const { accommodations, contact, location, name } = property;
 
   .location__heading {
     margin-top: var(--space-xs);
+  }
+
+  .location__address {
+    font-style: normal;
   }
 
   .booking {

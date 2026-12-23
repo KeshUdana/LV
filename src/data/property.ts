@@ -19,8 +19,8 @@ export interface Coordinates {
 }
 
 export interface PostalAddress {
-  street: string;
-  locality: string;
+  /** Everything before the town, one entry for each line, spelled as the owner writes it. */
+  streetLines: readonly string[];
   postalCode: string | null;
 }
 
@@ -104,7 +104,10 @@ export const property: Property = {
     town: 'Tangalle',
     country: 'Sri Lanka',
     countryCode: 'LK',
-    address: null,
+    address: {
+      streetLines: ['Dhamaniyagaha watta', 'Pattalegoda Road', 'Pallikudawa'],
+      postalCode: null,
+    },
     coordinates: { latitude: 6.0185537, longitude: 80.7877539 },
   },
   contact: {

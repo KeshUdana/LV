@@ -21,6 +21,7 @@ Given by Keshawa on 23 December 2026:
 
 | Fact | Value |
 | --- | --- |
+| Street address | Dhamaniyagaha watta, Pattalegoda Road, Pallikudawa, Tangalle. Spelled as Keshawa wrote it. May be public. No postal code was given |
 | Hosts | Eshantha and Chandi, each with a photograph supplied for the site. Chandi is the manager |
 | Map position | 6.0185537, 80.7877539, from the Google Maps link Keshawa sent. It is the existing Google listing, which still carries the former name, so do not link to it yet. The position itself may be public, and is in the structured data |
 | Places on the Tangalle page | Keshawa recommends all eight |
@@ -72,7 +73,6 @@ The listings also state things nobody has confirmed for the website, so they are
 | --- | --- |
 | Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
-| Exact postal address. Keshawa agreed on 23 December 2026 that it may be public, and will supply it later | Before it appears on the site or in structured data |
 | Google listing renamed to Leknin Villa | Before any link to it |
 | Name of the nearest beach. The sources disagree | Before the site names one |
 | The hosts' own tips, such as where to eat or which market to visit | Optional, for the Tangalle page |
@@ -143,7 +143,7 @@ The facts about each place are from research, with sources in [tangalle-research
 | Text | Basis |
 | --- | --- |
 | "Get in touch." and "Have a question about staying at Leknin Villa? We'd be happy to hear from you." | Suggested by Keshawa for Phase 8 |
-| "Leknin Villa is in Tangalle, on the southern coast of Sri Lanka" | Confirmed town. The page gives no address, map or directions |
+| "Leknin Villa is in Tangalle, on the southern coast of Sri Lanka" | Confirmed town. The street address is under it. The page gives no map or directions |
 | "Reservations and payment are made on Airbnb" | Keshawa's rule that guests never book through this website |
 
 The page promises no reply times and gives no opening hours, because none are confirmed.
