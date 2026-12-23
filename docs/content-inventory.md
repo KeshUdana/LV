@@ -166,7 +166,7 @@ The old website made these claims. The Phase 0 research found them wrong, unsupp
 
 These do not block development, but must be settled before launch.
 
-1. **Google Business Profile.** Google Maps already has a listing under the property's previous name. Do not create another yet. First check whether the property is eligible, who controls the existing listing, and how Google wants the rename handled.
+1. **Google Business Profile.** Google Maps already has a listing under the property's previous name. Do not create another yet. First check whether the property is eligible, who controls the existing listing, and how Google wants the rename handled. On 23 December 2026 it also showed a different phone number from the one confirmed for this site.
 2. **Old enquiry database and old domain.** See "Risks left by the old website" in [security.md](security.md).
 3. **Airbnb listings.** The owner is renaming both to Leknin Villa. The villa listing also needs two corrections: it says there is no air conditioning, and that the pool is private.
 4. **Booking.com.** Settled: there is no listing for now.

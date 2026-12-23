@@ -110,8 +110,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 
 ## Search and AI crawlers
 
-- `robots.txt` allows every crawler. OAI-SearchBot, which feeds ChatGPT search, has its own explicit rule. GPTBot, which gathers training data, is allowed by the general rule. Changing that needs approval.
-- Cloudflare's own AI crawler settings can override `robots.txt`. Check them when the domain is connected.
+- `robots.txt` allows every crawler. The crawlers behind ChatGPT, Claude and Perplexity search are named in one group. GPTBot and ClaudeBot, which gather training data, are allowed by the general rule. Changing that needs approval.
+- Cloudflare's own AI crawler settings can override `robots.txt`. The settings to choose when the domain is connected are in [ai-discoverability.md](ai-discoverability.md).
 - Every public page takes its unique title and description from `seo.ts`. Titles, canonical addresses, the sitemap, share tags and icons are explained in [seo.md](seo.md), and Schema.org data in [structured-data.md](structured-data.md).
 - `/design-preview/` and `/layout-preview/` are internal review pages, also marked `noindex, nofollow`. Keep them out of the sitemap and the navigation, and delete them before launch.
 
@@ -128,7 +128,7 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 6 | Gallery | Done |
 | 7 | Hosts and Tangalle guide | Done |
 | 8 | Contact and booking links | Done |
-| 9 | SEO and structured data | Awaiting review |
-| 10 | AI crawler access | Not started |
+| 9 | SEO and structured data | Done |
+| 10 | AI crawler access | Awaiting review |
 | 11 | Security, accessibility and performance | Not started |
 | 12 | Final testing and launch | Not started |

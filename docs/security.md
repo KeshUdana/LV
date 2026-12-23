@@ -18,7 +18,8 @@ Set in `public/_headers`, which Cloudflare applies to every file it serves.
 The policy has no `'unsafe-inline'`. To keep it that way, `astro.config.mjs` writes all CSS and scripts to separate files. The structured data in each page is JSON, which browsers do not run, so the policy does not block it. Two things to watch:
 
 - **Astro's image components** can add inline styles for some layout options. Check the browser console in Phase 4.
-- **Cloudflare features that edit pages**, such as Email Address Obfuscation and Rocket Loader, add scripts to the HTML. Turn them off when the domain is connected.
+- **Cloudflare features that edit pages**, such as Email Address Obfuscation and Rocket Loader, add scripts to the HTML. Turn them off when the domain is connected. Obfuscation is on by default and also hides the email address from search and AI crawlers.
+- **Bot Fight Mode** adds a script too, and can challenge search and AI crawlers with no way to make exceptions. Leave it off. See [ai-discoverability.md](ai-discoverability.md).
 
 ## HTTPS and HSTS
 
