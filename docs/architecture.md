@@ -19,7 +19,7 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/data/property.ts` | Every business fact, typed |
 | `src/data/links.ts` | Navigation, booking and contact addresses, built from the property facts |
 | `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
-| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar` |
+| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero` and `PropertyIntroduction` |
 | `src/pages/` | One file per page |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
 | `src/styles/base.css` | Reset, headings, links and focus outline |
@@ -28,7 +28,7 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/styles/fonts.css` | Font faces and size-matched fallbacks |
 | `src/styles/global.css` | Imports the other style files, in order |
 | `src/assets/fonts/` | Font files and their licences |
-| `src/assets/images/` | The logo, and later the photographs |
+| `src/assets/images/` | The logo and photographs. Sources are in [phase-4-image-selection.md](phase-4-image-selection.md) |
 | `public/_headers` | Response headers, read by Cloudflare |
 | `public/robots.txt` | Crawler rules |
 | `wrangler.jsonc` | Cloudflare deployment settings |
@@ -79,7 +79,6 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 - Cloudflare's own AI crawler settings can override `robots.txt`. Check them when the domain is connected.
 - Every page must pass a unique title and description to `BaseLayout`, which adds the canonical address.
 - The sitemap, share images and structured data belong to Phase 9. Add the `Sitemap:` line to `robots.txt` at the same time as the sitemap.
-- The current index page is temporary and marked `noindex`. Remove that when the real home page replaces it.
 - `/design-preview/` and `/layout-preview/` are internal review pages, also marked `noindex`. Keep them out of the sitemap and the navigation, and delete them before launch.
 
 ## Roadmap
@@ -89,8 +88,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 0 | Research and blueprint | Done |
 | 1 | Foundation | Done |
 | 2 | Design system and typography | Done |
-| 3 | Header, navigation and footer | Awaiting review |
-| 4 | Home page hero and introduction | Not started |
+| 3 | Header, navigation and footer | Done |
+| 4 | Home page hero and introduction | Awaiting review |
 | 5 | Accommodation and facilities | Not started |
 | 6 | Gallery | Not started |
 | 7 | Story, experiences and location | Not started |

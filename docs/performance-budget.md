@@ -2,24 +2,30 @@
 
 These limits apply to the home page on a phone, on a first visit, before scrolling. Images deferred until the visitor scrolls do not count. The limits are targets: do not ruin a photograph to meet one. Raise it with the owner instead.
 
-| Measure | Limit | Phase 3 |
+| Measure | Limit | Phase 4 |
 | --- | --- | --- |
-| Total transfer, compressed | 350 KB | about 52 KB |
-| Hero image | 130 KB | none yet |
+| Total transfer, compressed | 350 KB | 230 to 262 KB |
+| Hero image | 130 KB | 92 to 124 KB |
 | Fonts | 80 KB | 43.4 KB in 2 files |
 | Logo, compressed | none set | 4.7 KB |
-| CSS, compressed | 15 KB | 3.2 KB |
+| CSS, compressed | 15 KB | 3.6 KB |
 | JavaScript, compressed | 5 KB | 0 |
-| HTML, compressed | 20 KB | 1.1 KB |
+| HTML, compressed | 20 KB | 2.3 KB |
 | Third-party requests | 0 | 0 |
 
-Phase 3 figures are gzip sizes of the built files on 22 December 2026. The home page is temporary, so they show the cost of the foundation, design system and site shell, not of the finished site. The styles for `/design-preview/` are a separate 1 KB file that only that page loads.
+Phase 4 figures were measured in Chrome at phone sizes on 22 December 2026, against the built site served by Wrangler. HTML, CSS and logo are gzip sizes. The lower figures are for double-density phones, the higher ones for triple-density phones. The total includes the introduction photograph (79 KB): it is lazy-loaded, but Chrome fetches it early because it is close to the first screen. The styles for `/design-preview/` are a separate 1 KB file that only that page loads.
 
-| Experience, simulated slow 4G | Limit |
-| --- | --- |
-| Largest Contentful Paint | 2.5 s, aiming for 2.0 s |
-| Interaction to Next Paint | 200 ms |
-| Cumulative Layout Shift | 0.1, aiming for 0.05 |
+| Experience, simulated slow 4G | Limit | Phase 4 |
+| --- | --- | --- |
+| Largest Contentful Paint | 2.5 s, aiming for 2.0 s | 2.0 s in Lighthouse; 2.1 to 2.5 s on a triple-density phone |
+| Interaction to Next Paint | 200 ms | Not measured; the page has no scripts to delay it |
+| Cumulative Layout Shift | 0.1, aiming for 0.05 | 0; 0.01 at 320px wide |
+
+### Exceptions
+
+- **Browsers without AVIF** get WebP, where the largest phone hero is 212 KB. Current versions of the main browsers support AVIF, so few visitors are affected.
+- **Triple-density phones** get a hero up to 960px wide, about 2.5 image pixels for each screen pixel instead of 3. The difference is hard to see, and a larger version was 164 KB.
+- **Tablets and desktops** get their own crops, 70 to 207 KB in the sizes tested. The 130 KB limit is for phones.
 
 ## Rules
 
@@ -40,4 +46,4 @@ cat dist/_astro/*.css | gzip -9c | wc -c
 ls -l dist/_astro
 ```
 
-From Phase 4, also run Lighthouse in mobile mode against `npm run preview`.
+Also run Lighthouse in mobile mode against `npm run preview`. Phase 4 scored 99 for performance and 100 for accessibility.

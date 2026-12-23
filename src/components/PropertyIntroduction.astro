@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import garden from '../assets/images/garden-from-veranda.jpg';
+import { property } from '../data/property';
+
+const { location, name } = property;
+---
+
+<section class="section" aria-labelledby="introduction-heading">
+  <div class="container introduction">
+    <div class="prose">
+      <h2 id="introduction-heading">Two places to stay, one garden to share</h2>
+      <p class="lead">
+        {name} is a small property in {location.town}, with a villa and a separate cabin set among lawns, paved paths
+        and shade trees.
+      </p>
+      <p>
+        The villa suits a family or a few friends. The cabin, with its steep roof and tall windows, is made for two.
+        Both open onto the garden and its swimming pool.
+      </p>
+    </div>
+
+    <figure class="photo photo--portrait">
+      <div class="photo__frame">
+        <Picture
+          src={garden}
+          alt="View from a timber-posted veranda across the lawn and paved paths to the swimming pool"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[400, 640, 800]}
+          sizes="(min-width: 80rem) 520px, (min-width: 40rem) 42vw, calc(100vw - 2.5rem)"
+          quality={47}
+          loading="lazy"
+        />
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .introduction {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  @media (min-width: 40rem) {
+    .introduction {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: var(--space-component);
+    }
+  }
+</style>

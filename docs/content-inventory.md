@@ -40,13 +40,28 @@ Keep these out of `property.ts` until the owner has checked them.
 | Item | Needed by |
 | --- | --- |
 | Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
-| Newer Airbnb photographs, as original files | Phase 4 |
+| Confirmation that the property holds the rights to the Airbnb photographs in use | Before launch |
 | Hosts' names as they should appear, their story and a photo | Phase 7 |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
 | Postal address and map coordinates | Phase 7 |
-| Guest reviews the owner may quote, with their source | Phase 4 |
+| Guest reviews the owner may quote, with their source | Before any review section |
 | Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
 | Working Booking.com link | Phase 8, optional |
+
+## Home page wording, for the owner to approve
+
+| Text | Basis |
+| --- | --- |
+| Headline: "A quieter kind of escape." | Draft marketing line, not a confirmed tagline |
+| "Small property", "lawns, paved paths and shade trees", "steep roof and tall windows" | What the photographs show |
+| "Suits a family or a few friends", "made for two" | The confirmed guest numbers: 5 and 2 |
+| "Two places to stay, one garden to share" | Tells villa guests that the garden is shared. Airbnb lists the villa's pool as private, although cabin guests also use it |
+
+### Host story draft
+
+Not published. This condenses the story on the old website and adds nothing to it. The hosts have not approved it: they need to confirm the events, put it in their own words and decide which names appear.
+
+> The hosts and their family stopped here by chance. They were drawn to the trees and the birds, and made a retreat of their own.
 
 ## Do not use
 
