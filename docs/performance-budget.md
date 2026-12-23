@@ -62,6 +62,19 @@ With JavaScript turned off, browsers ignore lazy loading by design, so the whole
 
 The home page gained two host portraits, 7 to 21 KB each as AVIF and lazy-loaded near the end of the page. Its HTML is 3.9 KB compressed. No layout shift, and axe found no problems at 320, 375, 390, 768 and 1440px.
 
+### Phase 8: the Contact page
+
+| Measure | Result |
+| --- | --- |
+| HTML and CSS, compressed | 2.3 KB and 3.8 KB. No JavaScript |
+| First visit | 118 KB on a double-density phone, 142 KB at triple density, 95 KB on a double-density tablet or a 1440px desktop |
+| Photographs | One, the villa's veranda. It loads first, because it is on the first screen on tablets and desktops |
+| Layout shift | 0 |
+| Largest Contentful Paint, slow 4G, triple-density phone | 1.7 s, the median of three, measured as in Phase 6 |
+| Accessibility | axe found no problems at 320, 375, 390, 768, 1024 and 1440px |
+
+The other pages gained one line of HTML each and are otherwise unchanged.
+
 ### Exceptions
 
 - **Browsers without AVIF** get WebP, where the largest phone hero is 212 KB. Current versions of the main browsers support AVIF, so few visitors are affected.

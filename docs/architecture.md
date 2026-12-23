@@ -43,7 +43,7 @@ The design rules are in [design-system.md](design-system.md).
 
 `BaseLayout` gives every page a skip link, the header, one `main`, the footer and the phone action bar. Only `/design-preview/` turns this off, with `shell={false}`.
 
-Every Book button points to `/stay/#choose-your-stay`, the choice between the villa and the cabin. Keep that `id`. The navigation also points to `/contact/`. **That page does not exist yet, so the link returns 404 until Phase 8.**
+Every Book button points to `/stay/#choose-your-stay`, the choice between the villa and the cabin. Keep that `id`.
 
 ### The two stays
 
@@ -66,6 +66,12 @@ A lightbox was considered. The browser's built-in `popover` feature could show t
 ### The Tangalle page
 
 `destination.ts` holds every place, and `DestinationSection` draws one group of them. A place marked `pending` stays off the page. Record a source in [tangalle-research.md](tangalle-research.md) before adding one. Locations are described from Tangalle town, so they stay useful whichever way a guest arrives.
+
+### The Contact page
+
+`contact.astro` holds ordinary links: `https://wa.me/` for WhatsApp, `tel:` and `mailto:`. All three are built in `links.ts` from the property facts, and the header, footer, action bar and other pages use the same ones. The page has no form, map or widget. Its Airbnb buttons come from `BookingLink`.
+
+`BaseLayout` turns off automatic phone number links (`format-detection`). Without that, an iPhone would turn the WhatsApp number, which is plain text, into a link that starts a phone call.
 
 ### Differences from the suggested structure
 
@@ -118,8 +124,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 4 | Home page hero and introduction | Done |
 | 5 | Accommodation and facilities | Done |
 | 6 | Gallery | Done |
-| 7 | Hosts and Tangalle guide | Awaiting review |
-| 8 | Contact and booking links | Not started |
+| 7 | Hosts and Tangalle guide | Done |
+| 8 | Contact and booking links | Awaiting review |
 | 9 | SEO and structured data | Not started |
 | 10 | AI crawler access | Not started |
 | 11 | Security, accessibility and performance | Not started |
