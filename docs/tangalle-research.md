@@ -2,7 +2,7 @@
 
 Sources for every fact in `src/data/destination.ts`, all accessed on 23 December 2026. This is an internal record. The website does not show it.
 
-**The owner has not confirmed any of these places yet.** Someone local should read the page before launch.
+**Keshawa recommended all eight places on 23 December 2026.** That covers the choice of places, not each detail, so someone local should still read the page before launch.
 
 ## How far to trust the sources
 
@@ -16,18 +16,18 @@ The official tourism site, srilanka.travel, has pages for Udawalawe and Galle Fo
 
 ## Places on the page
 
-| Place | What we say | Sources | Level | Owner confirmed |
+| Place | What we say | Sources | Level | Recommended by Keshawa |
 | --- | --- | --- | --- | --- |
-| Tangalle | Town with a harbour in Hambantota District, beaches on both sides, quieter than resorts further west | [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), OpenStreetMap | Established, supporting | No |
-| Medaketiya Beach | Long straight sand with guesthouses, north-east of town. Steep shore and dangerous currents in places | [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), OpenStreetMap | Established, supporting | No |
-| Goyambokka | Rocky headland with a beach on either side, south-west of town. Reports differ on swimming | [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), OpenStreetMap | Established, supporting | No |
-| Hummanaya Blowhole | Sea spray forced up through rocks at Kudawella. Named after its sound. Highest from April to September, and may do little on calm days | [Love Sri Lanka](https://www.lovesrilanka.org/hummanaya-blow-hole/), [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), [Wikipedia](https://en.wikipedia.org/wiki/Hummanaya) | Established, supporting | No |
-| Mulkirigala Rock Temple | Buddhist temple on a rock: terraces, painted caves, reclining Buddhas, wide view. Dress and photography rules | [Daily FT, 2014](https://www.ft.lk/FT-Lite/majestic-mulkirigala-monolith/6-245556), [Love Sri Lanka](https://www.lovesrilanka.org/mulkirigala-rock-temple/), [Wikipedia](https://en.wikipedia.org/wiki/Mulkirigala_Raja_Maha_Vihara) | Established, supporting | No |
-| Rekawa turtle beach | Turtles nest after dark. A community project protects nests and guides visitors. Most from April to July, few from October to January. Rules on light and touching | [Turtle Watch Rekawa](https://www.turtlewatchrekawa.org/read-before-visit-us), [News 1st, September 2026](https://newsfirst.lk/2026/09/03/village-that-saved-turtles-rekawa-honours-its-conservation-heroes) | Official (the project), established | No |
-| Kalametiya Bird Sanctuary | Two linked lagoons with mangroves, reeds and salt marsh. Birds all year, migrants from about November to March | [IUCN report, 2005](https://portals.iucn.org/library/sites/library/files/documents/2005-045.pdf), [Mongabay, 2023](https://news.mongabay.com/2023/07/photos-sri-lankas-kalametiya-lagoon-draws-tourists-to-see-native-and-migrant-birds/), [Love Sri Lanka](https://www.lovesrilanka.org/kalametiya-bird-sanctuary/) | Established | No |
-| Udawalawe National Park | Grassland and scrub round a reservoir, resident elephants, guided safaris | [Sri Lanka Tourism](https://www.srilanka.travel/bliss/places/udawalawe), [Wikipedia](https://en.wikipedia.org/wiki/Udawalawe_National_Park) | Official, supporting | No |
-| Galle Fort | Fortified old town founded by the Portuguese in the 16th century, World Heritage Site, ramparts and small streets | [UNESCO](https://whc.unesco.org/en/list/451), [Sri Lanka Tourism](https://www.srilanka.travel/bliss/places/galle-fort) | Official | No |
-| Sea safety | Dangerous surf or rip currents at some times of the year; ask locally | [UK government travel advice](https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security) | Official (UK) | No |
+| Tangalle | Town with a harbour in Hambantota District, beaches on both sides, quieter than resorts further west | [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), OpenStreetMap | Established, supporting | Not asked |
+| Medaketiya Beach | Long straight sand with guesthouses, north-east of town. Steep shore and dangerous currents in places | [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), OpenStreetMap | Established, supporting | Yes |
+| Goyambokka | Rocky headland with a beach on either side, south-west of town. Reports differ on swimming | [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), OpenStreetMap | Established, supporting | Yes |
+| Hummanaya Blowhole | Sea spray forced up through rocks at Kudawella. Named after its sound. Highest from April to September, and may do little on calm days | [Love Sri Lanka](https://www.lovesrilanka.org/hummanaya-blow-hole/), [Rough Guides](https://www.roughguides.com/sri-lanka/south/tangalla-around/), [Wikipedia](https://en.wikipedia.org/wiki/Hummanaya) | Established, supporting | Yes |
+| Mulkirigala Rock Temple | Buddhist temple on a rock: terraces, painted caves, reclining Buddhas, wide view. Dress and photography rules | [Daily FT, 2014](https://www.ft.lk/FT-Lite/majestic-mulkirigala-monolith/6-245556), [Love Sri Lanka](https://www.lovesrilanka.org/mulkirigala-rock-temple/), [Wikipedia](https://en.wikipedia.org/wiki/Mulkirigala_Raja_Maha_Vihara) | Established, supporting | Yes |
+| Rekawa turtle beach | Turtles nest after dark. A community project protects nests and guides visitors. Most from April to July, few from October to January. Rules on light and touching | [Turtle Watch Rekawa](https://www.turtlewatchrekawa.org/read-before-visit-us), [News 1st, September 2026](https://newsfirst.lk/2026/09/03/village-that-saved-turtles-rekawa-honours-its-conservation-heroes) | Official (the project), established | Yes |
+| Kalametiya Bird Sanctuary | Two linked lagoons with mangroves, reeds and salt marsh. Birds all year, migrants from about November to March | [IUCN report, 2005](https://portals.iucn.org/library/sites/library/files/documents/2005-045.pdf), [Mongabay, 2023](https://news.mongabay.com/2023/07/photos-sri-lankas-kalametiya-lagoon-draws-tourists-to-see-native-and-migrant-birds/), [Love Sri Lanka](https://www.lovesrilanka.org/kalametiya-bird-sanctuary/) | Established | Yes |
+| Udawalawe National Park | Grassland and scrub round a reservoir, resident elephants, guided safaris | [Sri Lanka Tourism](https://www.srilanka.travel/bliss/places/udawalawe), [Wikipedia](https://en.wikipedia.org/wiki/Udawalawe_National_Park) | Official, supporting | Yes |
+| Galle Fort | Fortified old town founded by the Portuguese in the 16th century, World Heritage Site, ramparts and small streets | [UNESCO](https://whc.unesco.org/en/list/451), [Sri Lanka Tourism](https://www.srilanka.travel/bliss/places/galle-fort) | Official | Yes |
+| Sea safety | Dangerous surf or rip currents at some times of the year; ask locally | [UK government travel advice](https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security) | Official (UK) | Not asked |
 
 "Allow most of a day" for the two day trips is our own advice, from how far they are on the map. It is not a travel time.
 
@@ -40,13 +40,13 @@ The official tourism site, srilanka.travel, has pages for Udawalawe and Galle Fo
 
 Directions on the page are from the centre of Tangalle town on OpenStreetMap to each place on OpenStreetMap or Wikipedia. Kalametiya's is from the written sources. They are not measured from the property.
 
-The property's own position is still unconfirmed, so the site has no map, no directions link, and no distance or travel time. The coordinates on the old website are wrong and must not be used. The position on the existing Google listing needs the owner's confirmation first.
+Keshawa confirmed the property's position on 23 December 2026. It is in `property.ts`. The page still gives no distance or travel time, because none has been measured by road. The coordinates on the old website are wrong and must not be used.
 
 ## Left out on purpose
 
 | Subject | Reason |
 | --- | --- |
-| The nearest beach, and Pallikudawa and Marakkalagoda by name | The sources disagree and the owner has not said |
+| The nearest beach, and Pallikudawa and Marakkalagoda by name | The sources disagree and the owner has not said. OpenStreetMap shows two unnamed beaches about equally close to the property, so the map does not settle it |
 | Opening times and entry fees | They change, and the sources disagree |
 | Heights, dates and records, such as "second largest blowhole in the world" | Weak or conflicting sources, and guests do not need them |
 | Turtle hatcheries and any handling of baby turtles | The Rekawa project asks visitors not to |
@@ -71,4 +71,4 @@ Do not photograph turtles with a flash or white light.
 
 - Every link on the page.
 - The Rekawa project's season and rules.
-- With the owner: names, directions and whether they would recommend each place.
+- With the owner: names, directions and the advice for each place.

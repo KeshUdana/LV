@@ -60,7 +60,7 @@ With JavaScript turned off, browsers ignore lazy loading by design, so the whole
 | Largest Contentful Paint, slow 4G, triple-density phone | 2.0 s, the median of three (1.8 to 2.1 s), measured as in Phase 6 |
 | Accessibility | axe found no problems at 320, 375, 390, 768 and 1440px |
 
-The home page looks the same and downloads the same photographs. Its CSS grew slightly because it includes the styles of the unpublished host story.
+The home page gained two host portraits, 7 to 21 KB each as AVIF and lazy-loaded near the end of the page. Its HTML is 3.6 KB compressed. No layout shift, and axe found no problems at 320, 375, 390, 768 and 1440px.
 
 ### Exceptions
 

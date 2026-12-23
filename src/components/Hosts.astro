@@ -1,0 +1,57 @@
+---
+import { hosts } from '../data/hosts';
+import StayPhoto from './StayPhoto.astro';
+---
+
+<section class="section" aria-labelledby="hosts-heading">
+  <div class="container hosts">
+    <h2 id="hosts-heading">Meet your hosts</h2>
+    <ul class="hosts__list" role="list">
+      {
+        hosts.map(({ name, photo }) => (
+          <li class="host">
+            {/* 540px is the full size of the smaller original. */}
+            <StayPhoto photo={photo} shape="portrait" widths={[280, 400, 540]} sizes="(min-width: 40rem) 260px, 44vw" />
+            <h3>{name}</h3>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hosts {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .hosts__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 16.25rem));
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .host {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+  }
+
+  @media (min-width: 40rem) {
+    .hosts__list {
+      gap: var(--space-lg);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hosts {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: var(--space-component);
+    }
+  }
+</style>

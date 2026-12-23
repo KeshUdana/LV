@@ -21,9 +21,9 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/data/stays.ts` | Photographs of each stay with their descriptions, and wording built from the facts, such as "2 pm" and the grouped facilities |
 | `src/data/gallery.ts` | The gallery's sections, photographs, captions and order |
 | `src/data/destination.ts` | The places on the Tangalle page. Sources are in [tangalle-research.md](tangalle-research.md) |
-| `src/data/host-story.ts` | The hosts' story and whether they have approved it |
+| `src/data/hosts.ts` | The hosts' names and photographs |
 | `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
-| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction`, `StayPreview` and `HostStory`. Tangalle page: `DestinationSection`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink`. Gallery: `GallerySection`, which also uses `StayPhoto` |
+| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction`, `StayPreview` and `Hosts`. Tangalle page: `DestinationSection`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink`. Gallery: `GallerySection`, which also uses `StayPhoto` |
 | `src/pages/` | One file per page |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
 | `src/styles/base.css` | Reset, headings, links and focus outline |
@@ -59,13 +59,13 @@ Each photograph is a link to a larger, uncropped WebP of itself, made by the `en
 
 A lightbox was considered. The browser's built-in `popover` feature could show the larger photograph on the page with a caption and a close button, also without JavaScript, for more HTML on each of the 23 photographs. It was left out because plain links do the job in every browser.
 
-### The host story
+### The hosts
 
-`HostStory` sits after the stays on the home page and draws nothing while `host-story.ts` says `pending`. To publish it, change that one object to `approved` with the words, names and photograph the hosts agreed to. TypeScript then asks for every part. The photograph and the names are optional.
+`Hosts` sits after the stays on the home page and shows each host in `hosts.ts`: a photograph and a name. A longer story was drafted and dropped at Keshawa's request.
 
 ### The Tangalle page
 
-`destination.ts` holds every place, and `DestinationSection` draws one group of them. A place marked `pending` stays off the page. Record a source in [tangalle-research.md](tangalle-research.md) before adding one. Locations are described from Tangalle town, because the property's own position is not confirmed.
+`destination.ts` holds every place, and `DestinationSection` draws one group of them. A place marked `pending` stays off the page. Record a source in [tangalle-research.md](tangalle-research.md) before adding one. Locations are described from Tangalle town, so they stay useful whichever way a guest arrives.
 
 ### Differences from the suggested structure
 
@@ -118,7 +118,7 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 4 | Home page hero and introduction | Done |
 | 5 | Accommodation and facilities | Done |
 | 6 | Gallery | Done |
-| 7 | Host story and Tangalle guide | Awaiting review. The story waits for the hosts' approval |
+| 7 | Hosts and Tangalle guide | Awaiting review |
 | 8 | Contact and booking links | Not started |
 | 9 | SEO and structured data | Not started |
 | 10 | AI crawler access | Not started |

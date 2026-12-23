@@ -114,9 +114,9 @@ Both use the same type, colours and parts, but each has its own layout so that n
 - Each place is a row under a gold line: name and location first, then the text. From 640px they sit side by side, and from 1024px the group's heading has its own column.
 - "Good to know" is in stone, for season, safety and etiquette.
 
-### The host story
+### The hosts
 
-A tall photograph on the left and a short text on the right, on ivory. On phones the photograph is 80% of the width, so the words stay the main thing. It also works without a photograph.
+Two tall portraits side by side, cut to the same shape, each with a name below. They stay at 260px wide or less, because one original is small. From 1024px the heading sits to their left.
 
 ### The home page hero
 
