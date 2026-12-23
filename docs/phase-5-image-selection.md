@@ -35,7 +35,7 @@ Descriptions for screen readers are in `src/data/stays.ts`, next to each photogr
 | --- | --- |
 | Villa's second bathroom | Not identifiable on the listing. The page shows one and says so |
 | Villa workspace | None that clearly shows a desk set up for work |
-| Air-conditioning units in the villa bedrooms | None shows one. See the open question in [content-inventory.md](content-inventory.md) |
+| Air-conditioning units in the villa bedrooms | None shows one, and the listing wrongly says there is none |
 | Cabin study desk | The only one also shows a television, which the listing says is not offered |
 | Villa kitchen | Strong orange cast from the lighting. A daylight photograph would be better |
 | King bedroom | Christmas cushions on the bed |

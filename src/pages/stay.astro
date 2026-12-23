@@ -4,7 +4,7 @@ import StayFacts from '../components/StayFacts.astro';
 import StayPhoto from '../components/StayPhoto.astro';
 import { emailHref, stayPath, whatsappHref } from '../data/links';
 import { property } from '../data/property';
-import { cabin, clockTime, guestLimit, propertyPhotographs, roomCount, stayPhotographs, villa } from '../data/stays';
+import { cabin, clockTime, count, guestLimit, propertyPhotographs, roomCount, stayPhotographs, villa } from '../data/stays';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const { contact, location, name } = property;
@@ -150,6 +150,7 @@ const small = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, 45vw';
       <div class="prose">
         <h2 id="garden-heading">The garden and the pool</h2>
         {grounds && <p>Around the villa and the cabin you will find {grounds}.</p>}
+        {property.poolAccess && <p>{property.poolAccess}</p>}
       </div>
       <div class="photo-pair photo-pair--mixed">
         <StayPhoto photo={propertyPhotographs.gardenPath} shape="landscape" sizes={wide} />
@@ -188,10 +189,11 @@ const small = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, 45vw';
           </tbody>
         </table>
         {
-          villa.mealsProvided === false && (
-            <p>Meals are not provided in the villa. Guests have the use of its kitchen.</p>
+          stays.every(({ mealsProvided }) => mealsProvided === false) && (
+            <p>Meals are not provided. The villa has a kitchen, and the cabin has a small pantry.</p>
           )
         }
+        {property.parkingSpaces && <p>The property has {count(property.parkingSpaces, 'parking space')}.</p>}
       </div>
     </div>
   </section>

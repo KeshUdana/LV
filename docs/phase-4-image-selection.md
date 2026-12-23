@@ -38,6 +38,6 @@ File sizes are in thousands of bytes. Interiors, bathrooms, night views and beac
 
 ## To confirm or replace
 
-- The owner should confirm that the property holds the rights to these photographs, including any taken by a hired photographer.
+- Keshawa confirmed on 23 December 2026 that the property holds the rights to the Airbnb photographs.
 - These are Airbnb's copies, not the camera originals. They are sharp enough to keep. Originals would help only on screens wider than 2560 px.
 - If the hero is ever retaken, use the same viewpoint with the bottle and orange object moved out of sight.

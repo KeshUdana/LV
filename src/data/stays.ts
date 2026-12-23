@@ -87,7 +87,7 @@ export const stayPhotographs = {
     },
     bedroom: {
       src: cabinBedroom,
-      alt: 'Cabin bed with a white canopy net, beside a shelf with a kettle and a small fridge',
+      alt: 'Cabin king bed with a white canopy net, beside a shelf with a kettle and a small fridge',
     },
     interior: {
       src: cabinInterior,
@@ -130,7 +130,7 @@ function findStay(id: AccommodationId): Accommodation {
 export const villa = findStay('villa');
 export const cabin = findStay('cabin');
 
-const count = (number: number, noun: string) => `${number} ${noun}${number === 1 ? '' : 's'}`;
+export const count = (number: number, noun: string) => `${number} ${noun}${number === 1 ? '' : 's'}`;
 
 export const guestLimit = (stay: Accommodation) => `Up to ${count(stay.maxGuests, 'guest')}`;
 

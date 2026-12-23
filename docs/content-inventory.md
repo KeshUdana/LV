@@ -27,29 +27,32 @@ Given by Keshawa on 22 and 23 December 2026, and compared with the live Airbnb l
 | --- | --- | --- | --- |
 | Guests | 5 | 2 | Yes |
 | Bedrooms | 2 | 1 | Yes |
-| Beds | One king with a crib; one queen and one single | One bed, size not stated | Yes |
+| Beds | One king with a crib; one queen and one single | One king | Yes; the cabin listing gives no size |
 | Bathrooms | 2 | 1, open-air with a hot shower | Yes |
-| Air conditioning | In the bedrooms | Yes | **Villa: no, see below.** Cabin: yes |
+| Air conditioning | In the bedrooms | Yes | **Villa: no, the listing is out of date.** Cabin: yes |
 | Other comfort | Wi-Fi | Ceiling fan, Wi-Fi | Yes |
 | Kitchen | Refrigerator, electric stove, kettle | Small pantry, kettle, minibar | Yes |
-| Practical | Workspace, washing machine | Study desk, one parking space | Yes |
+| Practical | Workspace, washing machine | Study desk | Yes |
 | Outdoors | Garden access | Its own veranda | Yes |
 | Check-in | 2 pm to 7 pm | 2 pm to 8 pm | Yes |
 | Check-out | Before 11 am | Before 12 noon | Yes |
-| Meals | Not provided | Not stated, so not mentioned | Villa only |
+| Meals | Not provided | Not provided | Villa: yes. Cabin: not stated |
 
-Shared grounds: garden swimming pool, lawns, paved paths and shade trees.
+Shared grounds: garden swimming pool, lawns, paved paths, shade trees and one parking space.
 
-## Questions for the owner
+## Answered by Keshawa on 23 December 2026
 
-| Question | Why it matters | On the site until answered |
+| Subject | Answer | On the site |
 | --- | --- | --- |
-| **Does each villa bedroom have air conditioning now?** | The owner confirmed it, but the live listing puts it under "not included", and a guest review there says the villa has none. The photographs show only fans | Says "Air-conditioned bedrooms", as confirmed. If it is wrong, set `airConditionedBedrooms` to `null` for the villa. If it is right, the listing needs correcting |
-| **Who may use the pool, and when?** | The villa listing says private and open 24 hours. The cabin listing says shared, with specific hours | Says only "garden swimming pool". `poolAccess` is `null` for both |
-| Is there one parking space in total, or one for each stay? | Each listing offers one. Parking was to be left out on 22 December, then listed for the cabin on 23 December | Shown for the cabin only |
-| Are meals provided for cabin guests? | The cabin listing does not say | Not mentioned |
-| Should the site mention housekeeping? | The villa listing says guests change the bed linen and tidy the rooms themselves | Not mentioned |
-| What size is the cabin bed? | The listing says only "1 bed" | "One bed" |
+| Villa air conditioning | Both bedrooms have it | "Air-conditioned bedrooms" |
+| Pool | Anyone staying can use it, so villa and cabin guests share it | Said in both lists of facts and in the garden section |
+| Parking | One space for the property. Two cars could fit in practice | "One space" only, in "Before you arrive" |
+| Meals | None, for either stay | Said in "Before you arrive" |
+| Cabin bed | King size | "One king bed" |
+| Tidying | Villa guests do it themselves; help can be arranged for a special need | Left out, at Keshawa's request |
+| Airbnb photographs | The property holds the rights | In use |
+
+Still open: **pool hours.** The villa listing says 24 hours and the cabin listing says specific hours. The site gives none.
 
 The listings also state things nobody has confirmed for the website, so they are left out: pets, smoking, quiet hours, parties, a hammock, a high chair, more kitchen equipment, land area, walking times and ratings.
 
@@ -58,7 +61,6 @@ The listings also state things nobody has confirmed for the website, so they are
 | Item | Needed by |
 | --- | --- |
 | Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
-| Confirmation that the property holds the rights to the Airbnb photographs in use | Before launch |
 | Hosts' names as they should appear, their story and a photo | Phase 7 |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
 | Postal address and map coordinates | Phase 7 |
@@ -74,7 +76,7 @@ The listings also state things nobody has confirmed for the website, so they are
 | Headline: "A quieter kind of escape." | Draft marketing line, not a confirmed tagline |
 | "Small property", "lawns, paved paths and shade trees", "steep roof and tall windows" | What the photographs show |
 | "Suits a family or a few friends", "made for two" | The confirmed guest numbers: 5 and 2 |
-| "Two places to stay, one garden to share" | Tells villa guests that the garden is shared. Airbnb lists the villa's pool as private, although cabin guests also use it |
+| "Two places to stay, one garden to share" | Tells villa guests that the garden is shared, which Keshawa confirmed for the pool on 23 December |
 
 ## Stay page wording, for the owner to approve
 
@@ -83,7 +85,7 @@ The listings also state things nobody has confirmed for the website, so they are
 | Heading: "Find your place at Leknin Villa." | Suggested by Keshawa for Phase 5 |
 | Villa: "tiled roof, high timber ceilings", "doors open onto the veranda, the lawn and the trees" | What the photographs show |
 | Cabin: "steep roof, tall windows and its own veranda", "timber floors", "in a corner of the garden" | Photographs and the cabin listing |
-| "Guests have the use of its kitchen" | Villa listing |
+| "The villa has a kitchen, and the cabin has a small pantry" | The facts above |
 
 ### Host story draft
 
@@ -102,7 +104,7 @@ The old website made these claims. The Phase 0 research found them wrong, unsupp
 - The old map coordinates, and every distance based on them.
 - "Five stars", "100+ happy guests" and the unsourced guest quotes.
 - The old attraction photographs, which have no recorded licence.
-- Minimum stay, pets and children policies, and the name of the nearest beach. Left out at Keshawa's request. So was parking, until the cabin's space was added in Phase 5.
+- Minimum stay, pets and children policies, and the name of the nearest beach. Left out at Keshawa's request. So was parking, until Phase 5.
 - Any former name of the property.
 
 ## Business tasks outside the website
@@ -111,5 +113,5 @@ These do not block development, but must be settled before launch.
 
 1. **Google Business Profile.** Google Maps already has a listing under the property's previous name. Do not create another yet. First check whether the property is eligible, who controls the existing listing, and how Google wants the rename handled.
 2. **Old enquiry database and old domain.** See "Risks left by the old website" in [security.md](security.md).
-3. **Airbnb names.** The owner is renaming both listings to Leknin Villa.
+3. **Airbnb listings.** The owner is renaming both to Leknin Villa. The villa listing also needs two corrections: it says there is no air conditioning, and that the pool is private.
 4. **Booking.com.** Ask for a working listing link, or confirmation that there is none.

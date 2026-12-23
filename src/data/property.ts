@@ -59,11 +59,6 @@ export interface Accommodation {
   /** `true` only where the owner has confirmed it. */
   airConditionedBedrooms: boolean | null;
   facilities: Facilities;
-  /**
-   * How guests may use the pool. `null` until the owner confirms it: say only
-   * "garden swimming pool", and call it neither private nor shared.
-   */
-  poolAccess: string | null;
   checkTimes: CheckTimes | null;
   mealsProvided: boolean | null;
   airbnbUrl: string | null;
@@ -89,6 +84,10 @@ export interface Property {
   accommodations: readonly Accommodation[];
   /** Facilities of the property as a whole, worded to sit in a sentence. `null` until confirmed. */
   sharedFacilities: readonly string[] | null;
+  /** Who may use the pool, as a sentence. No opening hours are confirmed. */
+  poolAccess: string | null;
+  /** For the whole property, not for each stay. */
+  parkingSpaces: number | null;
   /** Show no Booking.com link or button while this is `null`. */
   bookingComUrl: string | null;
   social: {
@@ -129,10 +128,9 @@ export const property: Property = {
       facilities: {
         comfort: ['Wi-Fi'],
         kitchen: ['Refrigerator', 'Electric stove', 'Kettle'],
-        outdoor: ['Garden access'],
+        outdoor: ['Garden access', 'Shared swimming pool'],
         practical: ['Workspace', 'Washing machine'],
       },
-      poolAccess: null,
       checkTimes: { checkInFrom: '14:00', checkInUntil: '19:00', checkOutBefore: '11:00' },
       mealsProvided: false,
       airbnbUrl: 'https://www.airbnb.com/rooms/1522893590581047482',
@@ -142,26 +140,27 @@ export const property: Property = {
       name: 'Cabin',
       summary: 'A steep roof, tall windows and a veranda of its own, in a corner of the garden.',
       description:
-        'A separate cabin with a steep roof, tall windows and its own veranda. Inside are timber floors and one bed under a high ceiling. The bathroom is open to the air.',
+        'A separate cabin with a steep roof, tall windows and its own veranda. Inside are timber floors and a king bed under a high ceiling. The bathroom is open to the air.',
       maxGuests: 2,
       bedrooms: 1,
-      beds: ['One bed'],
+      beds: ['One king bed'],
       bathrooms: 1,
       bathroomDetail: 'open-air with a hot shower',
       airConditionedBedrooms: true,
       facilities: {
         comfort: ['Ceiling fan', 'Wi-Fi'],
         kitchen: ['Small pantry', 'Kettle', 'Minibar'],
-        outdoor: ['Its own veranda'],
-        practical: ['Study desk', 'One parking space'],
+        outdoor: ['Its own veranda', 'Shared swimming pool'],
+        practical: ['Study desk'],
       },
-      poolAccess: null,
       checkTimes: { checkInFrom: '14:00', checkInUntil: '20:00', checkOutBefore: '12:00' },
-      mealsProvided: null,
+      mealsProvided: false,
       airbnbUrl: 'https://www.airbnb.com/rooms/1480985174894724855',
     },
   ],
   sharedFacilities: ['a garden swimming pool', 'lawns', 'paved paths', 'shade trees'],
+  poolAccess: 'Guests of the villa and the cabin share the pool.',
+  parkingSpaces: 1,
   bookingComUrl: null,
   social: {
     facebook: null,
