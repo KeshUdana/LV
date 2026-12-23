@@ -1,27 +1,20 @@
 ---
 import '../styles/global.css';
 import MobileActionBar from '../components/MobileActionBar.astro';
+import SEOHead from '../components/SEOHead.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { property } from '../data/property';
+import type { PageSeo } from '../data/seo';
 
 interface Props {
-  /** Unique page title, without the property name. Omit it on the home page. */
-  title?: string;
-  /** Unique summary of the page, about 150 characters. */
-  description: string;
-  /** Keeps unfinished pages out of search results. */
-  noindex?: boolean;
+  /** From `pages` in seo.ts. Temporary pages write their own, marked `noindex`. */
+  seo: PageSeo;
   /** Set to `false` only for a standalone page without the header and footer. */
   shell?: boolean;
 }
 
-const { title, description, noindex = false, shell = true } = Astro.props;
-
-const fullTitle = title
-  ? `${title} | ${property.name}`
-  : `${property.name} | A Stay in ${property.location.town}, ${property.location.country}`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const { seo, shell = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -31,14 +24,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     {/* Phone numbers are already links. Stops iPhones adding their own, which would dial the WhatsApp number. */}
     <meta name="format-detection" content="telephone=no" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={property.name} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    <SEOHead page={seo} />
   </head>
   <body>
     {shell && <a class="button skip-link" href="#main">Skip to content</a>}

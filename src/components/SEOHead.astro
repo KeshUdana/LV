@@ -1,0 +1,51 @@
+---
+import { property } from '../data/property';
+import { absoluteUrl, type PageSeo } from '../data/seo';
+import { shareImage } from '../data/share-image';
+import StructuredData from './StructuredData.astro';
+
+interface Props {
+  page: PageSeo;
+}
+
+const { page } = Astro.props;
+const { path, title, description, noindex = false } = page;
+
+// Stops the build if a page is given another page's details.
+if (path !== Astro.url.pathname) {
+  throw new Error(`${Astro.url.pathname} has the SEO details of ${path}`);
+}
+
+const canonicalUrl = absoluteUrl(path);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{
+  noindex ? (
+    <meta name="robots" content="noindex, nofollow" />
+  ) : (
+    <>
+      <link rel="canonical" href={canonicalUrl} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={property.name} />
+      <meta property="og:locale" content="en_LK" />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={shareImage.url} />
+      <meta property="og:image:width" content={String(shareImage.width)} />
+      <meta property="og:image:height" content={String(shareImage.height)} />
+      <meta property="og:image:alt" content={shareImage.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={shareImage.url} />
+      <meta name="twitter:image:alt" content={shareImage.alt} />
+      <StructuredData page={page} />
+    </>
+  )
+}

@@ -5,3 +5,5 @@ Allow: /
 # All other crawlers, including Googlebot and GPTBot
 User-agent: *
 Allow: /
+
+Sitemap: https://lekninvilla.com/sitemap.xml

@@ -75,6 +75,18 @@ The home page gained two host portraits, 7 to 21 KB each as AVIF and lazy-loaded
 
 The other pages gained one line of HTML each and are otherwise unchanged.
 
+### Phase 9: SEO
+
+| Measure | Result |
+| --- | --- |
+| HTML, compressed | 0.5 KB more on each page and 0.8 KB on Stay. The largest is Gallery, at 7.2 KB of the 20 KB allowed |
+| Site icon | 2 KB, once |
+| CSS and JavaScript | CSS unchanged. Still no JavaScript |
+| Home, first visit on a double-density phone | 274 KB of the 350 KB allowed |
+| Share and structured data photographs | Never downloaded by visitors |
+
+The page bodies and image priorities did not change, so the load times above still apply. They were not measured again.
+
 ### Exceptions
 
 - **Browsers without AVIF** get WebP, where the largest phone hero is 212 KB. Current versions of the main browsers support AVIF, so few visitors are affected.

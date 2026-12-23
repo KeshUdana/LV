@@ -4,15 +4,13 @@ import StayPhoto from '../components/StayPhoto.astro';
 import { galleryOpening, gallerySections } from '../data/gallery';
 import { bookingPath } from '../data/links';
 import { property } from '../data/property';
+import { pages } from '../data/seo';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const { location, name } = property;
+const { name } = property;
 ---
 
-<BaseLayout
-  title="Photo Gallery"
-  description={`Photographs of ${name} in ${location.town}: the villa and its rooms, the separate cabin, and the garden and swimming pool they share.`}
->
+<BaseLayout seo={pages.gallery}>
   <section class="opening" aria-labelledby="gallery-heading">
     <div class="container opening__text">
       <h1 id="gallery-heading">A closer look at {name}.</h1>

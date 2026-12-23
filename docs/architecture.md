@@ -22,9 +22,11 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/data/gallery.ts` | The gallery's sections, photographs, captions and order |
 | `src/data/destination.ts` | The places on the Tangalle page. Sources are in [tangalle-research.md](tangalle-research.md) |
 | `src/data/hosts.ts` | The hosts' names, photographs and story |
-| `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
-| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction`, `StayPreview` and `Hosts`. Tangalle page: `DestinationSection`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink`. Gallery: `GallerySection`, which also uses `StayPhoto` |
-| `src/pages/` | One file per page |
+| `src/data/seo.ts` | Address, title and description of every public page. Also the source of the sitemap |
+| `src/data/share-image.ts`, `src/data/structured-data.ts` | The photograph for link previews, and the Schema.org data |
+| `src/layouts/BaseLayout.astro` | HTML shell: `SEOHead` in the head, and the site shell below |
+| `src/components/` | Page head: `SEOHead` and `StructuredData`. Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction`, `StayPreview` and `Hosts`. Tangalle page: `DestinationSection`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink`. Gallery: `GallerySection`, which also uses `StayPhoto` |
+| `src/pages/` | One file per page, and `sitemap.xml.ts` |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
 | `src/styles/base.css` | Reset, headings, links and focus outline |
 | `src/styles/layout.css` | Containers, sections, columns, running text |
@@ -35,6 +37,7 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/assets/images/` | The logo and photographs. Sources are in the image selection notes for [Phase 4](phase-4-image-selection.md), [Phase 5](phase-5-image-selection.md) and [Phase 6](phase-6-image-selection.md) |
 | `public/_headers` | Response headers, read by Cloudflare |
 | `public/robots.txt` | Crawler rules |
+| `public/favicon.svg`, `favicon.png`, `apple-touch-icon.png` | Icons made from the logo's leaf. Keep their names |
 | `wrangler.jsonc` | Cloudflare deployment settings |
 
 The design rules are in [design-system.md](design-system.md).
@@ -109,9 +112,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 
 - `robots.txt` allows every crawler. OAI-SearchBot, which feeds ChatGPT search, has its own explicit rule. GPTBot, which gathers training data, is allowed by the general rule. Changing that needs approval.
 - Cloudflare's own AI crawler settings can override `robots.txt`. Check them when the domain is connected.
-- Every page must pass a unique title and description to `BaseLayout`, which adds the canonical address.
-- The sitemap, share images and structured data belong to Phase 9. Add the `Sitemap:` line to `robots.txt` at the same time as the sitemap.
-- `/design-preview/` and `/layout-preview/` are internal review pages, also marked `noindex`. Keep them out of the sitemap and the navigation, and delete them before launch.
+- Every public page takes its unique title and description from `seo.ts`. Titles, canonical addresses, the sitemap, share tags and icons are explained in [seo.md](seo.md), and Schema.org data in [structured-data.md](structured-data.md).
+- `/design-preview/` and `/layout-preview/` are internal review pages, also marked `noindex, nofollow`. Keep them out of the sitemap and the navigation, and delete them before launch.
 
 ## Roadmap
 
@@ -125,8 +127,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 5 | Accommodation and facilities | Done |
 | 6 | Gallery | Done |
 | 7 | Hosts and Tangalle guide | Done |
-| 8 | Contact and booking links | Awaiting review |
-| 9 | SEO and structured data | Not started |
+| 8 | Contact and booking links | Done |
+| 9 | SEO and structured data | Awaiting review |
 | 10 | AI crawler access | Not started |
 | 11 | Security, accessibility and performance | Not started |
 | 12 | Final testing and launch | Not started |

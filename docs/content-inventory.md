@@ -73,6 +73,7 @@ The listings also state things nobody has confirmed for the website, so they are
 | Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
 | Postal address | Before it appears on the site or in structured data |
+| Whether the map position may be published. The Phase 9 brief says not to use it | Before it appears on the site or in structured data |
 | Google listing renamed to Leknin Villa | Before any link to it |
 | Name of the nearest beach. The sources disagree | Before the site names one |
 | The hosts' own tips, such as where to eat or which market to visit | Optional, for the Tangalle page |

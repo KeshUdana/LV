@@ -4,16 +4,14 @@ import StayPhoto from '../components/StayPhoto.astro';
 import { destinationGroups } from '../data/destination';
 import { emailHref, whatsappHref } from '../data/links';
 import { property } from '../data/property';
+import { pages } from '../data/seo';
 import { propertyPhotographs } from '../data/stays';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const { contact, location, name } = property;
 ---
 
-<BaseLayout
-  title={`A Short Guide to ${location.town}`}
-  description={`Where to go around ${location.town} on ${location.country}’s southern coast: beaches, a blowhole, a rock temple, nesting turtles and two day trips, chosen by ${name}.`}
->
+<BaseLayout seo={pages.tangalle}>
   <section class="opening" aria-labelledby="tangalle-heading">
     <div class="container opening__text">
       <h1 id="tangalle-heading">Discover {location.town}.</h1>

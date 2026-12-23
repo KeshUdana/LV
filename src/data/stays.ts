@@ -146,6 +146,9 @@ export function clockTime(time: string): string {
   return `${hour % 12 || 12}${minutes} ${hour < 12 ? 'am' : 'pm'}`;
 }
 
+export const coolingLabel = (stay: Accommodation) =>
+  stay.bedrooms > 1 ? 'Air-conditioned bedrooms' : 'Air conditioning';
+
 export interface FactGroup {
   label: string;
   items: readonly string[];
@@ -154,14 +157,13 @@ export interface FactGroup {
 /** Everything confirmed about a stay, in groups. Groups with nothing confirmed are left out. */
 export function factGroups(stay: Accommodation): FactGroup[] {
   const { comfort, kitchen, outdoor, practical } = stay.facilities;
-  const cooling = stay.bedrooms > 1 ? 'Air-conditioned bedrooms' : 'Air conditioning';
   const bathrooms = [count(stay.bathrooms, 'bathroom'), stay.bathroomDetail].filter(Boolean).join(', ');
 
   return [
     { label: 'Guests', items: [guestLimit(stay)] },
     { label: 'Bedrooms', items: [count(stay.bedrooms, 'bedroom'), ...stay.beds] },
     { label: 'Bathrooms', items: [bathrooms] },
-    { label: 'Comfort', items: stay.airConditionedBedrooms ? [cooling, ...comfort] : comfort },
+    { label: 'Comfort', items: stay.airConditionedBedrooms ? [coolingLabel(stay), ...comfort] : comfort },
     { label: 'Kitchen', items: kitchen },
     { label: 'Outdoors', items: outdoor },
     { label: 'Practical', items: practical },
