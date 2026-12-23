@@ -124,7 +124,7 @@ Left out of the old text:
 | Toucans | They do not live in Sri Lanka |
 | Woodpeckers, peacocks and "quiet luxury by the poolside" | About the setting, not the hosts, and the birds are not confirmed |
 
-The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
+Keshawa approved the story the same day and added that Chandi is a good friend of Eshantha, which is the last line. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
 
 ## Tangalle page wording, for the owner to approve
 
