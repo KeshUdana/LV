@@ -406,6 +406,20 @@ const small = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, 45vw';
     border-top: 1px solid var(--color-accent);
   }
 
+  /* Phones with enlarged text: a tighter table, so that it fits the screen. */
+  @media (max-width: 19.99rem) {
+    :is(th, td) {
+      padding-right: var(--space-2xs);
+      letter-spacing: normal;
+      overflow-wrap: anywhere;
+    }
+
+    tbody th {
+      font-size: var(--text-body);
+      overflow-wrap: normal; /* Keeps "Villa" and "Cabin" whole. */
+    }
+  }
+
   @media (min-width: 64rem) {
     .arrival {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

@@ -90,15 +90,15 @@ A lightbox was considered. The browser's built-in `popover` feature could show t
 | `@astrojs/check` | Development | Checks types inside `.astro` files |
 | `wrangler` | Development | Previews the built site with its real headers, and deploys it |
 
-None of these reach the visitor's browser. Versions are pinned exactly.
+None of these reach the visitor's browser. Versions are pinned exactly. `overrides` in `package.json` gives `svgo`, which Astro installs, patched versions of two packages. The reason, and when to remove it, are in [security-audit.md](security-audit.md).
 
 ## Cloudflare
 
 `wrangler.jsonc` describes an assets-only Worker: it has no `main` script. Cloudflare serves `dist/` as follows.
 
 - **Addresses:** `/stay/index.html` is served at `/stay/`. Other spellings redirect to it.
-- **Missing pages:** Cloudflare returns a 404 status. It will show `404.html` once a later phase adds that page; until then the response is empty.
-- **Headers and caching:** set in `public/_headers`. Hashed files in `/_astro/` are cached for a year. Everything else is rechecked on each visit, which is Cloudflare's default.
+- **Missing pages:** Cloudflare returns a 404 status. The page shown is `404.html`, built from `src/pages/404.astro`. It is not in `seo.ts`, so it stays out of the sitemap.
+- **Headers and caching:** set in `public/_headers`, and explained in [security.md](security.md). Hashed files in `/_astro/` are cached for a year. Everything else is rechecked on each visit, which is Cloudflare's default.
 - **Redirects:** none are needed yet. When they are, add `public/_redirects`.
 - **Search engines:** `workers.dev` addresses send `X-Robots-Tag: noindex`, so only the real domain can be indexed.
 
@@ -129,6 +129,6 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 7 | Hosts and Tangalle guide | Done |
 | 8 | Contact and booking links | Done |
 | 9 | SEO and structured data | Done |
-| 10 | AI crawler access | Awaiting review |
-| 11 | Security, accessibility and performance | Not started |
+| 10 | AI crawler access | Done |
+| 11 | Security, accessibility and performance | Awaiting review |
 | 12 | Final testing and launch | Not started |

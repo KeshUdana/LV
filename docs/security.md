@@ -4,20 +4,24 @@ The site has no server code, forms, accounts, database, cookies or third-party s
 
 ## Response headers
 
-Set in `public/_headers`, which Cloudflare applies to every file it serves.
+Set in `public/_headers`, which Cloudflare applies to every file it serves. The latest check is in [security-audit.md](security-audit.md).
 
 | Header | Effect |
 | --- | --- |
-| `Content-Security-Policy` | Blocks everything except the site's own scripts, styles, images and fonts. Forms and framing are blocked |
+| `Content-Security-Policy` | Blocks everything except the site's own styles, images and fonts. Scripts, forms and framing are blocked |
 | `X-Content-Type-Options` | Stops browsers guessing file types |
 | `X-Frame-Options` | Stops other sites framing the page, for older browsers |
 | `Referrer-Policy` | Other sites see only the domain a visitor came from, not the page |
-| `Permissions-Policy` | Turns off camera, microphone and location |
+| `Permissions-Policy` | Turns off camera, microphone, location, motion sensors, screen capture, payment and USB |
 | `Cross-Origin-Opener-Policy` | Isolates the page from windows opened by other sites |
 
-The policy has no `'unsafe-inline'`. To keep it that way, `astro.config.mjs` writes all CSS and scripts to separate files. The structured data in each page is JSON, which browsers do not run, so the policy does not block it. Two things to watch:
+The policy has no `'unsafe-inline'`. To keep it that way, `astro.config.mjs` writes all CSS and scripts to separate files. The site has no scripts, so the policy allows none. If one is ever approved, add `script-src 'self'`. The structured data in each page is JSON, which browsers do not run, so the policy does not block it.
 
-- **Astro's image components** can add inline styles for some layout options. Check the browser console in Phase 4.
+WebP files have a policy of their own. The gallery opens them directly, and browsers centre a photograph with inline styles that the main policy would block. Keep that rule while the gallery links to WebP files.
+
+Things to watch:
+
+- **Astro's image components** can add inline styles for some layout options. Check the browser console after changing one.
 - **Cloudflare features that edit pages**, such as Email Address Obfuscation and Rocket Loader, add scripts to the HTML. Turn them off when the domain is connected. Obfuscation is on by default and also hides the email address from search and AI crawlers.
 - **Bot Fight Mode** adds a script too, and can challenge search and AI crawlers with no way to make exceptions. Leave it off. See [ai-discoverability.md](ai-discoverability.md).
 
@@ -44,11 +48,7 @@ The Tangalle page links to three outside sites from `src/data/destination.ts`: t
 - Versions are pinned and locked. Install with `npm ci` in automated builds.
 - Run `npm audit` monthly and before launch.
 
-**Known audit warning, unresolved, checked again on 23 December 2026:** five warnings, two of them high. They all come from two packages, `css-what` and `domutils`, which Astro installs through `svgo`, an SVG optimiser.
-
-- **Exposure:** none found. Astro loads `svgo` only when its SVG optimiser is turned on, and this project does not turn it on. Nothing from these packages reaches visitors.
-- **Why it is not fixed:** we already have the newest Astro (7.5.3) and `svgo` (4.1.0), and both still ask for the affected versions. `npm audit fix --force` would downgrade to Astro 5. Forcing the fixed packages in would put new major versions under a `css-select` release that does not support them.
-- **Next step:** recheck when Astro or `svgo` updates, and before launch.
+The five warnings known since Phase 1 were fixed on 23 December 2026 with `overrides` in `package.json`. Details, and when to remove them, are in [security-audit.md](security-audit.md).
 
 ## Risks left by the old website
 

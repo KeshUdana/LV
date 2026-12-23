@@ -122,6 +122,10 @@ Both use the same type, colours and parts, but each has its own layout so that n
 - The Airbnb buttons are secondary, so that asking a question and booking a stay do not look alike.
 - The location is the town's name in large type on sand, with a link to the Tangalle guide.
 
+### The 404 page
+
+A heading, one sentence, a primary button to the home page and a text button to the two stays. No photograph.
+
 ### The hosts
 
 Two tall portraits side by side, cut to the same shape, each with a name below and a role in small stone text where there is one. They stay at 260px wide or less, because one original is small. The heading and the story come first on phones and tablets, and sit to their left from 1024px.
