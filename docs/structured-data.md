@@ -27,7 +27,7 @@ One property rents two separate places to short-stay guests, which is what the t
 
 | Entity | Properties |
 | --- | --- |
-| Business | Name, address of the website, description, photograph, phone, email, town and country |
+| Business | Name, address of the website, description, photograph, phone, email, town and country, map position |
 | Each stay | Name, link, description, photograph, most guests, bedrooms, bathrooms, beds, facilities |
 
 Facilities use the same words as the Stay page and come from the same list. They include the villa's air conditioning and the shared pool, both confirmed by Keshawa on 23 December 2026.
@@ -36,8 +36,7 @@ Facilities use the same words as the Stay page and come from the same list. They
 
 | Property | Reason |
 | --- | --- |
-| Street address, postal code | Not confirmed |
-| Coordinates | The Phase 9 brief says not to use the map position. It is in `property.ts` but not shown on any page |
+| Street address, postal code | To be added later. Keshawa said on 23 December 2026 that the address may be public, but wants it right first |
 | Opening hours | None are confirmed. Check-in times are not opening hours |
 | Pool hours | None are confirmed |
 | Price range | Prices are on Airbnb and change |
@@ -46,7 +45,9 @@ Facilities use the same words as the Stay page and come from the same list. They
 | Breadcrumbs | The site shows none |
 | Questions and answers | No page has them |
 
-Google lists `address` and `name` as required for local businesses and asks for as much of the address as possible. The town and country are there. Add the street in `structured-data.ts` once the owner confirms it.
+Google lists `address` and `name` as required for local businesses and asks for as much of the address as possible. The town and country are there. Add the street in `structured-data.ts` once Keshawa supplies it.
+
+The map position is the one in `property.ts`. Keshawa approved publishing it on 23 December 2026, which replaces the instruction in the Phase 9 brief to leave it out. Never use the old website's coordinates.
 
 ## Safety
 
@@ -58,7 +59,7 @@ Google lists `address` and `name` as required for local businesses and asks for 
 | Check | Result |
 | --- | --- |
 | JSON parses, and every identifier and image it refers to exists | Passed on all five pages |
-| [Schema.org validator](https://validator.schema.org/), given the HTML of Home, Stay and Tangalle | 0 errors, 0 warnings. Gallery and Contact have the same structure as Home |
+| [Schema.org validator](https://validator.schema.org/), given the HTML of Home, Stay and Contact with the map position, and Tangalle before it was added | 0 errors, 0 warnings. Gallery has the same structure as Home |
 | [Google Rich Results Test](https://search.google.com/test/rich-results) | **Not run.** Run it on the live site |
 
 Passing these checks does not promise any special display in Google.

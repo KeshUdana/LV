@@ -40,6 +40,7 @@ const business = {
     addressLocality: location.town,
     addressCountry: location.countryCode,
   },
+  ...(location.coordinates && { geo: { '@type': 'GeoCoordinates', ...location.coordinates } }),
 };
 
 /** The guide is about the town, not the property. */
