@@ -18,8 +18,9 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | --- | --- |
 | `src/data/property.ts` | Every business fact, typed |
 | `src/data/links.ts` | Navigation, booking and contact addresses, built from the property facts |
+| `src/data/stays.ts` | Photographs of each stay with their descriptions, and wording built from the facts, such as "2 pm" and the grouped facilities |
 | `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
-| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero` and `PropertyIntroduction` |
+| `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction` and `StayPreview`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink` |
 | `src/pages/` | One file per page |
 | `src/styles/tokens.css` | Design tokens: colour, type, spacing, containers, breakpoints, buttons |
 | `src/styles/base.css` | Reset, headings, links and focus outline |
@@ -28,7 +29,7 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/styles/fonts.css` | Font faces and size-matched fallbacks |
 | `src/styles/global.css` | Imports the other style files, in order |
 | `src/assets/fonts/` | Font files and their licences |
-| `src/assets/images/` | The logo and photographs. Sources are in [phase-4-image-selection.md](phase-4-image-selection.md) |
+| `src/assets/images/` | The logo and photographs. Sources are in the image selection notes for [Phase 4](phase-4-image-selection.md) and [Phase 5](phase-5-image-selection.md) |
 | `public/_headers` | Response headers, read by Cloudflare |
 | `public/robots.txt` | Crawler rules |
 | `wrangler.jsonc` | Cloudflare deployment settings |
@@ -39,7 +40,13 @@ The design rules are in [design-system.md](design-system.md).
 
 `BaseLayout` gives every page a skip link, the header, one `main`, the footer and the phone action bar. Only `/design-preview/` turns this off, with `shell={false}`.
 
-The navigation points to `/stay/`, `/gallery/`, `/tangalle/` and `/contact/`, and every Book button to `/stay/#choose-your-stay`. **Those pages do not exist yet, so the links return 404 until their phases are done.** Whoever builds `/stay/` must give the villa and cabin choice `id="choose-your-stay"`.
+Every Book button points to `/stay/#choose-your-stay`, the choice between the villa and the cabin. Keep that `id`. The navigation also points to `/gallery/`, `/tangalle/` and `/contact/`. **Those three pages do not exist yet, so the links return 404 until their phases are done.**
+
+### The two stays
+
+Facts are in `property.ts`. Photographs are in `stays.ts`, because `astro.config.mjs` reads `property.ts` and cannot load images. `/stay/#villa` and `/stay/#cabin` open each stay's own section.
+
+`BookingLink` is the only component that makes an Airbnb button. It takes one stay and uses that stay's own address, so the two cannot be mixed up. Without an address it shows nothing.
 
 ### Differences from the suggested structure
 
@@ -89,8 +96,8 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 1 | Foundation | Done |
 | 2 | Design system and typography | Done |
 | 3 | Header, navigation and footer | Done |
-| 4 | Home page hero and introduction | Awaiting review |
-| 5 | Accommodation and facilities | Not started |
+| 4 | Home page hero and introduction | Done |
+| 5 | Accommodation and facilities | Awaiting review |
 | 6 | Gallery | Not started |
 | 7 | Story, experiences and location | Not started |
 | 8 | Contact and booking links | Not started |

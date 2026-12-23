@@ -1,4 +1,4 @@
-import { property } from './property';
+import { property, type AccommodationId } from './property';
 
 /** Addresses used by the header, footer and action bar, defined once. */
 
@@ -11,6 +11,9 @@ export const homePath = '/';
 
 /** The choice between the villa and the cabin. */
 export const bookingPath = '/stay/#choose-your-stay';
+
+/** One stay's own section on the Stay page. */
+export const stayPath = (id: AccommodationId) => `/stay/#${id}`;
 
 export const mainNavigation: readonly NavigationLink[] = [
   { label: 'Stay', href: '/stay/' },

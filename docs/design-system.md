@@ -89,6 +89,17 @@ Wrap each photograph in `figure.photo` with a `.photo__frame` inside. The markup
 
 `.photo-pair` puts two side by side from tablet width. `.photo-pair--mixed` gives a landscape and a portrait the same height.
 
+### The two stays
+
+Both use the same type, colours and parts, but each has its own layout so that neither looks like a version of the other.
+
+- **Villa:** wide photographs on ivory, opening with one across the full width of the screen.
+- **Cabin:** tall photographs on sand, opening beside the words, to suit the building.
+- **Home page:** both at night. The villa is wide and on the left; the cabin is tall and set in on the right.
+- **Phones:** wide photographs fill the width, and small tall ones share a row.
+
+`StayPhoto` cuts each photograph to its shape during the build. Facts are a plain list between gold lines, without icons.
+
 ### The home page hero
 
 - Text sits below the photograph, never on it, so the photograph needs no overlay and the text always reads clearly.
