@@ -23,7 +23,31 @@ Scrolling through the whole Stay page downloads 743 KB on a double-density phone
 | Interaction to Next Paint | 200 ms | Not measured; the page has no scripts to delay it | the same | the same |
 | Cumulative Layout Shift | 0.1, aiming for 0.05 | 0; 0.01 at 320px wide | 0 | 0 |
 
-**The home page is at the limit on slow connections.** The villa preview is fetched alongside the hero and costs it about 0.3 seconds: with the preview blocked, the same test gave 2.2 to 2.3 s, or 2.6 s at triple density. Results varied by up to a second between runs. Phase 5 times come from a throttled Chrome, because Lighthouse failed to record a trace on that day, so do not compare them exactly with Phase 4. Cloudflare can send the hero first over HTTP/2 or HTTP/3, which the local test cannot show. Measure again on a Cloudflare address in Phase 11, before adding more photographs to the home page. `content-visibility: auto` on the preview was tried and did not delay the download.
+### Phase 6: the late hero, found and fixed
+
+The hero was lazy-loaded by mistake. Astro's `getImage()` adds `loading="lazy"` unless told otherwise, and it came before our own `loading="eager"`. Browsers use the first of two. So the hero waited for the CSS and then shared the connection with the preview photographs. `HomeHero` now passes the loading settings to `getImage()`. The photographs, their quality and the page's appearance did not change.
+
+| Largest Contentful Paint, 390px phone at triple density | Median of 3 | Range |
+| --- | --- | --- |
+| Home, before the fix | 4.3 s | 4.3 to 4.7 s |
+| **Home, after the fix** | **2.1 s** | 2.0 to 2.1 s |
+| **Gallery** | **1.9 s** | 1.9 to 2.1 s |
+| Stay | 1.9 s | 1.9 s |
+
+These are from Chrome with Lighthouse's slow 4G settings applied to real downloads and a four times slower processor. It is a harsher test than the one in the table above, so compare only within this table. Layout shift was 0 on all of them. Measure again on a Cloudflare address in Phase 11.
+
+### Gallery page
+
+| Measure | Result |
+| --- | --- |
+| HTML and CSS, compressed | 6.8 KB and about 5 KB. No JavaScript |
+| Opening photograph | 53 KB on a double-density phone, 101 KB at triple density |
+| First visit, before scrolling | 204 KB at double density, 305 KB at triple density, 417 KB on a double-density tablet, 252 KB on a 1440px desktop |
+| First visit on slow 4G | 414 KB at triple density, because Chrome fetches lazy photographs from further down the page on slow connections. They do not delay the opening photograph |
+| All 23 photographs, after scrolling | 0.8 MB at double density, 1.3 MB at triple density, 1 MB on a 1440px desktop |
+| One larger version, when opened | 80 to 491 KB |
+
+With JavaScript turned off, browsers ignore lazy loading by design, so the whole page downloads at once: 0.8 MB on a double-density phone.
 
 ### Exceptions
 
@@ -36,7 +60,7 @@ Scrolling through the whole Stay page downloads 743 KB on a double-density phone
 - Static HTML by default. JavaScript only where HTML and CSS cannot do the job.
 - No third-party scripts, external fonts, embeds, background videos or image sliders.
 - Serve photographs through Astro's image tools as AVIF or WebP, in several widths, with width and height set.
-- Load the hero image first with high priority. Never lazy-load it. Lazy-load everything below the first screen.
+- Load the hero image first with high priority. Never lazy-load it, and check the built HTML: `getImage()` adds `loading="lazy"` unless given `loading: 'eager'`. Lazy-load everything below the first screen.
 - Two font files at most: Marcellus regular (14.6 KB), and Source Sans 3 as one variable file covering all weights (28.9 KB). Two separate Source Sans weights would have been 31.4 KB.
 - Both fonts cover Latin characters only. Sinhala or Tamil text would need another font and a new budget decision.
 

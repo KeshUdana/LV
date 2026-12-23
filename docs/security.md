@@ -41,7 +41,11 @@ Booking links come from `src/data/property.ts` and open in a new tab through `Bo
 - Versions are pinned and locked. Install with `npm ci` in automated builds.
 - Run `npm audit` monthly and before launch.
 
-**Known audit warning, 23 December 2026:** five warnings, two of them high, all from two packages, `css-what` and `domutils`, which Astro uses through `svgo` to process SVG files. It runs only during the build, on files we supply, so visitors are not exposed. The only automatic fix is a downgrade to Astro 5. Recheck when Astro updates.
+**Known audit warning, unresolved, checked again on 23 December 2026:** five warnings, two of them high. They all come from two packages, `css-what` and `domutils`, which Astro installs through `svgo`, an SVG optimiser.
+
+- **Exposure:** none found. Astro loads `svgo` only when its SVG optimiser is turned on, and this project does not turn it on. Nothing from these packages reaches visitors.
+- **Why it is not fixed:** we already have the newest Astro (7.5.3) and `svgo` (4.1.0), and both still ask for the affected versions. `npm audit fix --force` would downgrade to Astro 5. Forcing the fixed packages in would put new major versions under a `css-select` release that does not support them.
+- **Next step:** recheck when Astro or `svgo` updates, and before launch.
 
 ## Risks left by the old website
 

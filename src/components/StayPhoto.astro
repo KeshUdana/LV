@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import type { StayPhotograph } from '../data/stays';
 
 interface Props {
@@ -12,33 +12,54 @@ interface Props {
   caption?: string;
   /** Only for a photograph on the first screen. */
   priority?: boolean;
+  /** Makes the photograph a link to a larger, uncropped version of itself. */
+  enlarge?: boolean;
   class?: string;
 }
 
-const { photo, shape, sizes, widths = [400, 640, 900, 1200], caption, priority = false, class: className } = Astro.props;
+const {
+  photo,
+  shape,
+  sizes,
+  widths = [400, 640, 900, 1200],
+  caption,
+  priority = false,
+  enlarge = false,
+  class: className,
+} = Astro.props;
 
 // Cut to shape at build time, so nobody downloads parts they cannot see.
 const width = Math.max(...widths);
 const height = Math.round(shape === 'landscape' ? (width * 2) / 3 : (width * 5) / 4);
+
+// WebP, because more browsers can open it on its own than AVIF. Longest side 2000px.
+const { src } = photo;
+const largeWidth = Math.round(2000 * Math.min(1, src.width / src.height));
+const large = enlarge ? await getImage({ src, width: largeWidth, format: 'webp', quality: 72 }) : undefined;
+// Without an address this is a plain wrapper, so other pages are unchanged.
+const Wrapper = large ? 'a' : Fragment;
+const link = large ? { href: large.src } : {};
 ---
 
 <figure class:list={['photo', `photo--${shape}`, className]}>
-  <div class="photo__frame">
-    <Picture
-      src={photo.src}
-      alt={photo.alt}
-      formats={['avif', 'webp']}
-      fallbackFormat="jpg"
-      width={width}
-      height={height}
-      fit="cover"
-      position={photo.position}
-      widths={widths}
-      sizes={sizes}
-      quality={47}
-      loading={priority ? 'eager' : 'lazy'}
-      fetchpriority={priority ? 'high' : undefined}
-    />
-  </div>
+  <Wrapper {...link}>
+    <div class="photo__frame">
+      <Picture
+        src={src}
+        alt={photo.alt}
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        width={width}
+        height={height}
+        fit="cover"
+        position={photo.position}
+        widths={widths}
+        sizes={sizes}
+        quality={47}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    </div>
+  </Wrapper>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

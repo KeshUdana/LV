@@ -1,0 +1,167 @@
+---
+import type { GalleryRow, GallerySection } from '../data/gallery';
+import StayPhoto from './StayPhoto.astro';
+
+interface Props {
+  section: GallerySection;
+}
+
+const { id, heading, introduction, link, surface, rows } = Astro.props.section;
+const headingId = `${id}-heading`;
+
+type Shape = 'landscape' | 'portrait';
+
+// One entry for each photograph in the row. Sizes match the grid below.
+const landscape = { shape: 'landscape' as Shape, sizes: '(min-width: 83rem) 800px, (min-width: 40rem) 62vw, 100vw' };
+const portrait = { shape: 'portrait' as Shape, sizes: '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, 75vw' };
+const half = { shape: 'portrait' as Shape, sizes: '(min-width: 83rem) 500px, (min-width: 40rem) 42vw, 45vw' };
+const third = { shape: 'portrait' as Shape, sizes: '(min-width: 83rem) 400px, (min-width: 40rem) 30vw, 45vw' };
+const thirdFirst = { ...third, sizes: '(min-width: 83rem) 400px, (min-width: 40rem) 30vw, 75vw' };
+const wide = {
+  shape: 'landscape' as Shape,
+  sizes: '(min-width: 83rem) 1248px, (min-width: 40rem) calc(100vw - 4rem), 100vw',
+  widths: [480, 800, 1200, 1600, 2400],
+};
+
+const layouts: Record<GalleryRow['layout'], { shape: Shape; sizes: string; widths?: number[] }[]> = {
+  wide: [wide],
+  'landscape-portrait': [landscape, portrait],
+  'portrait-landscape': [portrait, landscape],
+  offset: [half, half],
+  trio: [thirdFirst, third, third],
+};
+---
+
+<section class:list={['section', surface && 'section--surface']} id={id} aria-labelledby={headingId}>
+  <div class="container">
+    <div class="heading">
+      <h2 class="h1" id={headingId}>{heading}</h2>
+      <div class="heading__text">
+        <p class="lead">{introduction}</p>
+        {link && <a href={link.href}>{link.label}</a>}
+      </div>
+    </div>
+
+    <div class="rows">
+      {
+        rows.map(({ layout, photos }) => (
+          <div class:list={['row', `row--${layout}`]}>
+            {photos.map((photo, i) => (
+              <StayPhoto photo={photo} caption={photo.caption} {...layouts[layout][i]!} enlarge />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .heading,
+  .heading__text {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  .rows {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+
+  .row {
+    display: grid;
+    gap: var(--space-lg) var(--space-sm);
+  }
+
+  /*
+   * Phones: wide photographs run to both edges of the screen. A tall one beside
+   * a wide one is set in from alternate sides, and small tall ones share a row.
+   */
+  @media (max-width: 39.99rem) {
+    .row :global(.photo--landscape) {
+      margin-inline: calc(-1 * var(--page-margin));
+    }
+
+    .row :global(.photo--landscape figcaption) {
+      padding-inline: var(--page-margin);
+    }
+
+    .row--landscape-portrait :global(.photo--portrait) {
+      margin-left: 25%;
+    }
+
+    .row--portrait-landscape :global(.photo--portrait) {
+      margin-right: 25%;
+    }
+
+    .row--offset,
+    .row--trio {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .row--offset > :global(:last-child) {
+      margin-top: var(--space-lg);
+    }
+
+    .row--trio > :global(:first-child) {
+      grid-column: 1 / -1;
+      margin-right: 25%;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .heading {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--space-component);
+    }
+
+    .rows {
+      gap: var(--space-component);
+    }
+
+    .row {
+      gap: var(--space-md);
+    }
+
+    /* Equal heights: the column widths are the photograph shapes, 3 / 2 and 4 / 5. */
+    .row--landscape-portrait {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    }
+
+    .row--portrait-landscape {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    }
+
+    .row--trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Two tall photographs with space around them, the second set lower. */
+    .row--offset {
+      grid-template-columns: repeat(2, minmax(0, 5fr));
+      gap: var(--space-component);
+    }
+
+    .row--offset > :global(:last-child) {
+      margin-top: var(--space-section);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .rows {
+      gap: var(--space-xl);
+    }
+
+    .row--offset {
+      padding-inline: 8.3333%;
+    }
+
+    .row--wide :global(:is(.photo__frame, img)) {
+      aspect-ratio: 2;
+    }
+  }
+</style>

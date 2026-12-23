@@ -1,0 +1,116 @@
+---
+import GallerySection from '../components/GallerySection.astro';
+import StayPhoto from '../components/StayPhoto.astro';
+import { galleryOpening, gallerySections } from '../data/gallery';
+import { bookingPath } from '../data/links';
+import { property } from '../data/property';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { location, name } = property;
+---
+
+<BaseLayout
+  title="Photo Gallery"
+  description={`Photographs of ${name} in ${location.town}: the villa and its rooms, the separate cabin, and the garden and swimming pool they share.`}
+>
+  <section class="opening" aria-labelledby="gallery-heading">
+    <div class="container opening__text">
+      <h1 id="gallery-heading">A closer look at {name}.</h1>
+      <div class="opening__invitation">
+        <p class="lead">Wander through the villa, the cabin and the garden. Select any photograph to see it larger.</p>
+        <nav aria-label="Gallery sections">
+          <ul>
+            {
+              gallerySections.map(({ id, label }) => (
+                <li>
+                  <a href={`#${id}`}>{label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="container opening__photo">
+      <StayPhoto
+        photo={galleryOpening}
+        shape="landscape"
+        widths={[480, 800, 960, 1280, 1600, 2400]}
+        sizes="(min-width: 83rem) 1248px, (min-width: 40rem) calc(100vw - 4rem), 100vw"
+        priority
+        enlarge
+      />
+    </div>
+  </section>
+
+  {gallerySections.map((section) => <GallerySection section={section} />)}
+
+  <section class="section" aria-labelledby="gallery-next-heading">
+    <div class="container next">
+      <h2 id="gallery-next-heading">Seen enough to choose?</h2>
+      <a class="button" href={bookingPath}>Explore your stay</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .opening__text,
+  .opening__invitation {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .opening__text {
+    padding-block: var(--space-md);
+  }
+
+  .opening__invitation {
+    max-width: var(--container-text);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: var(--button-min-height);
+    font-weight: var(--weight-semibold);
+  }
+
+  .next {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+
+  @media (max-width: 39.99rem) {
+    .opening__photo {
+      padding-inline: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .opening__text {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: var(--space-component);
+      padding-block: var(--space-lg);
+    }
+
+    /* Keeps the villa and the lawn, and loses sky. */
+    .opening__photo :global(:is(.photo__frame, img)) {
+      aspect-ratio: 2;
+    }
+
+    .opening__photo :global(img) {
+      object-position: bottom;
+    }
+  }
+</style>
