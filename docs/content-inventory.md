@@ -111,7 +111,20 @@ Sources and rights for every gallery photograph are in [phase-6-image-selection.
 
 ## Hosts wording
 
-The home page says "Meet your hosts" and gives the two names, nothing more. Keshawa asked for the longer story to be dropped. Do not bring it back, and add nothing about the hosts that they have not confirmed.
+The home page says "Meet your hosts", gives the two names, and tells the story from the old website (`src/components/VillaAbout.tsx` in the old repository). Keshawa asked for that story on 23 December 2026, after turning down a shorter draft based on it.
+
+Changed: the property's name, "Esh" to "Eshantha", and small corrections to punctuation.
+
+Left out of the old text:
+
+| Left out | Reason |
+| --- | --- |
+| Distances to the beach and to the town | Not measured |
+| The passage about the flowering tree | It gives the former name |
+| Toucans | They do not live in Sri Lanka |
+| Woodpeckers, peacocks and "quiet luxury by the poolside" | About the setting, not the hosts, and the birds are not confirmed |
+
+The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
 
 ## Tangalle page wording, for the owner to approve
 

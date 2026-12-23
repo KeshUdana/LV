@@ -1,11 +1,14 @@
 ---
-import { hosts } from '../data/hosts';
+import { hosts, hostStory } from '../data/hosts';
 import StayPhoto from './StayPhoto.astro';
 ---
 
 <section class="section" aria-labelledby="hosts-heading">
   <div class="container hosts">
-    <h2 id="hosts-heading">Meet your hosts</h2>
+    <div class="prose">
+      <h2 id="hosts-heading">Meet your hosts</h2>
+      {hostStory.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
     <ul class="hosts__list" role="list">
       {
         hosts.map(({ name, photo }) => (

@@ -21,7 +21,7 @@ Astro builds every page to plain HTML and CSS. Cloudflare Workers static assets 
 | `src/data/stays.ts` | Photographs of each stay with their descriptions, and wording built from the facts, such as "2 pm" and the grouped facilities |
 | `src/data/gallery.ts` | The gallery's sections, photographs, captions and order |
 | `src/data/destination.ts` | The places on the Tangalle page. Sources are in [tangalle-research.md](tangalle-research.md) |
-| `src/data/hosts.ts` | The hosts' names and photographs |
+| `src/data/hosts.ts` | The hosts' names, photographs and story |
 | `src/layouts/BaseLayout.astro` | HTML shell: title, description, canonical address, Open Graph tags, and the site shell below |
 | `src/components/` | Site shell: `SiteHeader`, `SiteFooter` and `MobileActionBar`. Home page: `HomeHero`, `PropertyIntroduction`, `StayPreview` and `Hosts`. Tangalle page: `DestinationSection`. Both stays: `StayPhoto`, `StayFacts` and `BookingLink`. Gallery: `GallerySection`, which also uses `StayPhoto` |
 | `src/pages/` | One file per page |
@@ -61,7 +61,7 @@ A lightbox was considered. The browser's built-in `popover` feature could show t
 
 ### The hosts
 
-`Hosts` sits after the stays on the home page and shows each host in `hosts.ts`: a photograph and a name. A longer story was drafted and dropped at Keshawa's request.
+`Hosts` sits after the stays on the home page and shows the story and each host from `hosts.ts`: a photograph and a name.
 
 ### The Tangalle page
 

@@ -116,7 +116,7 @@ Both use the same type, colours and parts, but each has its own layout so that n
 
 ### The hosts
 
-Two tall portraits side by side, cut to the same shape, each with a name below. They stay at 260px wide or less, because one original is small. From 1024px the heading sits to their left.
+Two tall portraits side by side, cut to the same shape, each with a name below. They stay at 260px wide or less, because one original is small. The heading and the story come first on phones and tablets, and sit to their left from 1024px.
 
 ### The home page hero
 
