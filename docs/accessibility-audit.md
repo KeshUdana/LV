@@ -80,3 +80,4 @@ With reduced motion requested, no element has a transition or animation. Without
 
 - Listen to the site with VoiceOver on an iPhone and TalkBack or NVDA. **Not done:** it needs a person and a device.
 - Look at the site in Safari and Firefox, including an enlarged gallery photograph.
+- Run the five pages through the [W3C HTML validator](https://validator.w3.org/nu/). **Not done:** the service was down on the day of the audit.
