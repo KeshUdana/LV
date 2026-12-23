@@ -61,9 +61,11 @@ The listings also state things nobody has confirmed for the website, so they are
 | Item | Needed by |
 | --- | --- |
 | Designer's original logo file. The approved SVG in use is an automatic tracing, with slightly rough edges at large sizes | Before the logo is printed or shown large |
-| Hosts' names as they should appear, their story and a photo | Phase 7 |
+| Hosts' names as they should appear, their approval of the story, and a photo if they want one | Before the story is published |
 | Consent from anyone recognisable in a photograph | Before that photograph is used |
-| Postal address and map coordinates | Phase 7 |
+| Postal address and map coordinates | Before any map link, directions or distance |
+| Name of the nearest beach. The sources disagree | Before the site names one |
+| The hosts' own tips, such as where to eat or which market to visit | Optional, for the Tangalle page |
 | Guest reviews the owner may quote, with their source | Before any review section |
 | Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
 | Working Booking.com link. None exists, so the site shows no Booking.com button | Phase 8, optional |
@@ -99,11 +101,35 @@ Sources and rights for every gallery photograph are in [phase-6-image-selection.
 | Cabin: "steep roof, tall windows and its own veranda", "timber floors", "in a corner of the garden" | Photographs and the cabin listing |
 | "The villa has a kitchen, and the cabin has a small pantry" | The facts above |
 
-### Host story draft
+## Host story draft
 
-Not published. This condenses the story on the old website and adds nothing to it. The hosts have not approved it: they need to confirm the events, put it in their own words and decide which names appear.
+**Not published.** The section is built and stays off the home page until the hosts approve it. The draft condenses the story on the old website and adds nothing to it.
 
-> The hosts and their family stopped here by chance. They were drawn to the trees and the birds, and made a retreat of their own.
+> **How we came to be here**
+>
+> We stopped here by chance, as a family.
+>
+> The trees and the birds drew us in, and we made a retreat of our own.
+
+The hosts need to answer:
+
+1. Did it happen this way? What would they change or add, in their own words?
+2. Are they happy for it to be public?
+3. Whose names should appear, if any? The old website and the Airbnb listings name different people, and nobody has confirmed how they are related.
+4. Is there a photograph of them they would like to use? Otherwise the section shows the garden path.
+
+Then fill in `src/data/host-story.ts`.
+
+## Tangalle page wording, for the owner to approve
+
+The facts about each place are from research, with sources in [tangalle-research.md](tangalle-research.md). The owner has not checked them yet.
+
+| Text | Basis |
+| --- | --- |
+| Heading: "Discover Tangalle." | Suggested by Keshawa for Phase 7 |
+| "Leknin Villa is in Tangalle, on the southern coast of Sri Lanka" | Confirmed town |
+| "And a garden to come back to", with a photograph captioned "The garden at Leknin Villa" | Confirmed garden and pool. The only photograph on the page |
+| "A question about the area? Write to…" | Invites guests to ask the hosts for local advice |
 
 ## Do not use
 

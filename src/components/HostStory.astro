@@ -1,0 +1,70 @@
+---
+import type { HostStory } from '../data/host-story';
+import StayPhoto from './StayPhoto.astro';
+
+interface Props {
+  story: HostStory;
+}
+
+const { story } = Astro.props;
+---
+
+{/* Nothing at all until the hosts have approved it: see host-story.ts. */}
+{
+  story.status === 'approved' && (
+    <section class="section" aria-labelledby="host-story-heading">
+      <div class:list={['container', 'story', story.photo && 'story--with-photo']}>
+        {story.photo && (
+          <StayPhoto
+            class="story__photo"
+            photo={story.photo}
+            shape="portrait"
+            sizes="(min-width: 83rem) 424px, (min-width: 40rem) 36vw, 72vw"
+            caption={story.photo.caption}
+          />
+        )}
+        <div class="prose">
+          <h2 id="host-story-heading">{story.heading}</h2>
+          {story.paragraphs.map((paragraph, index) => (
+            <p class:list={[index === 0 && 'lead']}>{paragraph}</p>
+          ))}
+          {story.signature && (
+            <>
+              <hr />
+              <p class="h3">{story.signature}</p>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  /* Phones: narrower than the text, so the photograph does not take over. */
+  @media (max-width: 39.99rem) {
+    .story :global(.story__photo) {
+      width: 80%;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .story--with-photo {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      gap: var(--space-component);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .story--with-photo {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      column-gap: 8.3333%;
+    }
+  }
+</style>

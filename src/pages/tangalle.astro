@@ -1,0 +1,126 @@
+---
+import DestinationSection from '../components/DestinationSection.astro';
+import StayPhoto from '../components/StayPhoto.astro';
+import { destinationGroups } from '../data/destination';
+import { emailHref, whatsappHref } from '../data/links';
+import { property } from '../data/property';
+import { propertyPhotographs } from '../data/stays';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { contact, location, name } = property;
+---
+
+<BaseLayout
+  title={`A Short Guide to ${location.town}`}
+  description={`Where to go around ${location.town} on ${location.country}’s southern coast: beaches, a blowhole, a rock temple, nesting turtles and two day trips, chosen by ${name}.`}
+>
+  <section class="opening" aria-labelledby="tangalle-heading">
+    <div class="container opening__text">
+      <h1 id="tangalle-heading">Discover {location.town}.</h1>
+      <div class="prose">
+        <p class="lead">
+          {name} is in {location.town}, on the southern coast of {location.country}. These are a few places to see while
+          you are here.
+        </p>
+        <p>
+          {location.town} is a town with a harbour, in Hambantota District. Beaches run along the shore on both
+          sides of it, and it is quieter than the resorts further west. Temples, lagoons and wildlife are within reach
+          when you want a change from the sea.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {destinationGroups.map((group) => <DestinationSection group={group} />)}
+
+  <section class="section section--surface" aria-labelledby="practical-heading">
+    <div class="container practical">
+      <h2 id="practical-heading">Before you set out</h2>
+      <div class="columns">
+        <div class="practical__note">
+          <h3>The sea</h3>
+          <p>
+            Many beaches in {location.country} have strong surf or rip currents at some times of the year. Ask someone
+            local about the conditions that day before you swim.
+          </p>
+        </div>
+        <div class="practical__note">
+          <h3>Times and tickets</h3>
+          <p>
+            Opening times and entry fees change, so we do not list them here. Check them before you travel, especially
+            for a day trip.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tangalle-next-heading">
+    <div class="container next">
+      <StayPhoto
+        photo={propertyPhotographs.gardenPath}
+        shape="landscape"
+        sizes="(min-width: 83rem) 704px, (min-width: 64rem) 55vw, (min-width: 40rem) 50vw, calc(100vw - 2.5rem)"
+        caption={`The garden at ${name}`}
+      />
+      <div class="next__text">
+        <h2 id="tangalle-next-heading">And a garden to come back to</h2>
+        <p>Stay in the two-bedroom villa or the separate cabin for two. They share the garden and its pool.</p>
+        <a class="button" href="/stay/">Explore your stay</a>
+        <p>
+          A question about the area? Write to <a href={emailHref}>{contact.email}</a> or send a message on{' '}
+          <a href={whatsappHref}>WhatsApp</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .opening__text {
+    display: grid;
+    gap: var(--space-md);
+    padding-top: var(--space-lg);
+  }
+
+  .practical {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .practical__note {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  .next {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .next__text {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-sm);
+  }
+
+  @media (min-width: 40rem) {
+    .next {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: var(--space-component);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .opening__text {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--space-component);
+      padding-top: var(--space-xl);
+    }
+  }
+</style>
