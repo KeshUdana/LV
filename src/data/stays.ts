@@ -30,7 +30,7 @@ export interface StayPhotograph {
   src: ImageMetadata;
   alt: string;
   /** The edge to keep when the photograph is cropped. The centre by default. */
-  position?: 'top' | 'bottom';
+  position?: 'top' | 'bottom' | 'left';
 }
 
 /** Every photograph shows the stay it is listed under. Sources: docs/phase-5-image-selection.md. */

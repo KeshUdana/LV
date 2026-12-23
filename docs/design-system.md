@@ -114,6 +114,12 @@ Both use the same type, colours and parts, but each has its own layout so that n
 - Each place is a row under a gold line: name and location first, then the text. From 640px they sit side by side, and from 1024px the group's heading has its own column.
 - "Good to know" is in stone, for season, safety and etiquette.
 
+### The Contact page
+
+- One primary button, for WhatsApp. The phone number and the email address are large links in the text, each under its own heading and gold line. No icons and no cards.
+- The Airbnb buttons are secondary, so that asking a question and booking a stay do not look alike.
+- The location is the town's name in large type on sand, with a link to the Tangalle guide.
+
 ### The hosts
 
 Two tall portraits side by side, cut to the same shape, each with a name below and a role in small stone text where there is one. They stay at 260px wide or less, because one original is small. The heading and the story come first on phones and tablets, and sit to their left from 1024px.

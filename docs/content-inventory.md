@@ -76,7 +76,7 @@ The listings also state things nobody has confirmed for the website, so they are
 | The hosts' own tips, such as where to eat or which market to visit | Optional, for the Tangalle page |
 | Guest reviews the owner may quote, with their source | Before any review section |
 | Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
-| Working Booking.com link. None exists, so the site shows no Booking.com button | Phase 8, optional |
+| Working Booking.com link. None exists, so the site shows no Booking.com button | Before launch, optional |
 | Better photographs, listed in [phase-5-image-selection.md](phase-5-image-selection.md) | Before launch, optional |
 
 ## Gallery wording, for the owner to approve
@@ -136,6 +136,16 @@ The facts about each place are from research, with sources in [tangalle-research
 | "Leknin Villa is in Tangalle, on the southern coast of Sri Lanka" | Confirmed town |
 | "And a garden to come back to", with a photograph captioned "The garden at Leknin Villa" | Confirmed garden and pool. The only photograph on the page |
 | "A question about the area? Write to…" | Invites guests to ask the hosts for local advice |
+
+## Contact page wording, for the owner to approve
+
+| Text | Basis |
+| --- | --- |
+| "Get in touch." and "Have a question about staying at Leknin Villa? We'd be happy to hear from you." | Suggested by Keshawa for Phase 8 |
+| "Leknin Villa is in Tangalle, on the southern coast of Sri Lanka" | Confirmed town. The page gives no address, map or directions |
+| "Reservations and payment are made on Airbnb" | Keshawa's rule that guests never book through this website |
+
+The page promises no reply times and gives no opening hours, because none are confirmed.
 
 ## Do not use
 
