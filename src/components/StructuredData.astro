@@ -1,0 +1,14 @@
+---
+import type { PageSeo } from '../data/seo';
+import { structuredData } from '../data/structured-data';
+
+interface Props {
+  page: PageSeo;
+}
+
+// Escaping "<" means no text in the data can close the script element early.
+const json = JSON.stringify(structuredData(Astro.props.page)).replaceAll('<', '\\u003c');
+---
+
+{/* Data, not code: browsers never run it, so the Content Security Policy does not block it. */}
+<script is:inline type="application/ld+json" set:html={json} />

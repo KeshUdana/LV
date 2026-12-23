@@ -3,16 +3,14 @@ import BookingLink from '../components/BookingLink.astro';
 import StayPhoto from '../components/StayPhoto.astro';
 import { bookingPath, emailHref, phoneHref, whatsappHref } from '../data/links';
 import { property } from '../data/property';
+import { pages } from '../data/seo';
 import { guestLimit, roomCount, stayPhotographs } from '../data/stays';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const { accommodations, contact, location, name } = property;
 ---
 
-<BaseLayout
-  title={`Contact Us in ${location.town}, ${location.country}`}
-  description={`Contact ${name} in ${location.town}, ${location.country}, by WhatsApp, phone or email, and find the Airbnb listings for the villa and the cabin.`}
->
+<BaseLayout seo={pages.contact}>
   <section class="opening" aria-labelledby="contact-heading">
     <div class="container opening__columns">
       <div class="opening__text">

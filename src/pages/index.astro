@@ -4,14 +4,10 @@ import Hosts from '../components/Hosts.astro';
 import PropertyIntroduction from '../components/PropertyIntroduction.astro';
 import StayPreview from '../components/StayPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { property } from '../data/property';
-
-const { location, name } = property;
+import { pages } from '../data/seo';
 ---
 
-<BaseLayout
-  description={`Discover ${name} in ${location.town}, ${location.country}: a villa and a cabin around a garden swimming pool. See the property and choose your stay.`}
->
+<BaseLayout seo={pages.home}>
   <HomeHero />
   <PropertyIntroduction />
   <StayPreview />

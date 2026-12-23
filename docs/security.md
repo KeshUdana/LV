@@ -15,7 +15,7 @@ Set in `public/_headers`, which Cloudflare applies to every file it serves.
 | `Permissions-Policy` | Turns off camera, microphone and location |
 | `Cross-Origin-Opener-Policy` | Isolates the page from windows opened by other sites |
 
-The policy has no `'unsafe-inline'`. To keep it that way, `astro.config.mjs` writes all CSS and scripts to separate files. Two things to watch:
+The policy has no `'unsafe-inline'`. To keep it that way, `astro.config.mjs` writes all CSS and scripts to separate files. The structured data in each page is JSON, which browsers do not run, so the policy does not block it. Two things to watch:
 
 - **Astro's image components** can add inline styles for some layout options. Check the browser console in Phase 4.
 - **Cloudflare features that edit pages**, such as Email Address Obfuscation and Rocket Loader, add scripts to the HTML. Turn them off when the domain is connected.

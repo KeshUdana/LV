@@ -4,10 +4,11 @@ import StayFacts from '../components/StayFacts.astro';
 import StayPhoto from '../components/StayPhoto.astro';
 import { emailHref, stayPath, whatsappHref } from '../data/links';
 import { property } from '../data/property';
+import { pages } from '../data/seo';
 import { cabin, clockTime, count, guestLimit, propertyPhotographs, roomCount, stayPhotographs, villa } from '../data/stays';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const { contact, location, name } = property;
+const { contact, name } = property;
 const photos = stayPhotographs;
 const stays = [villa, cabin];
 
@@ -21,10 +22,7 @@ const narrow = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, calc(100vw - 
 const small = '(min-width: 83rem) 424px, (min-width: 40rem) 33vw, 45vw';
 ---
 
-<BaseLayout
-  title="Stay in the Villa or the Cabin"
-  description={`Choose your stay at ${name} in ${location.town}: a two-bedroom villa for up to ${villa.maxGuests} guests, or a separate cabin for ${cabin.maxGuests}, around a garden swimming pool.`}
->
+<BaseLayout seo={pages.stay}>
   <section class="opening" aria-labelledby="stay-heading">
     <div class="container opening__text">
       <h1 id="stay-heading">Find your place at {name}.</h1>

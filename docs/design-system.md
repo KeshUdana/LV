@@ -67,6 +67,8 @@ Breakpoints are 640px (`40rem`) and 1024px (`64rem`). CSS cannot read variables 
 
 Show it at least 72px tall. Below that, "Villa" is too small to read, so phones show the name in Marcellus instead.
 
+The site icon is the logo's leaf on ivory, because the whole logo cannot be read at icon size. See [seo.md](seo.md).
+
 ## Header, footer and action bar
 
 All of them change at 640px, so a screen has either the menu and the action bar or the full navigation, never both.
@@ -136,6 +138,6 @@ Colour fades on links and buttons, and a very slight zoom on photographs that ar
 
 ## The preview pages
 
-`src/pages/design-preview.astro` is temporary. It is marked `noindex`, and nothing links to it. Leave it out of the sitemap in Phase 9. To remove it, delete that one file.
+`src/pages/design-preview.astro` is temporary. It is marked `noindex`, and nothing links to it. It is not in the sitemap. To remove it, delete that one file.
 
 `src/pages/layout-preview.astro` does the same for the header, footer and action bar. The same rules apply.

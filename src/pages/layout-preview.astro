@@ -6,9 +6,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Layout preview"
-  description="Internal preview of the website header, navigation, footer and mobile action bar."
-  noindex
+  seo={{
+    path: '/layout-preview/',
+    title: 'Layout preview | Leknin Villa',
+    description: 'Internal preview of the website header, navigation, footer and mobile action bar.',
+    noindex: true,
+  }}
 >
   <section class="section">
     <div class="container">
