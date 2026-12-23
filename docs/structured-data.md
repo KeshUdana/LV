@@ -27,7 +27,7 @@ One property rents two separate places to short-stay guests, which is what the t
 
 | Entity | Properties |
 | --- | --- |
-| Business | Name, address of the website, description, photograph, phone, email, town and country, map position |
+| Business | Name, address of the website, description, photograph, phone, email, street address, town and country, map position |
 | Each stay | Name, link, description, photograph, most guests, bedrooms, bathrooms, beds, facilities |
 
 Facilities use the same words as the Stay page and come from the same list. They include the villa's air conditioning and the shared pool, both confirmed by Keshawa on 23 December 2026.
@@ -36,7 +36,7 @@ Facilities use the same words as the Stay page and come from the same list. They
 
 | Property | Reason |
 | --- | --- |
-| Street address, postal code | To be added later. Keshawa said on 23 December 2026 that the address may be public, but wants it right first |
+| Postal code | Not given |
 | Opening hours | None are confirmed. Check-in times are not opening hours |
 | Pool hours | None are confirmed |
 | Price range | Prices are on Airbnb and change |
@@ -45,7 +45,7 @@ Facilities use the same words as the Stay page and come from the same list. They
 | Breadcrumbs | The site shows none |
 | Questions and answers | No page has them |
 
-Google lists `address` and `name` as required for local businesses and asks for as much of the address as possible. The town and country are there. Add the street in `structured-data.ts` once Keshawa supplies it.
+Google lists `address` and `name` as required for local businesses and asks for as much of the address as possible. The street, town and country are there, from `property.ts`. Keshawa supplied the street on 23 December 2026, and it is shown on the Contact page.
 
 The map position is the one in `property.ts`. Keshawa approved publishing it on 23 December 2026, which replaces the instruction in the Phase 9 brief to leave it out. Never use the old website's coordinates.
 

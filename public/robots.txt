@@ -1,8 +1,14 @@
-# ChatGPT search
+# AI search, and pages opened because someone asked an assistant.
+# A crawler named here ignores the group below, so this group allows everything too.
 User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
-# All other crawlers, including Googlebot and GPTBot
+# All other crawlers, including Googlebot, Bingbot, GPTBot and ClaudeBot
 User-agent: *
 Allow: /
 

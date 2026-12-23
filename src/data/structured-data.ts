@@ -37,6 +37,7 @@ const business = {
   email: contact.email,
   address: {
     '@type': 'PostalAddress',
+    ...(location.address && { streetAddress: location.address.streetLines.join(', ') }),
     addressLocality: location.town,
     addressCountry: location.countryCode,
   },

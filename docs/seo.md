@@ -41,7 +41,7 @@ Titles are Keshawa's from the Phase 9 brief. The Stay, Tangalle and Contact desc
 
 ## robots.txt
 
-Every crawler is allowed, with the explicit rule for OAI-SearchBot kept as it was. Phase 9 added only the `Sitemap:` line. The preview pages are not blocked here, because a crawler must be able to open them to see that they are `noindex`. AI crawler policy belongs to Phase 10.
+Every crawler is allowed. The AI search crawlers are also named, in one group. The preview pages are not blocked here, because a crawler must be able to open them to see that they are `noindex`. AI crawlers are explained in [ai-discoverability.md](ai-discoverability.md).
 
 ## Pages kept out of search
 
