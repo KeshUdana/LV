@@ -2,7 +2,7 @@
 
 How Leknin Villa goes live at `https://lekninvilla.com/`, and how to undo it. Phase 12, 24 December 2026.
 
-**State:** nothing is deployed and the domain is untouched. Everything under "Connect the domain" needs the owner's explicit approval first.
+**State:** the test preview is deployed and passed its checks. The domain is untouched. Everything under "Connect the domain" needs the owner's explicit approval first.
 
 ## Release
 
@@ -26,6 +26,27 @@ npx wrangler deploy
 `npx wrangler login` signs in through the browser first. Until a domain is connected, this publishes only to `leknin-villa.<account>.workers.dev`, which sends `X-Robots-Tag: noindex`.
 
 **Proposed for later: Cloudflare Workers Builds.** Cloudflare builds and deploys each merge to `main`. It creates its own token, so GitHub needs no secret and no workflow file. Settings: branch `main`, build command `npm run build`, deploy command `npx wrangler deploy`, preview builds off, access to this repository only. It needs the owner's approval, and `main` should be protected first, because every merge would go live. Do not add a GitHub Actions deployment as well.
+
+## Preview, 24 December 2026
+
+Version `456d9589-6de0-40ec-9374-c516e15a44b8`, built from a clean checkout of `6edd301` and published to a `workers.dev` address only.
+
+| Check | Result |
+| --- | --- |
+| Pages, `robots.txt`, sitemap, icons and a missing address | 200, and 404 for the missing one. Every body identical to the build |
+| Hashed files | 525 of 525 identical |
+| Security headers | All six on every response, as in `_headers`. `noindex` on all of them |
+| Chrome at 390 and 1440 px, five pages and the 404 page | No broken image, console error, failed request, third-party request or sideways scrolling |
+| Canonical, share tags, JSON-LD, sitemap | Correct, and only the production address appears |
+| Links | All 45 internal links work. Both Airbnb links open the right listing. WhatsApp opens the right number |
+
+Found:
+
+- A missing file under `/_astro/` answers 404 with the one-year cache header, as the local preview suggested. No real file is missing, so the risk is low. `_headers` cannot tell a 404 from a real file. Accepted.
+- Cloudflare adds `NEL` and `Report-To` headers, which ask browsers to report failed connections to Cloudflare. Look for them on the live domain and decide whether to turn them off in the zone's Network settings.
+- `http://` is not redirected on the test address. Step 6 below does it for the real domain.
+
+Not tested: Safari, Firefox, a real phone, a screen reader, page speed on Cloudflare, and the three outside links on the Tangalle page.
 
 ## DNS before the change
 
@@ -72,7 +93,7 @@ HSTS stays off until the live site has been stable. Its steps are in [security.m
 | A bad redirect | Cloudflare: Rules, turn off the redirect rule. Browsers remember a 301, so test in a private window |
 | The domain goes wrong | Remove the Custom Domain from the Worker. As a last resort set Namecheap's nameservers back to "Namecheap BasicDNS" and restore the saved records. This can take up to 48 hours |
 
-There is no earlier deployment. The first one becomes the version to return to. Cloudflare may delete versions older than 30 days, so the lasting copy is the Git history. Write down any emergency change here.
+The first deployment, `456d9589`, is the version to return to until there is a newer good one. Cloudflare may delete versions older than 30 days, so the lasting copy is the Git history. Write down any emergency change here.
 
 **Logs:** the Worker runs no code, so it has no logs of its own. Use the zone's Analytics and Security > Analytics > Events, and Workers & Pages > `leknin-villa` > Deployments.
 

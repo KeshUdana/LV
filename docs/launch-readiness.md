@@ -2,7 +2,7 @@
 
 What must happen before and just after launch. Details stay in the documents linked here.
 
-**State on 24 December 2026:** the release is built and tested locally from a clean checkout of `main`. It is not deployed. A Cloudflare sign-in is needed for the preview, and the owner's approval for the domain. The steps are in [production-deployment.md](production-deployment.md).
+**State on 24 December 2026:** the release is built and tested locally from a clean checkout of `main`. A test preview on Cloudflare passed its checks. The domain needs the owner's approval. The steps are in [production-deployment.md](production-deployment.md).
 
 ## Status
 
@@ -51,7 +51,7 @@ Tasks outside the website, such as the old enquiry database and the old domain, 
 - [ ] Delete `src/pages/design-preview.astro` and `src/pages/layout-preview.astro`.
 - [x] Run `npm audit` again: 0 vulnerabilities on 24 December 2026.
 - [x] Build and test a clean checkout of `main`.
-- [ ] Deploy to a `workers.dev` address and test it.
+- [x] Deploy to a `workers.dev` address and test it.
 - [ ] Connect the domain, with redirects from `www` and HTTP, using [production-deployment.md](production-deployment.md).
 
 ## On the live site
