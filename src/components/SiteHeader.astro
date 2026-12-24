@@ -188,6 +188,8 @@ const current = (href: string) => (href === currentPath ? 'page' : undefined);
     .bar li a {
       display: flex;
       align-items: center;
+      justify-content: center;
+      min-width: var(--button-min-height);
       min-height: var(--button-min-height);
     }
   }

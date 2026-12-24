@@ -47,7 +47,7 @@ Every crawler is allowed. The AI search crawlers are also named, in one group. T
 
 `/design-preview/` and `/layout-preview/` are `noindex, nofollow`, have no canonical address, share tags or structured data, and are not in the sitemap or the navigation. Delete them before launch.
 
-There is no 404 page yet. Cloudflare returns the right status with an empty page. See [launch-readiness.md](launch-readiness.md).
+The 404 page is also `noindex`, and Cloudflare sends it with a 404 status.
 
 ## Sharing
 

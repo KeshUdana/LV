@@ -60,6 +60,7 @@ const link = large ? { href: large.src } : {};
         fetchpriority={priority ? 'high' : undefined}
       />
     </div>
+    {large && <span class="visually-hidden">, larger photograph</span>}
   </Wrapper>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>

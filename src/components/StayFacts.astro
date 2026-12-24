@@ -39,6 +39,17 @@ const { stay } = Astro.props;
     grid-column: 2;
   }
 
+  /* Phones with enlarged text: the label moves above its facts. */
+  @media (max-width: 19.99rem) {
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    dd {
+      grid-column: 1;
+    }
+  }
+
   /* Two columns that fill downwards, so related groups stay together. */
   @media (min-width: 64rem) {
     dl {

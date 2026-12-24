@@ -148,6 +148,12 @@ The facts about each place are from research, with sources in [tangalle-research
 
 The page promises no reply times and gives no opening hours, because none are confirmed.
 
+## 404 page wording, for the owner to approve
+
+| Text | Basis |
+| --- | --- |
+| "This page isn't here." and "The address may have changed, or it may have been typed differently." | Draft, for visitors who follow a broken link |
+
 ## Do not use
 
 The old website made these claims. The Phase 0 research found them wrong, unsupported or not wanted.

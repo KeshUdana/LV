@@ -93,6 +93,10 @@ The page bodies and image priorities did not change, so the load times above sti
 - **Triple-density phones** get a hero up to 960px wide, about 2.5 image pixels for each screen pixel instead of 3. The difference is hard to see, and a larger version was 164 KB.
 - **Tablets and desktops** get their own crops, 70 to 207 KB in the sizes tested. The 130 KB limit is for phones.
 
+### Phase 11
+
+All five pages were measured again. The results, and the reasons for each figure over a limit, are in [performance-audit.md](performance-audit.md). Tablets and slow connections go over 350 KB because Chrome fetches lazy photographs early. Lowering the photographs' quality to avoid it is not recommended.
+
 ## Rules
 
 - Static HTML by default. JavaScript only where HTML and CSS cannot do the job.
@@ -112,4 +116,4 @@ cat dist/_astro/*.css | gzip -9c | wc -c
 ls -l dist/_astro
 ```
 
-Also run Lighthouse in mobile mode against `npm run preview`. Phase 4 scored 99 for performance and 100 for accessibility. In Phase 5 both pages scored 100 for accessibility.
+Also run Lighthouse in mobile mode against `npm run preview`. Lighthouse 13.9.1 does not work with Chrome 159 on the project's computer. Phase 4 scored 99 for performance and 100 for accessibility. In Phase 5 both pages scored 100 for accessibility.

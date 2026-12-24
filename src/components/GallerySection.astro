@@ -38,7 +38,7 @@ const layouts: Record<GalleryRow['layout'], { shape: Shape; sizes: string; width
       <h2 class="h1" id={headingId}>{heading}</h2>
       <div class="heading__text">
         <p class="lead">{introduction}</p>
-        {link && <a href={link.href}>{link.label}</a>}
+        {link && <a class="heading__link" href={link.href}>{link.label}</a>}
       </div>
     </div>
 
@@ -63,6 +63,13 @@ const layouts: Record<GalleryRow['layout'], { shape: Shape; sizes: string; width
     align-content: start;
     justify-items: start;
     gap: var(--space-sm);
+  }
+
+  /* Tall enough to tap comfortably. */
+  .heading__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--button-min-height);
   }
 
   .rows {
