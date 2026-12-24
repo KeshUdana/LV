@@ -11,7 +11,7 @@ What had to happen before launch, and what is still open after it. Details stay 
 | Security | No critical or high issue in the site. `npm audit` is clean | [security-audit.md](security-audit.md) |
 | Accessibility | No known WCAG 2.2 AA failure. Not tried with a real screen reader | [accessibility-audit.md](accessibility-audit.md) |
 | Performance | 1.2 to 1.6 s to the main content on the live site, on simulated slow 4G and a phone. The limit is 2.5 s | [performance-audit.md](performance-audit.md) |
-| Search and AI crawlers | Open to every crawler. Google has not read the sitemap yet, and no real AI crawler visit is confirmed | [seo.md](seo.md), [ai-discoverability.md](ai-discoverability.md) |
+| Search and AI crawlers | Open to every crawler. Google has read the sitemap and indexed the home page. No real AI crawler visit is confirmed | [seo.md](seo.md), [ai-discoverability.md](ai-discoverability.md) |
 
 ## Settled by Keshawa, 23 December 2026
 
@@ -69,7 +69,8 @@ Checked on 24 December 2026 unless still open.
 - [x] Check that the live domain does not send `X-Robots-Tag: noindex`.
 - [ ] Run the [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema.org validator](https://validator.schema.org/) on each page.
 - [x] Verify the domain in [Search Console](https://search.google.com/search-console/).
-- [ ] Submit the sitemap again, see Google read it, then inspect the five pages and request indexing once for each.
+- [x] Submit the sitemap and see Google read it. The home page is indexed.
+- [ ] See the other four pages indexed.
 - [ ] Open the UNESCO link on the Tangalle page once by hand.
 - [ ] Turn on automatic renewal for the domain at the registrar. The registration ends on 22 December 2027.
 - [ ] Update the Google Business Profile, once renamed, with the website's address.
