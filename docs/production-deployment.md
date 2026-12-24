@@ -8,7 +8,7 @@ How Leknin Villa went live at `https://lekninvilla.com/`, and how to undo it. Ph
 
 | | |
 | --- | --- |
-| Live release | `main` at `bcdf91a` (pull requests 1 to 12, all merged). Worker version `cea2a0b4-0afd-4410-be90-80626a789f3f` |
+| Live release | `main` at `ce0e18b` (pull requests 1 to 14, all merged), published 24 December 2026 at 12:45 Sri Lanka time. Worker version `7a900d1e-2304-463e-8b6a-b86553676b12` |
 | First tested release | `main` at `6edd301` (pull requests 1 to 11) |
 | Worker | `leknin-villa`, assets only: no code, bindings or secrets |
 | Clean checkout of `6edd301` | `npm ci`, `npm audit` (0 vulnerabilities), type check (0 errors), build (8 pages), `wrangler deploy --dry-run` (546 files): all passed |
@@ -132,7 +132,7 @@ HSTS stays off until the live site has been stable. Its steps are in [security.m
 | A bad redirect | Cloudflare: Rules, turn off the redirect rule. Browsers remember a 301, so test in a private window |
 | The domain goes wrong | Remove the Custom Domain from the Worker. As a last resort set Namecheap's nameservers back to "Namecheap BasicDNS" and restore the saved records. This can take up to 48 hours |
 
-The live version, `cea2a0b4`, is the one to return to until there is a newer good one. The older `456d9589` still contains the design preview pages. Cloudflare may delete versions older than 30 days, so the lasting copy is the Git history. Write down any emergency change here.
+The live version is `7a900d1e`. The one before it, `cea2a0b4`, is also good and is the one to return to if the live one fails. The older `456d9589` still contains the design preview pages. Cloudflare may delete versions older than 30 days, so the lasting copy is the Git history. Write down any emergency change here.
 
 **Logs:** the Worker runs no code, so it has no logs of its own. Use the zone's Analytics and Security > Analytics > Events, and Workers & Pages > `leknin-villa` > Deployments.
 

@@ -51,11 +51,11 @@ export const stayPhotographs = {
     },
     kingBedroom: {
       src: villaKingBedroom,
-      alt: 'Villa bedroom with a king bed, a white crib and glazed doors to the garden',
+      alt: 'Villa bedroom with a king-size bed, a white crib and glazed doors to the garden',
     },
     secondBedroom: {
       src: villaSecondBedroom,
-      alt: 'Villa bedroom with a queen bed and a single bed beside a curtained window',
+      alt: 'Villa bedroom with a queen-size bed and a single bed beside a curtained window',
     },
     bathroom: {
       src: villaBathroom,
@@ -87,7 +87,7 @@ export const stayPhotographs = {
     },
     bedroom: {
       src: cabinBedroom,
-      alt: 'Cabin king bed with a white canopy net, beside a shelf with a kettle and a small fridge',
+      alt: 'Cabin king-size bed with a white canopy net, beside a shelf with a kettle and a small fridge',
     },
     interior: {
       src: cabinInterior,
