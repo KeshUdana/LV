@@ -163,7 +163,7 @@ export const property: Property = {
   ],
   sharedFacilities: ['a garden swimming pool', 'lawns', 'paved paths', 'shade trees'],
   poolAccess: 'Guests of the villa and the cabin share the pool.',
-  parkingSpaces: 1,
+  parkingSpaces: 2,
   bookingComUrl: null,
   social: {
     facebook: null,

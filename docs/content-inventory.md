@@ -49,7 +49,7 @@ Given by Keshawa on 22 and 23 December 2026, and compared with the live Airbnb l
 | Check-out | Before 11 am | Before 12 noon | Yes |
 | Meals | Not provided | Not provided | Villa: yes. Cabin: not stated |
 
-Shared grounds: garden swimming pool, lawns, paved paths, shade trees and one parking space.
+Shared grounds: garden swimming pool, lawns, paved paths, shade trees and two parking spaces.
 
 ## Answered by Keshawa on 23 December 2026
 
@@ -57,7 +57,7 @@ Shared grounds: garden swimming pool, lawns, paved paths, shade trees and one pa
 | --- | --- | --- |
 | Villa air conditioning | Both bedrooms have it | "Air-conditioned bedrooms" |
 | Pool | Anyone staying can use it, so villa and cabin guests share it | Said in both lists of facts and in the garden section |
-| Parking | One space for the property. Two cars could fit in practice | "One space" only, in "Before you arrive" |
+| Parking | Two spaces for the property, corrected by Keshawa on 24 December 2026 (one space before) | "2 parking spaces", in "Before you arrive" |
 | Meals | None, for either stay | Said in "Before you arrive" |
 | Cabin bed | King size | "One king-size bed" |
 | Tidying | Villa guests do it themselves; help can be arranged for a special need | Left out, at Keshawa's request |
