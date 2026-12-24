@@ -22,7 +22,7 @@ Given by Keshawa on 23 December 2026:
 | Fact | Value |
 | --- | --- |
 | Street address | Dhamaniyagaha watta, Pattalegoda Road, Pallikudawa, Tangalle. Spelled as Keshawa wrote it. May be public. No postal code was given |
-| Hosts | Eshantha and Chandi, each with a photograph supplied for the site. Chandi is the manager |
+| Hosts | Eshantha and Chandi, each with a photograph supplied for the site. Shown as "Founder" (Eshantha) and "Host" (Chandi), as the owners asked on 24 December 2026 |
 | Map position | 6.0185537, 80.7877539, from the Google Maps link Keshawa sent. It is the existing Google listing, which still carries the former name, so do not link to it yet. The position itself may be public, and is in the structured data |
 | Places on the Tangalle page | Keshawa recommends all eight |
 | Booking sites | Airbnb only for now. No Booking.com listing |
@@ -129,7 +129,7 @@ Left out of the old text:
 | Toucans | They do not live in Sri Lanka |
 | Woodpeckers, peacocks and "quiet luxury by the poolside" | About the setting, not the hosts, and the birds are not confirmed |
 
-Keshawa approved the story the same day. It says nothing about Chandi, whose role, "Manager", is under her name instead. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
+Keshawa approved the story the same day. It says nothing about Chandi. Each host's role is under their name instead: "Founder" for Eshantha and "Host" for Chandi. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
 
 ## Tangalle page wording
 

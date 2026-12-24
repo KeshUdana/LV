@@ -5,7 +5,8 @@ import type { StayPhotograph } from './stays';
 
 /**
  * The hosts, for the home page. Keshawa confirmed the names and supplied the
- * photographs on 23 December 2026. Say nothing about the hosts here beyond
+ * photographs on 23 December 2026, and passed on the roles from the owners on
+ * 24 December. Say nothing about the hosts here beyond
  * these and the story below, unless they have confirmed it.
  */
 export interface Host {
@@ -18,12 +19,12 @@ export interface Host {
 export const hosts: readonly Host[] = [
   {
     name: 'Eshantha',
-    role: null,
+    role: 'Founder',
     photo: { src: hostEshantha, alt: 'Eshantha smiling, in a pale pink shirt' },
   },
   {
     name: 'Chandi',
-    role: 'Manager',
+    role: 'Host',
     photo: { src: hostChandi, alt: 'Chandi smiling, in a white blouse' },
   },
 ];
