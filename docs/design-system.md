@@ -1,6 +1,6 @@
 # Design system
 
-The rules behind the site's look. The values live in `src/styles/tokens.css`. To see everything in place, run the site and open `/design-preview/`.
+The rules behind the site's look. The values live in `src/styles/tokens.css`.
 
 Photographs supply the colour. Everything else comes from the logo: ivory paper, dark lettering and a little gold. Corners are square or nearly so. There are no shadows, gradients or entrance animations.
 
@@ -139,9 +139,3 @@ Two tall portraits side by side, cut to the same shape, each with a name below a
 ## Motion
 
 Colour fades on links and buttons, and a very slight zoom on photographs that are links. Visitors who ask for reduced motion get neither.
-
-## The preview pages
-
-`src/pages/design-preview.astro` is temporary. It is marked `noindex`, and nothing links to it. It is not in the sitemap. To remove it, delete that one file.
-
-`src/pages/layout-preview.astro` does the same for the header, footer and action bar. The same rules apply.

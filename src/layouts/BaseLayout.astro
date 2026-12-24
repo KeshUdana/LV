@@ -8,13 +8,11 @@ import { property } from '../data/property';
 import type { PageSeo } from '../data/seo';
 
 interface Props {
-  /** From `pages` in seo.ts. Temporary pages write their own, marked `noindex`. */
+  /** From `pages` in seo.ts. The 404 page writes its own, marked `noindex`. */
   seo: PageSeo;
-  /** Set to `false` only for a standalone page without the header and footer. */
-  shell?: boolean;
 }
 
-const { seo, shell = true } = Astro.props;
+const { seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,12 +25,12 @@ const { seo, shell = true } = Astro.props;
     <SEOHead page={seo} />
   </head>
   <body>
-    {shell && <a class="button skip-link" href="#main">Skip to content</a>}
-    {shell && <SiteHeader />}
+    <a class="button skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
     <main id="main">
       <slot />
     </main>
-    {shell && <SiteFooter />}
-    {shell && <MobileActionBar />}
+    <SiteFooter />
+    <MobileActionBar />
   </body>
 </html>

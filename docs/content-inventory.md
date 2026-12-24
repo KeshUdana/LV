@@ -80,7 +80,11 @@ The listings also state things nobody has confirmed for the website, so they are
 | Facebook and Instagram links, if any. The footer leaves them out until then | Before launch |
 | Better photographs, listed in [phase-5-image-selection.md](phase-5-image-selection.md) | Before launch, optional |
 
-## Gallery wording, for the owner to approve
+## Approved wording
+
+Keshawa approved the wording of every page, including the 404 page, on 24 December 2026. The tables below record what each line is based on.
+
+## Gallery wording
 
 | Text | Basis |
 | --- | --- |
@@ -92,7 +96,7 @@ The listings also state things nobody has confirmed for the website, so they are
 
 Sources and rights for every gallery photograph are in [phase-6-image-selection.md](phase-6-image-selection.md).
 
-## Home page wording, for the owner to approve
+## Home page wording
 
 | Text | Basis |
 | --- | --- |
@@ -101,7 +105,7 @@ Sources and rights for every gallery photograph are in [phase-6-image-selection.
 | "Suits a family or a few friends", "made for two" | The confirmed guest numbers: 5 and 2 |
 | "Two places to stay, one garden to share" | Tells villa guests that the garden is shared, which Keshawa confirmed for the pool on 23 December |
 
-## Stay page wording, for the owner to approve
+## Stay page wording
 
 | Text | Basis |
 | --- | --- |
@@ -127,7 +131,7 @@ Left out of the old text:
 
 Keshawa approved the story the same day. It says nothing about Chandi, whose role, "Manager", is under her name instead. The story names Pallikudawa Bay as the place that drew the family. That does not confirm it as the nearest beach. Add nothing else about the hosts that they have not confirmed.
 
-## Tangalle page wording, for the owner to approve
+## Tangalle page wording
 
 The facts about each place are from research, with sources in [tangalle-research.md](tangalle-research.md). Keshawa recommended all eight places on 23 December 2026, but has not checked each fact.
 
@@ -138,7 +142,7 @@ The facts about each place are from research, with sources in [tangalle-research
 | "And a garden to come back to", with a photograph captioned "The garden at Leknin Villa" | Confirmed garden and pool. The only photograph on the page |
 | "A question about the area? Write to…" | Invites guests to ask the hosts for local advice |
 
-## Contact page wording, for the owner to approve
+## Contact page wording
 
 | Text | Basis |
 | --- | --- |
@@ -148,7 +152,7 @@ The facts about each place are from research, with sources in [tangalle-research
 
 The page promises no reply times and gives no opening hours, because none are confirmed.
 
-## 404 page wording, for the owner to approve
+## 404 page wording
 
 | Text | Basis |
 | --- | --- |

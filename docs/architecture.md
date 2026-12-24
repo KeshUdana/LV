@@ -44,7 +44,7 @@ The design rules are in [design-system.md](design-system.md).
 
 ### The site shell
 
-`BaseLayout` gives every page a skip link, the header, one `main`, the footer and the phone action bar. Only `/design-preview/` turns this off, with `shell={false}`.
+`BaseLayout` gives every page a skip link, the header, one `main`, the footer and the phone action bar.
 
 Every Book button points to `/stay/#choose-your-stay`, the choice between the villa and the cabin. Keep that `id`.
 
@@ -102,7 +102,7 @@ None of these reach the visitor's browser. Versions are pinned exactly. `overrid
 - **Redirects:** none are needed yet. When they are, add `public/_redirects`.
 - **Search engines:** `workers.dev` addresses send `X-Robots-Tag: noindex`, so only the real domain can be indexed.
 
-The production domain is not configured. Connecting it needs the owner's approval, and the domain's nameservers must be on Cloudflare.
+The production domain is not configured. Deployment, the domain plan and rollback are in [production-deployment.md](production-deployment.md).
 
 ### Wrangler or the `cf` tool
 
@@ -113,7 +113,6 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 - `robots.txt` allows every crawler. The crawlers behind ChatGPT, Claude and Perplexity search are named in one group. GPTBot and ClaudeBot, which gather training data, are allowed by the general rule. Changing that needs approval.
 - Cloudflare's own AI crawler settings can override `robots.txt`. The settings to choose when the domain is connected are in [ai-discoverability.md](ai-discoverability.md).
 - Every public page takes its unique title and description from `seo.ts`. Titles, canonical addresses, the sitemap, share tags and icons are explained in [seo.md](seo.md), and Schema.org data in [structured-data.md](structured-data.md).
-- `/design-preview/` and `/layout-preview/` are internal review pages, also marked `noindex, nofollow`. Keep them out of the sitemap and the navigation, and delete them before launch.
 
 ## Roadmap
 
@@ -130,5 +129,5 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 8 | Contact and booking links | Done |
 | 9 | SEO and structured data | Done |
 | 10 | AI crawler access | Done |
-| 11 | Security, accessibility and performance | Awaiting review |
-| 12 | Final testing and launch | Not started |
+| 11 | Security, accessibility and performance | Done |
+| 12 | Final testing and launch | In progress |

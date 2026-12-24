@@ -91,7 +91,7 @@ default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 
 
 - Assets only: no `main` script, no bindings and no secrets. `wrangler deploy --dry-run` confirms "No bindings found".
 - `workers.dev` addresses send `noindex`, and every canonical address points to the live domain, so a preview cannot replace it in search.
-- The two preview pages and the 404 page are `noindex` and outside the sitemap. The preview pages contain nothing sensitive. Delete them before launch.
+- The 404 page is `noindex` and outside the sitemap. The two preview pages were deleted on 24 December 2026.
 - `robots.txt` is unchanged. Requests with the names of ten crawlers, including OAI-SearchBot, Claude-SearchBot and PerplexityBot, got the same pages as a browser.
 
 ### Manual actions, for the owner

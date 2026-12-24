@@ -41,13 +41,11 @@ Titles are Keshawa's from the Phase 9 brief. The Stay, Tangalle and Contact desc
 
 ## robots.txt
 
-Every crawler is allowed. The AI search crawlers are also named, in one group. The preview pages are not blocked here, because a crawler must be able to open them to see that they are `noindex`. AI crawlers are explained in [ai-discoverability.md](ai-discoverability.md).
+Every crawler is allowed. The AI search crawlers are also named, in one group. AI crawlers are explained in [ai-discoverability.md](ai-discoverability.md).
 
 ## Pages kept out of search
 
-`/design-preview/` and `/layout-preview/` are `noindex, nofollow`, have no canonical address, share tags or structured data, and are not in the sitemap or the navigation. Delete them before launch.
-
-The 404 page is also `noindex`, and Cloudflare sends it with a 404 status.
+The 404 page is `noindex`, and Cloudflare sends it with a 404 status.
 
 ## Sharing
 
