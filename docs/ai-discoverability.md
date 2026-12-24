@@ -56,9 +56,9 @@ Sitemap: https://lekninvilla.com/sitemap.xml
 
 ## C. Cloudflare AI Crawl Control
 
-**Requires Cloudflare dashboard access.** There was nothing to inspect: the domain's nameservers are still the registrar's, and the domain shows a parking page. Cloudflare's zone settings start to matter when the domain is connected in Phase 12. `wrangler.jsonc` and `_headers` contain nothing that blocks a crawler.
+**Set and checked in the dashboard on 24 December 2026.** Every setting below is as wanted. Bot Preference Sync and Email Address Obfuscation were on by default and were turned off. `wrangler.jsonc` and `_headers` contain nothing that blocks a crawler.
 
-Cloudflare can block a crawler whatever robots.txt says. When the domain is added, set:
+Cloudflare can block a crawler whatever robots.txt says. The settings are:
 
 | Where | Setting | Wanted |
 | --- | --- | --- |
@@ -169,8 +169,9 @@ The photographs here and on Airbnb show the same property. The site does not lin
 | Rename both Airbnb listings, and correct the villa's air conditioning and pool | Owner | Requires owner confirmation |
 | Resolve the Google listing: control, name, phone and website | Owner | Requires owner confirmation |
 | Pool hours | Owner | Requires owner confirmation |
-| The settings in section C | Whoever connects the domain, Phase 12 | Requires Cloudflare dashboard access |
-| The live checks below | After launch | Not yet possible |
+| The settings in section C | Done, 24 December 2026 | Checked in the dashboard |
+| Live checks 1 and 2 below | Done, 24 December 2026 | Checked on the live site, by imitating crawlers |
+| Live checks 3 to 5 below | Open. Search Console is verified, Bing is not set up | No real AI crawler visit is confirmed |
 
 ### After launch
 

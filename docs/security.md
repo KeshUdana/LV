@@ -22,14 +22,14 @@ WebP files have a policy of their own. The gallery opens them directly, and brow
 Things to watch:
 
 - **Astro's image components** can add inline styles for some layout options. Check the browser console after changing one.
-- **Cloudflare features that edit pages**, such as Email Address Obfuscation and Rocket Loader, add scripts to the HTML. Turn them off when the domain is connected. Obfuscation is on by default and also hides the email address from search and AI crawlers.
+- **Cloudflare features that edit pages**, such as Email Address Obfuscation, Real User Monitoring and Rocket Loader, add scripts to the HTML. All three are off for this domain and should stay off. Cloudflare turns the first two on by default. Obfuscation also hides the email address from search and AI crawlers.
 - **Bot Fight Mode** adds a script too, and can challenge search and AI crawlers with no way to make exceptions. Leave it off. See [ai-discoverability.md](ai-discoverability.md).
 
 ## HTTPS and HSTS
 
 HSTS tells browsers to refuse plain HTTP. A mistake is hard to undo, so it starts disabled, as a comment in `_headers`. After the live domain has worked over HTTPS without problems:
 
-1. Turn on "Always Use HTTPS" in Cloudflare.
+1. Turn on "Always Use HTTPS" in Cloudflare. Done on 24 December 2026.
 2. Set `max-age=86400` (one day) and watch for a week.
 3. Raise it to `max-age=2592000` (30 days) and watch for a month.
 4. Raise it to `max-age=31536000` (one year).

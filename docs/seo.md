@@ -33,7 +33,7 @@ Titles are Keshawa's from the Phase 9 brief. The Stay, Tangalle and Contact desc
 - Always `https://lekninvilla.com`, without `www`, and with a slash at the end, as `trailingSlash: 'always'` and Cloudflare serve them.
 - Built from `siteUrl` in `property.ts` and the page's own path, never from the address the page was opened at.
 - Internal links use the same form.
-- Redirects from `www` and from HTTP belong to Phase 12.
+- `www` and HTTP redirect here with a 301, set up in Cloudflare.
 
 ## Sitemap
 
