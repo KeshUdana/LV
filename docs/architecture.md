@@ -99,10 +99,10 @@ None of these reach the visitor's browser. Versions are pinned exactly. `overrid
 - **Addresses:** `/stay/index.html` is served at `/stay/`. Other spellings redirect to it.
 - **Missing pages:** Cloudflare returns a 404 status. The page shown is `404.html`, built from `src/pages/404.astro`. It is not in `seo.ts`, so it stays out of the sitemap.
 - **Headers and caching:** set in `public/_headers`, and explained in [security.md](security.md). Hashed files in `/_astro/` are cached for a year. Everything else is rechecked on each visit, which is Cloudflare's default.
-- **Redirects:** none are needed yet. When they are, add `public/_redirects`.
-- **Search engines:** `workers.dev` addresses send `X-Robots-Tag: noindex`, so only the real domain can be indexed.
+- **Redirects between pages:** none are needed yet. When they are, add `public/_redirects`.
+- **Test addresses:** `workers_dev` and `preview_urls` are off, so the site has one address. If they are turned on, Cloudflare sends `X-Robots-Tag: noindex` on them.
 
-The production domain is not configured. Deployment, the domain plan and rollback are in [production-deployment.md](production-deployment.md).
+The Worker serves `lekninvilla.com` as a custom domain. `www` and HTTP are redirected by the Cloudflare zone, not by this repository. Deployment, DNS and rollback are in [production-deployment.md](production-deployment.md).
 
 ### Wrangler or the `cf` tool
 
@@ -111,7 +111,7 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 ## Search and AI crawlers
 
 - `robots.txt` allows every crawler. The crawlers behind ChatGPT, Claude and Perplexity search are named in one group. GPTBot and ClaudeBot, which gather training data, are allowed by the general rule. Changing that needs approval.
-- Cloudflare's own AI crawler settings can override `robots.txt`. The settings to choose when the domain is connected are in [ai-discoverability.md](ai-discoverability.md).
+- Cloudflare's own AI crawler settings can override `robots.txt`. The settings chosen for this domain are in [ai-discoverability.md](ai-discoverability.md).
 - Every public page takes its unique title and description from `seo.ts`. Titles, canonical addresses, the sitemap, share tags and icons are explained in [seo.md](seo.md), and Schema.org data in [structured-data.md](structured-data.md).
 
 ## Roadmap
@@ -130,4 +130,4 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 9 | SEO and structured data | Done |
 | 10 | AI crawler access | Done |
 | 11 | Security, accessibility and performance | Done |
-| 12 | Final testing and launch | In progress |
+| 12 | Final testing and launch | Live since 24 December 2026. Search Console and owner items are open: [launch-readiness.md](launch-readiness.md) |

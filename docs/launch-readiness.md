@@ -1,8 +1,8 @@
 # Launch readiness
 
-What must happen before and just after launch. Details stay in the documents linked here.
+What had to happen before launch, and what is still open after it. Details stay in the documents linked here.
 
-**State on 24 December 2026:** the release is built and tested locally from a clean checkout of `main`. A test preview on Cloudflare passed its checks. Keshawa approved the launch the same day. The domain is not connected yet. The steps are in [production-deployment.md](production-deployment.md).
+**State on 24 December 2026:** the site is live at `https://lekninvilla.com/` and passed its live tests. The results are in [production-deployment.md](production-deployment.md). Open items are listed below.
 
 ## Status
 
@@ -10,8 +10,8 @@ What must happen before and just after launch. Details stay in the documents lin
 | --- | --- | --- |
 | Security | No critical or high issue in the site. `npm audit` is clean | [security-audit.md](security-audit.md) |
 | Accessibility | No known WCAG 2.2 AA failure. Not tried with a real screen reader | [accessibility-audit.md](accessibility-audit.md) |
-| Performance | 1.9 to 2.2 s to the main content on simulated slow 4G, on a phone. The limit is 2.5 s | [performance-audit.md](performance-audit.md) |
-| Search and AI crawlers | Ready. Only the live site can confirm it | [seo.md](seo.md), [ai-discoverability.md](ai-discoverability.md) |
+| Performance | 1.2 to 1.6 s to the main content on the live site, on simulated slow 4G and a phone. The limit is 2.5 s | [performance-audit.md](performance-audit.md) |
+| Search and AI crawlers | Open to every crawler. Google has not read the sitemap yet, and no real AI crawler visit is confirmed | [seo.md](seo.md), [ai-discoverability.md](ai-discoverability.md) |
 
 ## Settled by Keshawa, 23 December 2026
 
@@ -29,14 +29,14 @@ Checked again in Phase 11 against `property.ts`, the pages and the structured da
 | --- | --- | --- |
 | Page wording, including the headline and the 404 page. [content-inventory.md](content-inventory.md) lists it | Approved by Keshawa on 24 December 2026, after the preview | No |
 | Removal of the two preview pages | Approved and done, 24 December 2026 | No |
-| Whether email forwarding on the domain is in use | Pending | Yes, before the nameservers change |
+| Whether email forwarding on the domain was in use | Not confirmed. It stopped when the nameservers moved | No |
 | Air conditioning, pool access, address, map position, hosts and their story | Confirmed | No |
 | Pool hours | Not given, and left off the site | No |
-| Photograph rights | Confirmed by Keshawa for the property. Whether a hired photographer took any, and what that licence allows, is not recorded | The owner should check before launch |
+| Photograph rights | Confirmed by Keshawa for the property. Whether a hired photographer took any, and what that licence allows, is not recorded | No, but the owner should check |
 | Logo | Confirmed | No |
 | Account sign-in protection | The owner's decision, settled on 24 December 2026 | No |
 | GitHub: `main` has no branch protection or rules. Secret scanning and Dependabot alerts could not be read | Pending | No, but protect `main` before deployments become automatic |
-| Safari, Firefox and a real screen reader | Not reported as done | No, but do it on the preview |
+| Safari, Firefox and a real screen reader | Not reported as done | No, but do it on the live site |
 | Airbnb names. Checked on 24 December 2026: **both still show the former name**, and the villa listing calls the pool private | Pending | No, but guests will see two names |
 | Google listing | Pending. See [production-deployment.md](production-deployment.md) | No |
 | Facebook and Instagram addresses | Pending | No |
@@ -52,20 +52,25 @@ Tasks outside the website, such as the old enquiry database and the old domain, 
 - [x] Run `npm audit` again: 0 vulnerabilities on 24 December 2026.
 - [x] Build and test a clean checkout of `main`.
 - [x] Deploy to a `workers.dev` address and test it.
-- [ ] Connect the domain, with redirects from `www` and HTTP, using [production-deployment.md](production-deployment.md).
+- [x] Connect the domain, with redirects from `www` and HTTP, using [production-deployment.md](production-deployment.md).
 
 ## On the live site
 
-None of these can be done locally, and none has been done yet.
+Checked on 24 December 2026 unless still open.
 
-- [ ] Open all five pages, `/sitemap.xml`, `/robots.txt`, the share image and a missing address, which must answer 404.
-- [ ] Check that the headers match [security-audit.md](security-audit.md), and that Cloudflare has added no script. Look at the browser console on each page and on an enlarged photograph.
-- [ ] Check caching: one year for `/_astro/`, always rechecked for pages, and how a missing file under `/_astro/` is cached.
-- [ ] Turn off the `workers.dev` addresses, then start HSTS with the steps in [security.md](security.md).
+- [x] Open all five pages, `/sitemap.xml`, `/robots.txt`, the share image and a missing address, which must answer 404.
+- [x] Check that the headers match [security-audit.md](security-audit.md), and that Cloudflare has added no script. One was found and turned off. Look at the browser console on each page and on an enlarged photograph.
+- [x] Check caching: one year for `/_astro/`, always rechecked for pages, and how a missing file under `/_astro/` is cached.
+- [ ] Turn off the `workers.dev` addresses.
+- [ ] Start HSTS with the steps in [security.md](security.md), once the site has been stable.
+- [x] Run Lighthouse on each live page.
 - [ ] Run [PageSpeed Insights](https://pagespeed.web.dev/) on each page.
 - [ ] Do the "After launch" checks in [ai-discoverability.md](ai-discoverability.md), including real visits by the AI crawlers.
-- [ ] Check that the live domain does not send `X-Robots-Tag: noindex`.
+- [x] Check that the live domain does not send `X-Robots-Tag: noindex`.
 - [ ] Run the [Rich Results Test](https://search.google.com/test/rich-results) and the [Schema.org validator](https://validator.schema.org/) on each page.
-- [ ] Verify the domain in [Search Console](https://search.google.com/search-console/), submit the sitemap and inspect the five pages.
+- [x] Verify the domain in [Search Console](https://search.google.com/search-console/).
+- [ ] Submit the sitemap again, see Google read it, then inspect the five pages and request indexing once for each.
+- [ ] Open the UNESCO link on the Tangalle page once by hand.
+- [ ] Turn on automatic renewal for the domain at the registrar. The registration ends on 22 December 2027.
 - [ ] Update the Google Business Profile, once renamed, with the website's address.
 - [ ] Share a link in WhatsApp and on Facebook to see the preview.
