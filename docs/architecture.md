@@ -102,7 +102,7 @@ None of these reach the visitor's browser. Versions are pinned exactly. `overrid
 - **Redirects:** none are needed yet. When they are, add `public/_redirects`.
 - **Search engines:** `workers.dev` addresses send `X-Robots-Tag: noindex`, so only the real domain can be indexed.
 
-The production domain is not configured. Connecting it needs the owner's approval, and the domain's nameservers must be on Cloudflare.
+The production domain is not configured. Deployment, the domain plan and rollback are in [production-deployment.md](production-deployment.md).
 
 ### Wrangler or the `cf` tool
 
@@ -130,5 +130,5 @@ Cloudflare now also offers a newer command-line tool, `cf`, and Astro's deployme
 | 8 | Contact and booking links | Done |
 | 9 | SEO and structured data | Done |
 | 10 | AI crawler access | Done |
-| 11 | Security, accessibility and performance | Awaiting review |
-| 12 | Final testing and launch | Not started |
+| 11 | Security, accessibility and performance | Done |
+| 12 | Final testing and launch | In progress |

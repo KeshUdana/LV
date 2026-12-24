@@ -2,7 +2,7 @@
 
 What must happen before and just after launch. Details stay in the documents linked here.
 
-**State on 23 December 2026:** the website itself is ready for Phase 12. It is not ready to go live until the owner's items and the "Before launch" list are done.
+**State on 24 December 2026:** the release is built and tested locally from a clean checkout of `main`. It is not deployed. A Cloudflare sign-in is needed for the preview, and the owner's approval for the domain. The steps are in [production-deployment.md](production-deployment.md).
 
 ## Status
 
@@ -23,16 +23,24 @@ Checked again in Phase 11 against `property.ts`, the pages and the structured da
 - **Hosts:** the names, photographs, story and Chandi's role are approved.
 - **Photograph rights:** the property holds the rights to the Airbnb photographs, which are all the site uses apart from the two host portraits Keshawa supplied. The old website's attraction photographs have no recorded licence and stay off the site.
 
-## Needed from the owner
+## Owner sign-off, 24 December 2026
 
-| Item | Why |
-| --- | --- |
-| Approve the page wording | [content-inventory.md](content-inventory.md) lists it, page by page |
-| Rename the Airbnb and Google listings | They still show the former name. The villa listing also disagrees with the site about air conditioning and the pool, and the Google listing about the phone number |
-| Confirm the pool's hours, if the site should give them | The two Airbnb listings disagree. The site says nothing |
-| Facebook and Instagram addresses, if any | For the footer and structured data |
-| Try the site with a screen reader, and in Safari and Firefox | It needs a person and a device |
-| GitHub repository settings | "Manual actions" in [security-audit.md](security-audit.md) |
+| Item | State | Blocks launch? |
+| --- | --- | --- |
+| Page wording, including the headline and the 404 page. [content-inventory.md](content-inventory.md) lists it | Pending | Yes |
+| Removal of the two preview pages | Pending | Yes |
+| Whether email forwarding on the domain is in use | Pending | Yes, before the nameservers change |
+| Air conditioning, pool access, address, map position, hosts and their story | Confirmed | No |
+| Pool hours | Not given, and left off the site | No |
+| Photograph rights | Confirmed by Keshawa for the property. Whether a hired photographer took any, and what that licence allows, is not recorded | The owner should check before launch |
+| Logo | Confirmed | No |
+| Account sign-in protection | The owner's decision, settled on 24 December 2026 | No |
+| GitHub: `main` has no branch protection or rules. Secret scanning and Dependabot alerts could not be read | Pending | No, but protect `main` before deployments become automatic |
+| Safari, Firefox and a real screen reader | Not reported as done | No, but do it on the preview |
+| Airbnb names. Checked on 24 December 2026: **both still show the former name**, and the villa listing calls the pool private | Pending | No, but guests will see two names |
+| Google listing | Pending. See [production-deployment.md](production-deployment.md) | No |
+| Facebook and Instagram addresses | Pending | No |
+| Booking.com | Not applicable. No listing | No |
 
 Tasks outside the website, such as the old enquiry database and the old domain, are in [content-inventory.md](content-inventory.md) and [security.md](security.md).
 
@@ -41,8 +49,10 @@ Tasks outside the website, such as the old enquiry database and the old domain, 
 - [x] Add a 404 page.
 - [x] Phase 11: security, accessibility and performance.
 - [ ] Delete `src/pages/design-preview.astro` and `src/pages/layout-preview.astro`.
-- [ ] Run `npm audit` again.
-- [ ] Phase 12: connect the domain, with redirects from `www` and HTTP to `https://lekninvilla.com`. Then choose the Cloudflare settings in section C of [ai-discoverability.md](ai-discoverability.md).
+- [x] Run `npm audit` again: 0 vulnerabilities on 24 December 2026.
+- [x] Build and test a clean checkout of `main`.
+- [ ] Deploy to a `workers.dev` address and test it.
+- [ ] Connect the domain, with redirects from `www` and HTTP, using [production-deployment.md](production-deployment.md).
 
 ## On the live site
 
