@@ -2,13 +2,13 @@
 
 How Leknin Villa goes live at `https://lekninvilla.com/`, and how to undo it. Phase 12, 24 December 2026.
 
-**State:** the test preview is deployed and passed its checks. The domain is untouched. Everything under "Connect the domain" needs the owner's explicit approval first.
+**State:** the test preview is deployed and passed its checks. The domain is untouched. Keshawa approved the launch, including "Connect the domain", on 24 December 2026.
 
 ## Release
 
 | | |
 | --- | --- |
-| Release | `main` at `6edd301`, which holds Phases 0 to 11 (pull requests 1 to 11, all merged) |
+| Tested release | `main` at `6edd301`, which holds Phases 0 to 11 (pull requests 1 to 11, all merged) |
 | Worker | `leknin-villa`, assets only: no code, bindings or secrets |
 | Clean checkout | `npm ci`, `npm audit` (0 vulnerabilities), type check (0 errors), build (8 pages), `wrangler deploy --dry-run` (546 files): all passed |
 | Local test of that build | Five pages and the 404 page at 390 and 1440 px: no broken image, console error, sideways scrolling or third-party request. Every internal link and all 525 hashed files answered 200 |
@@ -70,7 +70,7 @@ The property's address is a Gmail address and does not depend on this domain. Th
 
 ## Connect the domain
 
-Do not start without approval. A Worker's custom domain [needs an active Cloudflare zone](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), so the nameservers must move. Registration stays at Namecheap, and the Free plan is enough.
+A Worker's custom domain [needs an active Cloudflare zone](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), so the nameservers must move. Registration stays at Namecheap, and the Free plan is enough.
 
 1. **Save the records.** Namecheap, Advanced DNS: copy every record, and check whether email forwarding is in use.
 2. **Add the site to Cloudflare**, on the Free plan, in the account that holds the Worker. Compare the imported records with the saved copy. Choose the crawler settings in section C of [ai-discoverability.md](ai-discoverability.md).

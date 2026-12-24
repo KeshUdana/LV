@@ -2,7 +2,7 @@
 
 What must happen before and just after launch. Details stay in the documents linked here.
 
-**State on 24 December 2026:** the release is built and tested locally from a clean checkout of `main`. A test preview on Cloudflare passed its checks. The domain needs the owner's approval. The steps are in [production-deployment.md](production-deployment.md).
+**State on 24 December 2026:** the release is built and tested locally from a clean checkout of `main`. A test preview on Cloudflare passed its checks. Keshawa approved the launch the same day. The domain is not connected yet. The steps are in [production-deployment.md](production-deployment.md).
 
 ## Status
 
@@ -27,8 +27,8 @@ Checked again in Phase 11 against `property.ts`, the pages and the structured da
 
 | Item | State | Blocks launch? |
 | --- | --- | --- |
-| Page wording, including the headline and the 404 page. [content-inventory.md](content-inventory.md) lists it | Pending | Yes |
-| Removal of the two preview pages | Pending | Yes |
+| Page wording, including the headline and the 404 page. [content-inventory.md](content-inventory.md) lists it | Approved by Keshawa on 24 December 2026, after the preview | No |
+| Removal of the two preview pages | Approved and done, 24 December 2026 | No |
 | Whether email forwarding on the domain is in use | Pending | Yes, before the nameservers change |
 | Air conditioning, pool access, address, map position, hosts and their story | Confirmed | No |
 | Pool hours | Not given, and left off the site | No |
@@ -48,7 +48,7 @@ Tasks outside the website, such as the old enquiry database and the old domain, 
 
 - [x] Add a 404 page.
 - [x] Phase 11: security, accessibility and performance.
-- [ ] Delete `src/pages/design-preview.astro` and `src/pages/layout-preview.astro`.
+- [x] Delete the two design preview pages.
 - [x] Run `npm audit` again: 0 vulnerabilities on 24 December 2026.
 - [x] Build and test a clean checkout of `main`.
 - [x] Deploy to a `workers.dev` address and test it.

@@ -53,7 +53,6 @@ Sitemap: https://lekninvilla.com/sitemap.xml
 - **How groups work:** a crawler obeys the group that names it and ignores `*`. If a `Disallow` is ever added to the general group, decide whether the named group needs it too.
 - **Training crawlers are not named,** because their policy did not change.
 - **Limits:** the file is a request, not a lock. OpenAI and Perplexity say that visits made for a user may not follow it. OpenAI says a change can take about 24 hours to reach search.
-- **Preview pages** stay `noindex` and out of the sitemap. They are not blocked here, because a crawler must open them to see the `noindex`.
 
 ## C. Cloudflare AI Crawl Control
 
