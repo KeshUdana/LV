@@ -32,7 +32,7 @@ Checked again in Phase 11 against `property.ts`, the pages and the structured da
 | Confirm the pool's hours, if the site should give them | The two Airbnb listings disagree. The site says nothing |
 | Facebook and Instagram addresses, if any | For the footer and structured data |
 | Try the site with a screen reader, and in Safari and Firefox | It needs a person and a device |
-| Account security: two-step sign-in and GitHub settings | "Manual actions" in [security-audit.md](security-audit.md) |
+| GitHub repository settings | "Manual actions" in [security-audit.md](security-audit.md) |
 
 Tasks outside the website, such as the old enquiry database and the old domain, are in [content-inventory.md](content-inventory.md) and [security.md](security.md).
 

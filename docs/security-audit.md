@@ -99,10 +99,9 @@ default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 
 None has been done. All need a sign-in or approval.
 
 1. GitHub: under Settings, turn on secret scanning with push protection and Dependabot alerts, and review who can push to `main`.
-2. Two-step sign-in on Cloudflare, GitHub, the domain registrar and the property's email.
-3. Cloudflare, in Phase 12: the settings in section C of [ai-discoverability.md](ai-discoverability.md), and "Always Use HTTPS". If a deployment token is ever needed, limit it to this one Worker.
-4. After the live domain works: set `workers_dev` and `preview_urls` to `false` in `wrangler.jsonc`, so that only the real address is public. Preview addresses can be opened by anyone who has them.
-5. HSTS, in the steps in [security.md](security.md).
+2. Cloudflare, in Phase 12: the settings in section C of [ai-discoverability.md](ai-discoverability.md), and "Always Use HTTPS". If a deployment token is ever needed, limit it to this one Worker.
+3. After the live domain works: set `workers_dev` and `preview_urls` to `false` in `wrangler.jsonc`, so that only the real address is public. Preview addresses can be opened by anyone who has them.
+4. HSTS, in the steps in [security.md](security.md).
 
 ## Limits
 

@@ -1,6 +1,6 @@
 # Security
 
-The site has no server code, forms, accounts, database, cookies or third-party scripts. The main risks are the accounts behind it: Cloudflare, GitHub, the domain registrar and the property's email. Turn on two-step sign-in for all four.
+The site has no server code, forms, accounts, database, cookies or third-party scripts. The main risks are the accounts behind it: Cloudflare, GitHub, the domain registrar and the property's email. How they are protected is the owner's decision. It is not recorded here, because this repository is public.
 
 ## Response headers
 
