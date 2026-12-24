@@ -61,7 +61,7 @@ Checked on 24 December 2026 unless still open.
 - [x] Open all five pages, `/sitemap.xml`, `/robots.txt`, the share image and a missing address, which must answer 404.
 - [x] Check that the headers match [security-audit.md](security-audit.md), and that Cloudflare has added no script. One was found and turned off. Look at the browser console on each page and on an enlarged photograph.
 - [x] Check caching: one year for `/_astro/`, always rechecked for pages, and how a missing file under `/_astro/` is cached.
-- [ ] Turn off the `workers.dev` addresses.
+- [x] Turn off the `workers.dev` addresses.
 - [ ] Start HSTS with the steps in [security.md](security.md), once the site has been stable.
 - [x] Run Lighthouse on each live page.
 - [ ] Run [PageSpeed Insights](https://pagespeed.web.dev/) on each page.
