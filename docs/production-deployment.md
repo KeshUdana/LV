@@ -2,7 +2,7 @@
 
 How Leknin Villa went live at `https://lekninvilla.com/`, and how to undo it. Phase 12, 24 December 2026.
 
-**State:** live since 24 December 2026, after Keshawa approved the launch. The live site passed its tests. Google has not read the sitemap yet. What is still open is in [launch-readiness.md](launch-readiness.md).
+**State:** live since 24 December 2026, after Keshawa approved the launch. The live site passed its tests. Google can reach the home page, but has not been seen to read the sitemap yet. What is still open is in [launch-readiness.md](launch-readiness.md).
 
 ## Release
 
@@ -140,7 +140,7 @@ The live version, `cea2a0b4`, is the one to return to until there is a newer goo
 
 ## Google Search Console
 
-**24 December 2026:** the Domain property is verified and the sitemap is submitted. Google answered "General HTTP error" for the sitemap and rejected the indexing request for the home page, less than 20 minutes after the nameservers changed. The live test said "Robots.txt unreachable". The files answer normally, and Cloudflare's log shows no blocked Google request. The likely cause is that Google still had the old address. This is not confirmed. The owner then recreated the property, so the sitemap must be submitted again. Test from 25 December, and do not send repeated requests.
+**24 December 2026:** the Domain property is verified and the sitemap is submitted. Google answered "General HTTP error" for the sitemap and rejected the indexing request for the home page, less than 20 minutes after the nameservers changed. The live test said "Robots.txt unreachable". The files answer normally, and Cloudflare's log shows no blocked Google request. The likely cause was that Google still had the old address. At 11:29 the same day, Sri Lanka time, the live test of the home page passed with no change to the site: "URL is available to Google". The owner had recreated the property in between, so the sitemap must be submitted again. Do not send repeated indexing requests.
 
 1. The owner signs in at [Search Console](https://search.google.com/search-console/) with the property's Google account and adds a **Domain** property for `lekninvilla.com`. Developers get access as users.
 2. Add Google's TXT value in Cloudflare DNS, beside the existing TXT records. Never replace one or delete the token later.
